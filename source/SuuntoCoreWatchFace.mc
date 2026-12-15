@@ -46,8 +46,10 @@ class SuuntoCoreView extends WatchUi.WatchFace {
     const DIGIT_COLOR = 0xD8DDD0;  // pale grey-green digits
     const MARK_COLOR  = 0xD6DAD2;  // near-white marker / ticks
     const GREY_COLOR  = 0x929890;  // muted grey (complication labels)
-    const GREEN_COLOR = 0x00E64C;  // stealth mode: primary text (night-vision green)
-    const RED_COLOR   = 0xFF3B30;  // stealth mode: secondary text / accents
+    // Stealth palettes sampled from the Suunto Core red display; the green is
+    // matched to the same muted weight (similar luminance/saturation).
+    const RED_COLOR   = 0xB03438;  // stealth red (sampled from reference photo)
+    const GREEN_COLOR = 0x357A38;  // stealth green, same muted weight
 
     // Layout fractions of screen width S
     const DATE_BAND_Y0 = 0.194;
@@ -67,7 +69,7 @@ class SuuntoCoreView extends WatchUi.WatchFace {
     private var _subbed as Array<Complications.Id>;
     private var _slotKey as String = "";
     private var _lastMinute as Number = -1;
-    private var _stealth;
+    private var _theme;
     private var _lastCompUpdate as Number = 0;
 
     function initialize() {
@@ -363,15 +365,18 @@ class SuuntoCoreView extends WatchUi.WatchFace {
         dc.clear();
 
         syncSlots();
-        _stealth = propNumber("stealth", 0) != 0;
+        _theme = propNumber("stealth", 0);
 
         drawMarkers(dc, cx, s);
         drawDate(dc, cx, s);
         drawTime(dc, cx, s);
         drawCompRow(dc, cx, s);
         drawTzRow(dc, cx, s);
-        if (!_stealth) {
+        if (_theme == 0) {
             drawWordmark(dc, cx, s);
+        } else {
+            // stealth themes are monochrome: render the wordmark in the theme colour
+            drawGlyphsCentered(dc, cx, s * WORDMARK_Y, "GARMIN", s * 0.0085, 0.40, s, colPrimary());
         }
 
         _lastMinute = System.getClockTime().min;
@@ -380,7 +385,7 @@ class SuuntoCoreView extends WatchUi.WatchFace {
     // Light triangle at 12 o'clock + ticks at 3 and 9 o'clock.
     function drawMarkers(dc as Dc, cx, s) as Void {
         var cy = s / 2;
-        dc.setColor(_stealth ? RED_COLOR : MARK_COLOR, BG_COLOR);
+        dc.setColor(_theme == 0 ? MARK_COLOR : colPrimary(), BG_COLOR);
         var my = s * 0.058;
         var mw = s / 32;
         if (mw < 9) { mw = 9; }
@@ -455,13 +460,22 @@ class SuuntoCoreView extends WatchUi.WatchFace {
         drawGlyphsCentered(dc, cx + s * 0.05, s * TZ_VAL_Y, val, s * 0.013, 0.55, s, colPrimary());
     }
 
-    // Stealth palette helpers.
+    // Stealth palette helpers: theme 1 = all-red, theme 2 = all-green.
     function colPrimary() {
-        return _stealth ? GREEN_COLOR : DIGIT_COLOR;
+        if (_theme == 1) {
+            return RED_COLOR;
+        }
+        if (_theme == 2) {
+            return GREEN_COLOR;
+        }
+        return DIGIT_COLOR;
     }
 
     function colSecondary() {
-        return _stealth ? RED_COLOR : GREY_COLOR;
+        if (_theme != 0) {
+            return colPrimary();
+        }
+        return GREY_COLOR;
     }
 
     // Official Garmin wordmark near the bottom (small bitmap on Solar/MIP).

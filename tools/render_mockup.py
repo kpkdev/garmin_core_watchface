@@ -22,12 +22,14 @@ LIME = (190, 202, 86)
 WORDMARK = (226, 229, 222)
 MARK = (214, 218, 210)
 
-STEALTH = len(sys.argv) > 3 and sys.argv[3] == "stealth"
+THEME = sys.argv[3] if len(sys.argv) > 3 else "normal"
+# stealth palettes: all text in one muted colour (red sampled from the
+# Suunto Core reference photo; green matched to the same muted weight)
+STEALTH_COLORS = {"stealth": (176, 52, 56), "stealthgreen": (53, 122, 56)}
+STEALTH = THEME in STEALTH_COLORS
 if STEALTH:
-    # stealth palette: green primary text, red secondary/accents
-    DIGIT = (0, 230, 76)
-    GREY = (255, 59, 48)
-    MARK = (255, 59, 48)
+    C = STEALTH_COLORS[THEME]
+    DIGIT = GREY = MARK = C
 
 
 def glyph(ch):
@@ -109,16 +111,18 @@ def main():
     draw_text_centered(d, cx + s * 0.050, s * 0.8015, s, s * 0.0130, DIGIT, 0.55, "14:24")
     draw_text_left(d, cx - s * 0.300, s * 0.8015, s, s * 0.0075, GREY, "UTC+2")
 
-    # Garmin wordmark (falls back to a plain bar); hidden in stealth mode
+    # Garmin wordmark: bitmap in normal mode, glyph-font wordmark in stealth
     wm_path = None if STEALTH else os.path.join(HERE, "..", "..", "garmin_wordmark_pale.png")
     wm = None
     if wm_path and os.path.exists(wm_path):
         wm = Image.open(wm_path).convert("RGBA")
         tw = int(s * 0.24)
         wm = wm.resize((tw, max(1, int(tw * wm.height / wm.width))), Image.LANCZOS)
-    if wm is not None:
+    if STEALTH:
+        draw_text_centered(d, cx, s * 0.895, s, s * 0.0085, MARK, 0.40, "GARMIN")
+    elif wm is not None:
         img.paste(wm, (int(cx - wm.width / 2), int(s * 0.895 - wm.height / 2)), wm)
-    elif not STEALTH:
+    else:
         d.rectangle([cx - s * 0.09, s * 0.885, cx + s * 0.09, s * 0.885 + s * 0.018],
                     fill=WORDMARK)
 

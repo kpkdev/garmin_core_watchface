@@ -14,7 +14,7 @@
         <property id="slot5" type="number">19</property>
         <!-- UTC offset (hours) used by the "second time zone" slot -->
         <property id="tzOffset" type="number">0</property>
-        <!-- 0 = normal pale/grey palette, 1 = stealth (green text, red accents) -->
+        <!-- 0 = normal pale/grey palette, 1 = stealth red, 2 = stealth green -->
         <property id="stealth" type="number">0</property>
     </properties>
 
@@ -25,7 +25,7 @@
         <string id="slot4Title">Complication 4 (right)</string>
         <string id="slot5Title">Bottom slot (second time zone)</string>
         <string id="tzTitle">Second time zone UTC offset</string>
-        <string id="stealthTitle">Stealth mode (red/green)</string>
+        <string id="stealthTitle">Stealth theme</string>
     </strings>
 
     <settings>
@@ -154,8 +154,9 @@
         </setting>
         <setting propertyKey="@Properties.stealth" title="@Strings.stealthTitle">
             <settingConfig type="list">
-                <listEntry value="0">Off</listEntry>
-                <listEntry value="1">Stealth (green text, red accents)</listEntry>
+                <listEntry value="0">Normal (pale grey)</listEntry>
+                <listEntry value="1">Stealth red</listEntry>
+                <listEntry value="2">Stealth green</listEntry>
             </settingConfig>
         </setting>
     </settings>
