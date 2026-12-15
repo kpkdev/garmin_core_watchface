@@ -30,7 +30,28 @@ class SuuntoCoreApp extends Application.AppBase {
     }
 
     function getInitialView() as [Views] or [Views, InputDelegates] {
-        return [new SuuntoCoreView()];
+        // Tap on the face opens the on-watch settings menu.
+        return [new SuuntoCoreView(), new FaceTapDelegate()];
+    }
+
+    // On-watch settings UI (Menu2-based); also used by the system
+    // watch-face settings entry via openAppSettingsEditor().
+    function getSettingsView() as [Views] or [Views, InputDelegates] or Null {
+        return [SettingsMenu.topMenu(), new SettingsTopDelegate()];
+    }
+
+}
+
+// Tap anywhere on the face opens the settings editor.
+class FaceTapDelegate extends WatchUi.WatchFaceDelegate {
+
+    function initialize() {
+        WatchFaceDelegate.initialize();
+    }
+
+    function onTap(clickEvent as ClickEvent) as Lang.Boolean {
+        getApp().openAppSettingsEditor();
+        return true;
     }
 
 }

@@ -1,0 +1,918 @@
+[ @file = "/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SettingsMenu.mc"; @line = 9; @symbol_importdef<0> = [Toybox,9,7,13]; @symbol_importdef<1> = [Application,9,14,25]; ]
+import Toybox.Application;
+[ @file = "/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SettingsMenu.mc"; @line = 10; @symbol_importdef<0> = [Toybox,10,7,13]; @symbol_importdef<1> = [WatchUi,10,14,21]; ]
+import Toybox.WatchUi;
+[ @file = "/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SettingsMenu.mc"; @line = 11; @symbol_importdef<0> = [Toybox,11,7,13]; @symbol_importdef<1> = [Lang,11,14,18]; ]
+import Toybox.Lang;
+[ @file = "/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SettingsMenu.mc"; @line = 14; @position = 6; @symbol_constdef = [SLOT_LABELS,14,6,17]; ]
+const SLOT_LABELS;
+[ @file = "/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SettingsMenu.mc"; @line = 22; @position = 6; @symbol_constdef = [THEME_LABELS,22,6,18]; ]
+const THEME_LABELS;
+[ @file = "/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SettingsMenu.mc"; @line = 24; @symbol_classdef = [SettingsMenu,24,6,18]; ]
+class SettingsMenu {
+    [ @file = "/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SettingsMenu.mc"; @line = 24; ]
+    <init> {
+    }
+    [ @file = "/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SettingsMenu.mc"; @line = 24; ]
+    static
+    <init> {
+    }
+    [ @file = "/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SettingsMenu.mc"; @line = 27; @symbol_functiondef = [topMenu,27,20,27]; @symbol_return<0> = [WatchUi,27,33,40]; @symbol_return<1> = [Menu2,27,41,46]; ]
+    static
+    function topMenu() as WatchUi.Menu2 {
+_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SettingsMenu_mc_27_47_43_4_start:
+[ "/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SettingsMenu.mc" 28 8 ]
+        [ "_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SettingsMenu_mc_27_47_43_4_start" "_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SettingsMenu_mc_27_47_43_4_stop" ]
+        %menu.1 = local;
+        symbol [ menu %menu.1 28 12 16 ];
+        symbol [ WatchUi %tmp.3 28 23 30 ];
+        %tmp.3 = getm $.Toybox.WatchUi;
+        symbol [ Menu2 %tmp.4 28 31 36 ];
+        %tmp.4 = getv function ? %tmp.3 :Menu2;
+        %tmp.5 = newd 1;
+        %tmp.7 = const :title;
+        symbol [ title %tmp.7 28 39 44 const ];
+        symbol [ Rez %tmp.9 28 48 51 ];
+        %tmp.9 = getv ? :Rez;
+        symbol [ Strings %tmp.10 28 52 59 ];
+        %tmp.10 = getv %tmp.9 :Strings;
+        symbol [ appName %tmp.11 28 60 67 ];
+        %tmp.11 = getv %tmp.10 :appName;
+        %tmp.12 = dup %tmp.5;
+        %tmp.13 = aputv %tmp.12 %tmp.7 %tmp.11;
+        %tmp.1 = newc %tmp.4 (%tmp.13);
+        lputv %menu.1 %tmp.1;
+        symbol [ menu %menu.1 28 12 16 ];
+[ "/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SettingsMenu.mc" 29 8 ]
+        [ "_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SettingsMenu_mc_27_47_43_4_start" "_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SettingsMenu_mc_27_47_43_4_stop" ]
+        %titles.2 = local;
+        symbol [ titles %titles.2 29 12 18 ];
+        %tmp.14 = newa 5;
+        symbol [ Rez %tmp.16 30 12 15 ];
+        %tmp.16 = getv ? :Rez;
+        symbol [ Strings %tmp.17 30 16 23 ];
+        %tmp.17 = getv %tmp.16 :Strings;
+        symbol [ slot1Title %tmp.18 30 24 34 ];
+        %tmp.18 = getv %tmp.17 :slot1Title;
+        %tmp.19 = dup %tmp.14;
+        %tmp.20 = aputv %tmp.19 0 %tmp.18;
+        symbol [ Rez %tmp.22 30 36 39 ];
+        %tmp.22 = getv ? :Rez;
+        symbol [ Strings %tmp.23 30 40 47 ];
+        %tmp.23 = getv %tmp.22 :Strings;
+        symbol [ slot2Title %tmp.24 30 48 58 ];
+        %tmp.24 = getv %tmp.23 :slot2Title;
+        %tmp.25 = dup %tmp.20;
+        %tmp.26 = aputv %tmp.25 1 %tmp.24;
+        symbol [ Rez %tmp.28 30 60 63 ];
+        %tmp.28 = getv ? :Rez;
+        symbol [ Strings %tmp.29 30 64 71 ];
+        %tmp.29 = getv %tmp.28 :Strings;
+        symbol [ slot3Title %tmp.30 30 72 82 ];
+        %tmp.30 = getv %tmp.29 :slot3Title;
+        %tmp.31 = dup %tmp.26;
+        %tmp.32 = aputv %tmp.31 2 %tmp.30;
+        symbol [ Rez %tmp.34 31 12 15 ];
+        %tmp.34 = getv ? :Rez;
+        symbol [ Strings %tmp.35 31 16 23 ];
+        %tmp.35 = getv %tmp.34 :Strings;
+        symbol [ slot4Title %tmp.36 31 24 34 ];
+        %tmp.36 = getv %tmp.35 :slot4Title;
+        %tmp.37 = dup %tmp.32;
+        %tmp.38 = aputv %tmp.37 3 %tmp.36;
+        symbol [ Rez %tmp.40 31 36 39 ];
+        %tmp.40 = getv ? :Rez;
+        symbol [ Strings %tmp.41 31 40 47 ];
+        %tmp.41 = getv %tmp.40 :Strings;
+        symbol [ slot5Title %tmp.42 31 48 58 ];
+        %tmp.42 = getv %tmp.41 :slot5Title;
+        %tmp.43 = dup %tmp.38;
+        %tmp.44 = aputv %tmp.43 4 %tmp.42;
+        lputv %titles.2 %tmp.44;
+        symbol [ titles %titles.2 29 12 18 ];
+[ "/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SettingsMenu.mc" 33 8 ]
+        for @_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SettingsMenu_mc_33_8_37_8_for_test @_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SettingsMenu_mc_33_8_37_8_for_incr @_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SettingsMenu_mc_33_8_37_8_for_end;
+_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SettingsMenu_mc_33_8_37_8_for_init:
+        [ "_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SettingsMenu_mc_33_8_37_8_for_begin" "_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SettingsMenu_mc_33_8_37_8_for_end" ]
+        %i.3 = local;
+        symbol [ i %i.3 33 17 18 ];
+        %tmp.45 = 0;
+        lputv %i.3 %tmp.45;
+        symbol [ i %i.3 33 17 18 ];
+_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SettingsMenu_mc_33_8_37_8_for_test:
+        %tmp.46 = lgetv %i.3;
+        symbol [ i %tmp.46 33 24 25 ];
+        %tmp.47 = 5;
+        %tmp.48 = lt %tmp.46 %tmp.47;
+        bf %tmp.48 @_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SettingsMenu_mc_33_8_37_8_for_end;
+_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SettingsMenu_mc_33_8_37_8_for_begin:
+_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SettingsMenu_mc_33_36_37_8_start:
+[ "/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SettingsMenu.mc" 34 12 ]
+        [ "_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SettingsMenu_mc_33_36_37_8_start" "_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SettingsMenu_mc_33_36_37_8_stop" ]
+        %key.4 = local;
+        symbol [ key %key.4 34 16 19 ];
+        %tmp.49 = "slot";
+        %tmp.50 = lgetv %i.3;
+        symbol [ i %tmp.50 34 32 33 ];
+        %tmp.51 = 1;
+        %tmp.52 = add %tmp.50 %tmp.51;
+        symbol [ toString %tmp.53 34 39 47 ];
+        %tmp.53 = getv function %tmp.52 :toString;
+        %tmp.54 = invoke %tmp.52 %tmp.53();
+        %tmp.55 = add %tmp.49 %tmp.54;
+        lputv %key.4 %tmp.55;
+        symbol [ key %key.4 34 16 19 ];
+[ "/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SettingsMenu.mc" 35 12 ]
+        [ "_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SettingsMenu_mc_33_36_37_8_start" "_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SettingsMenu_mc_33_36_37_8_stop" ]
+        %cur.5 = local;
+        symbol [ cur %cur.5 35 16 19 ];
+        symbol [ Application %tmp.56 35 22 33 ];
+        %tmp.56 = getm $.Toybox.Application;
+        symbol [ Properties %tmp.57 35 34 44 ];
+        %tmp.57 = getv %tmp.56 :Properties;
+        symbol [ getValue %tmp.58 35 45 53 ];
+        %tmp.58 = getv function %tmp.57 :getValue;
+        %tmp.59 = lgetv %key.4;
+        symbol [ key %tmp.59 35 54 57 ];
+        %tmp.60 = invoke %tmp.57 %tmp.58(%tmp.59);
+        %tmp.61 = as %tmp.60 Number;
+        symbol [ Number %tmp.61 35 62 68 ];
+        lputv %cur.5 %tmp.61;
+        symbol [ cur %cur.5 35 16 19 ];
+[ "/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SettingsMenu.mc" 36 12 ]
+        %tmp.62 = lgetv %menu.1;
+        symbol [ menu %tmp.62 36 12 16 ];
+        symbol [ addItem %tmp.63 36 17 24 ];
+        %tmp.63 = getv function %tmp.62 :addItem;
+        symbol [ WatchUi %tmp.66 36 29 36 ];
+        %tmp.66 = getm $.Toybox.WatchUi;
+        symbol [ MenuItem %tmp.67 36 37 45 ];
+        %tmp.67 = getv function ? %tmp.66 :MenuItem;
+        %tmp.68 = lgetv %titles.2;
+        symbol [ titles %tmp.68 36 46 52 ];
+        %tmp.69 = lgetv %i.3;
+        symbol [ i %tmp.69 36 53 54 ];
+        %tmp.70 = agetv %tmp.68 %tmp.69;
+        symbol [ SLOT_LABELS %tmp.72 36 57 68 ];
+        %tmp.72 = getv ? :SLOT_LABELS;
+        %tmp.73 = lgetv %cur.5;
+        symbol [ cur %tmp.73 36 69 72 ];
+        %tmp.74 = agetv %tmp.72 %tmp.73;
+        %tmp.75 = lgetv %i.3;
+        symbol [ i %tmp.75 36 75 76 ];
+        %tmp.76 = null;
+        %tmp.64 = newc %tmp.67 (%tmp.70, %tmp.74, %tmp.75, %tmp.76);
+        invoke %tmp.62 %tmp.63(%tmp.64);
+_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SettingsMenu_mc_33_36_37_8_stop:
+_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SettingsMenu_mc_33_8_37_8_for_incr:
+[ "/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SettingsMenu.mc" 33 ]
+        %tmp.79 = lgetv %i.3;
+        symbol [ i %tmp.79 33 31 32 ];
+        %tmp.80 = add %tmp.79 1;
+        lputv %i.3 %tmp.80;
+        symbol [ i %i.3 33 31 32 ];
+        goto @_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SettingsMenu_mc_33_8_37_8_for_test;
+_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SettingsMenu_mc_33_8_37_8_for_end:
+[ "/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SettingsMenu.mc" 38 8 ]
+        [ "_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SettingsMenu_mc_27_47_43_4_start" "_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SettingsMenu_mc_27_47_43_4_stop" ]
+        %tz.6 = local;
+        symbol [ tz %tz.6 38 12 14 ];
+        symbol [ Application %tmp.81 38 17 28 ];
+        %tmp.81 = getm $.Toybox.Application;
+        symbol [ Properties %tmp.82 38 29 39 ];
+        %tmp.82 = getv %tmp.81 :Properties;
+        symbol [ getValue %tmp.83 38 40 48 ];
+        %tmp.83 = getv function %tmp.82 :getValue;
+        %tmp.84 = "tzOffset";
+        %tmp.85 = invoke %tmp.82 %tmp.83(%tmp.84);
+        %tmp.86 = as %tmp.85 Number;
+        symbol [ Number %tmp.86 38 64 70 ];
+        lputv %tz.6 %tmp.86;
+        symbol [ tz %tz.6 38 12 14 ];
+[ "/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SettingsMenu.mc" 39 8 ]
+        %tmp.87 = lgetv %menu.1;
+        symbol [ menu %tmp.87 39 8 12 ];
+        symbol [ addItem %tmp.88 39 13 20 ];
+        %tmp.88 = getv function %tmp.87 :addItem;
+        symbol [ WatchUi %tmp.91 39 25 32 ];
+        %tmp.91 = getm $.Toybox.WatchUi;
+        symbol [ MenuItem %tmp.92 39 33 41 ];
+        %tmp.92 = getv function ? %tmp.91 :MenuItem;
+        symbol [ Rez %tmp.94 39 42 45 ];
+        %tmp.94 = getv ? :Rez;
+        symbol [ Strings %tmp.95 39 46 53 ];
+        %tmp.95 = getv %tmp.94 :Strings;
+        symbol [ tzTitle %tmp.96 39 54 61 ];
+        %tmp.96 = getv %tmp.95 :tzTitle;
+        %tmp.97 = self;
+        symbol [ tzLabel %tmp.98 39 63 70 ];
+        %tmp.98 = getv function %tmp.97 :tzLabel;
+        %tmp.99 = lgetv %tz.6;
+        symbol [ tz %tmp.99 39 71 73 ];
+        %tmp.100 = invoke %tmp.97 %tmp.98(%tmp.99);
+        %tmp.101 = 100;
+        %tmp.102 = null;
+        %tmp.89 = newc %tmp.92 (%tmp.96, %tmp.100, %tmp.101, %tmp.102);
+        invoke %tmp.87 %tmp.88(%tmp.89);
+[ "/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SettingsMenu.mc" 40 8 ]
+        [ "_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SettingsMenu_mc_27_47_43_4_start" "_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SettingsMenu_mc_27_47_43_4_stop" ]
+        %theme.7 = local;
+        symbol [ theme %theme.7 40 12 17 ];
+        symbol [ Application %tmp.103 40 20 31 ];
+        %tmp.103 = getm $.Toybox.Application;
+        symbol [ Properties %tmp.104 40 32 42 ];
+        %tmp.104 = getv %tmp.103 :Properties;
+        symbol [ getValue %tmp.105 40 43 51 ];
+        %tmp.105 = getv function %tmp.104 :getValue;
+        %tmp.106 = "stealth";
+        %tmp.107 = invoke %tmp.104 %tmp.105(%tmp.106);
+        %tmp.108 = as %tmp.107 Number;
+        symbol [ Number %tmp.108 40 66 72 ];
+        lputv %theme.7 %tmp.108;
+        symbol [ theme %theme.7 40 12 17 ];
+[ "/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SettingsMenu.mc" 41 8 ]
+        %tmp.109 = lgetv %menu.1;
+        symbol [ menu %tmp.109 41 8 12 ];
+        symbol [ addItem %tmp.110 41 13 20 ];
+        %tmp.110 = getv function %tmp.109 :addItem;
+        symbol [ WatchUi %tmp.113 41 25 32 ];
+        %tmp.113 = getm $.Toybox.WatchUi;
+        symbol [ MenuItem %tmp.114 41 33 41 ];
+        %tmp.114 = getv function ? %tmp.113 :MenuItem;
+        symbol [ Rez %tmp.116 41 42 45 ];
+        %tmp.116 = getv ? :Rez;
+        symbol [ Strings %tmp.117 41 46 53 ];
+        %tmp.117 = getv %tmp.116 :Strings;
+        symbol [ stealthTitle %tmp.118 41 54 66 ];
+        %tmp.118 = getv %tmp.117 :stealthTitle;
+        symbol [ THEME_LABELS %tmp.120 41 68 80 ];
+        %tmp.120 = getv ? :THEME_LABELS;
+        %tmp.121 = lgetv %theme.7;
+        symbol [ theme %tmp.121 41 81 86 ];
+        %tmp.122 = agetv %tmp.120 %tmp.121;
+        %tmp.123 = 200;
+        %tmp.124 = null;
+        %tmp.111 = newc %tmp.114 (%tmp.118, %tmp.122, %tmp.123, %tmp.124);
+        invoke %tmp.109 %tmp.110(%tmp.111);
+[ "/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SettingsMenu.mc" 42 8 ]
+        %tmp.125 = lgetv %menu.1;
+        symbol [ menu %tmp.125 42 15 19 ];
+        ret %tmp.125;
+_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SettingsMenu_mc_27_47_43_4_stop:
+    }
+    [ @file = "/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SettingsMenu.mc"; @line = 46; @symbol_functiondef = [slotMenu,46,20,28]; @symbol_param<0> = [slot,46,29,33]; @symbol_param<0>_type<0> = [Number,46,37,43]; @symbol_return<0> = [WatchUi,46,48,55]; @symbol_return<1> = [Menu2,46,56,61]; ]
+    static
+    function slotMenu(slot as Number) as WatchUi.Menu2 {
+_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SettingsMenu_mc_46_62_52_4_start:
+[ "/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SettingsMenu.mc" 47 8 ]
+        [ "_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SettingsMenu_mc_46_62_52_4_start" "_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SettingsMenu_mc_46_62_52_4_stop" ]
+        %menu.1 = local;
+        symbol [ menu %menu.1 47 12 16 ];
+        symbol [ WatchUi %tmp.3 47 23 30 ];
+        %tmp.3 = getm $.Toybox.WatchUi;
+        symbol [ Menu2 %tmp.4 47 31 36 ];
+        %tmp.4 = getv function ? %tmp.3 :Menu2;
+        %tmp.5 = newd 1;
+        %tmp.7 = const :title;
+        symbol [ title %tmp.7 47 39 44 const ];
+        symbol [ Rez %tmp.9 47 48 51 ];
+        %tmp.9 = getv ? :Rez;
+        symbol [ Strings %tmp.10 47 52 59 ];
+        %tmp.10 = getv %tmp.9 :Strings;
+        symbol [ slot5Title %tmp.11 47 60 70 ];
+        %tmp.11 = getv %tmp.10 :slot5Title;
+        %tmp.12 = dup %tmp.5;
+        %tmp.13 = aputv %tmp.12 %tmp.7 %tmp.11;
+        %tmp.1 = newc %tmp.4 (%tmp.13);
+        lputv %menu.1 %tmp.1;
+        symbol [ menu %menu.1 47 12 16 ];
+[ "/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SettingsMenu.mc" 48 8 ]
+        for @_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SettingsMenu_mc_48_8_50_8_for_test @_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SettingsMenu_mc_48_8_50_8_for_incr @_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SettingsMenu_mc_48_8_50_8_for_end;
+_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SettingsMenu_mc_48_8_50_8_for_init:
+        [ "_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SettingsMenu_mc_48_8_50_8_for_begin" "_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SettingsMenu_mc_48_8_50_8_for_end" ]
+        %i.2 = local;
+        symbol [ i %i.2 48 17 18 ];
+        %tmp.14 = 0;
+        lputv %i.2 %tmp.14;
+        symbol [ i %i.2 48 17 18 ];
+_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SettingsMenu_mc_48_8_50_8_for_test:
+        %tmp.15 = lgetv %i.2;
+        symbol [ i %tmp.15 48 24 25 ];
+        %tmp.16 = 20;
+        %tmp.17 = lt %tmp.15 %tmp.16;
+        bf %tmp.17 @_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SettingsMenu_mc_48_8_50_8_for_end;
+_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SettingsMenu_mc_48_8_50_8_for_begin:
+_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SettingsMenu_mc_48_37_50_8_start:
+[ "/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SettingsMenu.mc" 49 12 ]
+        %tmp.18 = lgetv %menu.1;
+        symbol [ menu %tmp.18 49 12 16 ];
+        symbol [ addItem %tmp.19 49 17 24 ];
+        %tmp.19 = getv function %tmp.18 :addItem;
+        symbol [ WatchUi %tmp.22 49 29 36 ];
+        %tmp.22 = getm $.Toybox.WatchUi;
+        symbol [ MenuItem %tmp.23 49 37 45 ];
+        %tmp.23 = getv function ? %tmp.22 :MenuItem;
+        symbol [ SLOT_LABELS %tmp.25 49 46 57 ];
+        %tmp.25 = getv ? :SLOT_LABELS;
+        %tmp.26 = lgetv %i.2;
+        symbol [ i %tmp.26 49 58 59 ];
+        %tmp.27 = agetv %tmp.25 %tmp.26;
+        %tmp.28 = null;
+        %tmp.29 = lgetv %i.2;
+        symbol [ i %tmp.29 49 68 69 ];
+        %tmp.30 = null;
+        %tmp.20 = newc %tmp.23 (%tmp.27, %tmp.28, %tmp.29, %tmp.30);
+        invoke %tmp.18 %tmp.19(%tmp.20);
+_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SettingsMenu_mc_48_37_50_8_stop:
+_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SettingsMenu_mc_48_8_50_8_for_incr:
+[ "/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SettingsMenu.mc" 48 ]
+        %tmp.33 = lgetv %i.2;
+        symbol [ i %tmp.33 48 32 33 ];
+        %tmp.34 = add %tmp.33 1;
+        lputv %i.2 %tmp.34;
+        symbol [ i %i.2 48 32 33 ];
+        goto @_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SettingsMenu_mc_48_8_50_8_for_test;
+_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SettingsMenu_mc_48_8_50_8_for_end:
+[ "/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SettingsMenu.mc" 51 8 ]
+        %tmp.35 = lgetv %menu.1;
+        symbol [ menu %tmp.35 51 15 19 ];
+        ret %tmp.35;
+_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SettingsMenu_mc_46_62_52_4_stop:
+    }
+    [ @file = "/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SettingsMenu.mc"; @line = 55; @symbol_functiondef = [tzMenu,55,20,26]; @symbol_return<0> = [WatchUi,55,32,39]; @symbol_return<1> = [Menu2,55,40,45]; ]
+    static
+    function tzMenu() as WatchUi.Menu2 {
+_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SettingsMenu_mc_55_46_61_4_start:
+[ "/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SettingsMenu.mc" 56 8 ]
+        [ "_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SettingsMenu_mc_55_46_61_4_start" "_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SettingsMenu_mc_55_46_61_4_stop" ]
+        %menu.1 = local;
+        symbol [ menu %menu.1 56 12 16 ];
+        symbol [ WatchUi %tmp.3 56 23 30 ];
+        %tmp.3 = getm $.Toybox.WatchUi;
+        symbol [ Menu2 %tmp.4 56 31 36 ];
+        %tmp.4 = getv function ? %tmp.3 :Menu2;
+        %tmp.5 = newd 1;
+        %tmp.7 = const :title;
+        symbol [ title %tmp.7 56 39 44 const ];
+        symbol [ Rez %tmp.9 56 48 51 ];
+        %tmp.9 = getv ? :Rez;
+        symbol [ Strings %tmp.10 56 52 59 ];
+        %tmp.10 = getv %tmp.9 :Strings;
+        symbol [ tzTitle %tmp.11 56 60 67 ];
+        %tmp.11 = getv %tmp.10 :tzTitle;
+        %tmp.12 = dup %tmp.5;
+        %tmp.13 = aputv %tmp.12 %tmp.7 %tmp.11;
+        %tmp.1 = newc %tmp.4 (%tmp.13);
+        lputv %menu.1 %tmp.1;
+        symbol [ menu %menu.1 56 12 16 ];
+[ "/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SettingsMenu.mc" 57 8 ]
+        for @_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SettingsMenu_mc_57_8_59_8_for_test @_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SettingsMenu_mc_57_8_59_8_for_incr @_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SettingsMenu_mc_57_8_59_8_for_end;
+_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SettingsMenu_mc_57_8_59_8_for_init:
+        [ "_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SettingsMenu_mc_57_8_59_8_for_begin" "_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SettingsMenu_mc_57_8_59_8_for_end" ]
+        %o.2 = local;
+        symbol [ o %o.2 57 17 18 ];
+        %tmp.14 = -12;
+        lputv %o.2 %tmp.14;
+        symbol [ o %o.2 57 17 18 ];
+_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SettingsMenu_mc_57_8_59_8_for_test:
+        %tmp.15 = lgetv %o.2;
+        symbol [ o %tmp.15 57 26 27 ];
+        %tmp.16 = 14;
+        %tmp.17 = lte %tmp.15 %tmp.16;
+        bf %tmp.17 @_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SettingsMenu_mc_57_8_59_8_for_end;
+_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SettingsMenu_mc_57_8_59_8_for_begin:
+_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SettingsMenu_mc_57_40_59_8_start:
+[ "/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SettingsMenu.mc" 58 12 ]
+        %tmp.18 = lgetv %menu.1;
+        symbol [ menu %tmp.18 58 12 16 ];
+        symbol [ addItem %tmp.19 58 17 24 ];
+        %tmp.19 = getv function %tmp.18 :addItem;
+        symbol [ WatchUi %tmp.22 58 29 36 ];
+        %tmp.22 = getm $.Toybox.WatchUi;
+        symbol [ MenuItem %tmp.23 58 37 45 ];
+        %tmp.23 = getv function ? %tmp.22 :MenuItem;
+        %tmp.24 = self;
+        symbol [ tzLabel %tmp.25 58 46 53 ];
+        %tmp.25 = getv function %tmp.24 :tzLabel;
+        %tmp.26 = lgetv %o.2;
+        symbol [ o %tmp.26 58 54 55 ];
+        %tmp.27 = invoke %tmp.24 %tmp.25(%tmp.26);
+        %tmp.28 = null;
+        %tmp.29 = lgetv %o.2;
+        symbol [ o %tmp.29 58 64 65 ];
+        %tmp.30 = null;
+        %tmp.20 = newc %tmp.23 (%tmp.27, %tmp.28, %tmp.29, %tmp.30);
+        invoke %tmp.18 %tmp.19(%tmp.20);
+_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SettingsMenu_mc_57_40_59_8_stop:
+_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SettingsMenu_mc_57_8_59_8_for_incr:
+[ "/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SettingsMenu.mc" 57 ]
+        %tmp.33 = lgetv %o.2;
+        symbol [ o %tmp.33 57 35 36 ];
+        %tmp.34 = add %tmp.33 1;
+        lputv %o.2 %tmp.34;
+        symbol [ o %o.2 57 35 36 ];
+        goto @_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SettingsMenu_mc_57_8_59_8_for_test;
+_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SettingsMenu_mc_57_8_59_8_for_end:
+[ "/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SettingsMenu.mc" 60 8 ]
+        %tmp.35 = lgetv %menu.1;
+        symbol [ menu %tmp.35 60 15 19 ];
+        ret %tmp.35;
+_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SettingsMenu_mc_55_46_61_4_stop:
+    }
+    [ @file = "/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SettingsMenu.mc"; @line = 64; @symbol_functiondef = [themeMenu,64,20,29]; @symbol_return<0> = [WatchUi,64,35,42]; @symbol_return<1> = [Menu2,64,43,48]; ]
+    static
+    function themeMenu() as WatchUi.Menu2 {
+_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SettingsMenu_mc_64_49_70_4_start:
+[ "/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SettingsMenu.mc" 65 8 ]
+        [ "_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SettingsMenu_mc_64_49_70_4_start" "_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SettingsMenu_mc_64_49_70_4_stop" ]
+        %menu.1 = local;
+        symbol [ menu %menu.1 65 12 16 ];
+        symbol [ WatchUi %tmp.3 65 23 30 ];
+        %tmp.3 = getm $.Toybox.WatchUi;
+        symbol [ Menu2 %tmp.4 65 31 36 ];
+        %tmp.4 = getv function ? %tmp.3 :Menu2;
+        %tmp.5 = newd 1;
+        %tmp.7 = const :title;
+        symbol [ title %tmp.7 65 39 44 const ];
+        symbol [ Rez %tmp.9 65 48 51 ];
+        %tmp.9 = getv ? :Rez;
+        symbol [ Strings %tmp.10 65 52 59 ];
+        %tmp.10 = getv %tmp.9 :Strings;
+        symbol [ stealthTitle %tmp.11 65 60 72 ];
+        %tmp.11 = getv %tmp.10 :stealthTitle;
+        %tmp.12 = dup %tmp.5;
+        %tmp.13 = aputv %tmp.12 %tmp.7 %tmp.11;
+        %tmp.1 = newc %tmp.4 (%tmp.13);
+        lputv %menu.1 %tmp.1;
+        symbol [ menu %menu.1 65 12 16 ];
+[ "/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SettingsMenu.mc" 66 8 ]
+        for @_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SettingsMenu_mc_66_8_68_8_for_test @_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SettingsMenu_mc_66_8_68_8_for_incr @_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SettingsMenu_mc_66_8_68_8_for_end;
+_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SettingsMenu_mc_66_8_68_8_for_init:
+        [ "_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SettingsMenu_mc_66_8_68_8_for_begin" "_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SettingsMenu_mc_66_8_68_8_for_end" ]
+        %i.2 = local;
+        symbol [ i %i.2 66 17 18 ];
+        %tmp.14 = 0;
+        lputv %i.2 %tmp.14;
+        symbol [ i %i.2 66 17 18 ];
+_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SettingsMenu_mc_66_8_68_8_for_test:
+        %tmp.15 = lgetv %i.2;
+        symbol [ i %tmp.15 66 24 25 ];
+        %tmp.16 = 3;
+        %tmp.17 = lt %tmp.15 %tmp.16;
+        bf %tmp.17 @_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SettingsMenu_mc_66_8_68_8_for_end;
+_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SettingsMenu_mc_66_8_68_8_for_begin:
+_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SettingsMenu_mc_66_36_68_8_start:
+[ "/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SettingsMenu.mc" 67 12 ]
+        %tmp.18 = lgetv %menu.1;
+        symbol [ menu %tmp.18 67 12 16 ];
+        symbol [ addItem %tmp.19 67 17 24 ];
+        %tmp.19 = getv function %tmp.18 :addItem;
+        symbol [ WatchUi %tmp.22 67 29 36 ];
+        %tmp.22 = getm $.Toybox.WatchUi;
+        symbol [ MenuItem %tmp.23 67 37 45 ];
+        %tmp.23 = getv function ? %tmp.22 :MenuItem;
+        symbol [ THEME_LABELS %tmp.25 67 46 58 ];
+        %tmp.25 = getv ? :THEME_LABELS;
+        %tmp.26 = lgetv %i.2;
+        symbol [ i %tmp.26 67 59 60 ];
+        %tmp.27 = agetv %tmp.25 %tmp.26;
+        %tmp.28 = null;
+        %tmp.29 = lgetv %i.2;
+        symbol [ i %tmp.29 67 69 70 ];
+        %tmp.30 = null;
+        %tmp.20 = newc %tmp.23 (%tmp.27, %tmp.28, %tmp.29, %tmp.30);
+        invoke %tmp.18 %tmp.19(%tmp.20);
+_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SettingsMenu_mc_66_36_68_8_stop:
+_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SettingsMenu_mc_66_8_68_8_for_incr:
+[ "/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SettingsMenu.mc" 66 ]
+        %tmp.33 = lgetv %i.2;
+        symbol [ i %tmp.33 66 31 32 ];
+        %tmp.34 = add %tmp.33 1;
+        lputv %i.2 %tmp.34;
+        symbol [ i %i.2 66 31 32 ];
+        goto @_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SettingsMenu_mc_66_8_68_8_for_test;
+_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SettingsMenu_mc_66_8_68_8_for_end:
+[ "/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SettingsMenu.mc" 69 8 ]
+        %tmp.35 = lgetv %menu.1;
+        symbol [ menu %tmp.35 69 15 19 ];
+        ret %tmp.35;
+_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SettingsMenu_mc_64_49_70_4_stop:
+    }
+    [ @file = "/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SettingsMenu.mc"; @line = 72; @symbol_functiondef = [tzLabel,72,20,27]; @symbol_param<0> = [o,72,28,29]; @symbol_param<0>_type<0> = [Number,72,33,39]; @symbol_return<0> = [String,72,44,50]; ]
+    static
+    function tzLabel(o as Number) as String {
+_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SettingsMenu_mc_72_51_80_4_start:
+[ "/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SettingsMenu.mc" 73 8 ]
+_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SettingsMenu_mc_73_8_75_8_if_stmt:
+        %tmp.1 = lgetv %o;
+        symbol [ o %tmp.1 73 12 13 ];
+        %tmp.2 = 0;
+        %tmp.3 = eq %tmp.1 %tmp.2;
+        bf %tmp.3 @_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SettingsMenu_mc_73_8_75_8_if_end;
+_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SettingsMenu_mc_73_8_75_8_if_true:
+_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SettingsMenu_mc_73_20_75_8_start:
+[ "/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SettingsMenu.mc" 74 12 ]
+        %tmp.4 = "UTC";
+        ret %tmp.4;
+_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SettingsMenu_mc_73_20_75_8_stop:
+        goto @_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SettingsMenu_mc_73_8_75_8_if_end;
+_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SettingsMenu_mc_73_8_75_8_if_end:
+[ "/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SettingsMenu.mc" 76 8 ]
+_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SettingsMenu_mc_76_8_78_8_if_stmt:
+        %tmp.5 = lgetv %o;
+        symbol [ o %tmp.5 76 12 13 ];
+        %tmp.6 = 0;
+        %tmp.7 = gt %tmp.5 %tmp.6;
+        bf %tmp.7 @_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SettingsMenu_mc_76_8_78_8_if_end;
+_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SettingsMenu_mc_76_8_78_8_if_true:
+_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SettingsMenu_mc_76_19_78_8_start:
+[ "/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SettingsMenu.mc" 77 12 ]
+        symbol [ Lang %tmp.8 77 19 23 ];
+        %tmp.8 = getm $.Toybox.Lang;
+        symbol [ format %tmp.9 77 24 30 ];
+        %tmp.9 = getv function %tmp.8 :format;
+        %tmp.10 = "UTC+$1$";
+        %tmp.11 = newa 1;
+        %tmp.12 = lgetv %o;
+        symbol [ o %tmp.12 77 43 44 ];
+        %tmp.13 = dup %tmp.11;
+        %tmp.14 = aputv %tmp.13 0 %tmp.12;
+        %tmp.15 = invoke %tmp.8 %tmp.9(%tmp.10, %tmp.14);
+        ret %tmp.15;
+_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SettingsMenu_mc_76_19_78_8_stop:
+        goto @_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SettingsMenu_mc_76_8_78_8_if_end;
+_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SettingsMenu_mc_76_8_78_8_if_end:
+[ "/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SettingsMenu.mc" 79 8 ]
+        symbol [ Lang %tmp.16 79 15 19 ];
+        %tmp.16 = getm $.Toybox.Lang;
+        symbol [ format %tmp.17 79 20 26 ];
+        %tmp.17 = getv function %tmp.16 :format;
+        %tmp.18 = "UTC$1$";
+        %tmp.19 = newa 1;
+        %tmp.20 = lgetv %o;
+        symbol [ o %tmp.20 79 38 39 ];
+        %tmp.21 = dup %tmp.19;
+        %tmp.22 = aputv %tmp.21 0 %tmp.20;
+        %tmp.23 = invoke %tmp.16 %tmp.17(%tmp.18, %tmp.22);
+        ret %tmp.23;
+_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SettingsMenu_mc_72_51_80_4_stop:
+    }
+    [ @file = "/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SettingsMenu.mc"; @line = 83; @symbol_functiondef = [openSubmenu,83,20,31]; @symbol_param<0> = [id,83,32,34]; ]
+    static
+    function openSubmenu(id) as Void {
+_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SettingsMenu_mc_83_44_91_4_start:
+[ "/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SettingsMenu.mc" 84 8 ]
+_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SettingsMenu_mc_84_8_90_8_if_stmt:
+        %tmp.1 = lgetv %id;
+        symbol [ id %tmp.1 84 12 14 ];
+        %tmp.2 = 5;
+        %tmp.3 = lt %tmp.1 %tmp.2;
+        bf %tmp.3 @_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SettingsMenu_mc_84_8_90_8_if_false;
+_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SettingsMenu_mc_84_8_90_8_if_true:
+_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SettingsMenu_mc_84_20_86_8_start:
+[ "/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SettingsMenu.mc" 85 12 ]
+        symbol [ WatchUi %tmp.4 85 12 19 ];
+        %tmp.4 = getm $.Toybox.WatchUi;
+        symbol [ pushView %tmp.5 85 20 28 ];
+        %tmp.5 = getv function %tmp.4 :pushView;
+        %tmp.6 = self;
+        symbol [ slotMenu %tmp.7 85 29 37 ];
+        %tmp.7 = getv function %tmp.6 :slotMenu;
+        %tmp.8 = lgetv %id;
+        symbol [ id %tmp.8 85 38 40 ];
+        %tmp.9 = invoke %tmp.6 %tmp.7(%tmp.8);
+        symbol [ SettingsMenuDelegate %tmp.13 85 47 67 ];
+        %tmp.13 = getv ? :SettingsMenuDelegate;
+        %tmp.14 = "slot";
+        %tmp.15 = lgetv %id;
+        symbol [ id %tmp.15 85 76 78 ];
+        %tmp.10 = newc %tmp.13 (%tmp.14, %tmp.15);
+        symbol [ WatchUi %tmp.16 85 81 88 ];
+        %tmp.16 = getm $.Toybox.WatchUi;
+        symbol [ SLIDE_LEFT %tmp.17 85 89 99 ];
+        %tmp.17 = getv %tmp.16 :SLIDE_LEFT;
+        invoke %tmp.4 %tmp.5(%tmp.9, %tmp.10, %tmp.17);
+_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SettingsMenu_mc_84_20_86_8_stop:
+        goto @_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SettingsMenu_mc_84_8_90_8_if_end;
+_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SettingsMenu_mc_84_8_90_8_if_false:
+[ "/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SettingsMenu.mc" 86 15 ]
+_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SettingsMenu_mc_86_15_90_8_if_stmt:
+        %tmp.18 = lgetv %id;
+        symbol [ id %tmp.18 86 19 21 ];
+        %tmp.19 = 100;
+        %tmp.20 = eq %tmp.18 %tmp.19;
+        bf %tmp.20 @_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SettingsMenu_mc_86_15_90_8_if_else_false;
+_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SettingsMenu_mc_86_15_90_8_if_true:
+_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SettingsMenu_mc_86_30_88_8_start:
+[ "/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SettingsMenu.mc" 87 12 ]
+        symbol [ WatchUi %tmp.21 87 12 19 ];
+        %tmp.21 = getm $.Toybox.WatchUi;
+        symbol [ pushView %tmp.22 87 20 28 ];
+        %tmp.22 = getv function %tmp.21 :pushView;
+        %tmp.23 = self;
+        symbol [ tzMenu %tmp.24 87 29 35 ];
+        %tmp.24 = getv function %tmp.23 :tzMenu;
+        %tmp.25 = invoke %tmp.23 %tmp.24();
+        symbol [ SettingsMenuDelegate %tmp.29 87 43 63 ];
+        %tmp.29 = getv ? :SettingsMenuDelegate;
+        %tmp.30 = "tz";
+        %tmp.31 = 0;
+        %tmp.26 = newc %tmp.29 (%tmp.30, %tmp.31);
+        symbol [ WatchUi %tmp.32 87 74 81 ];
+        %tmp.32 = getm $.Toybox.WatchUi;
+        symbol [ SLIDE_LEFT %tmp.33 87 82 92 ];
+        %tmp.33 = getv %tmp.32 :SLIDE_LEFT;
+        invoke %tmp.21 %tmp.22(%tmp.25, %tmp.26, %tmp.33);
+_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SettingsMenu_mc_86_30_88_8_stop:
+        goto @_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SettingsMenu_mc_86_15_90_8_if_end;
+_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SettingsMenu_mc_86_15_90_8_if_else_false:
+_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SettingsMenu_mc_88_15_90_8_start:
+[ "/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SettingsMenu.mc" 89 12 ]
+        symbol [ WatchUi %tmp.34 89 12 19 ];
+        %tmp.34 = getm $.Toybox.WatchUi;
+        symbol [ pushView %tmp.35 89 20 28 ];
+        %tmp.35 = getv function %tmp.34 :pushView;
+        %tmp.36 = self;
+        symbol [ themeMenu %tmp.37 89 29 38 ];
+        %tmp.37 = getv function %tmp.36 :themeMenu;
+        %tmp.38 = invoke %tmp.36 %tmp.37();
+        symbol [ SettingsMenuDelegate %tmp.42 89 46 66 ];
+        %tmp.42 = getv ? :SettingsMenuDelegate;
+        %tmp.43 = "theme";
+        %tmp.44 = 0;
+        %tmp.39 = newc %tmp.42 (%tmp.43, %tmp.44);
+        symbol [ WatchUi %tmp.45 89 80 87 ];
+        %tmp.45 = getm $.Toybox.WatchUi;
+        symbol [ SLIDE_LEFT %tmp.46 89 88 98 ];
+        %tmp.46 = getv %tmp.45 :SLIDE_LEFT;
+        invoke %tmp.34 %tmp.35(%tmp.38, %tmp.39, %tmp.46);
+_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SettingsMenu_mc_88_15_90_8_stop:
+_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SettingsMenu_mc_86_15_90_8_if_end:
+_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SettingsMenu_mc_84_8_90_8_if_end:
+_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SettingsMenu_mc_83_44_91_4_stop:
+    }
+    [ @file = "/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SettingsMenu.mc"; @line = 94; @symbol_functiondef = [choose,94,20,26]; @symbol_param<0> = [mode,94,27,31]; @symbol_param<1> = [slot,94,33,37]; @symbol_param<2> = [value,94,39,44]; ]
+    static
+    function choose(mode, slot, value) as Void {
+_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SettingsMenu_mc_94_54_103_4_start:
+[ "/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SettingsMenu.mc" 95 8 ]
+_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SettingsMenu_mc_95_8_101_8_if_stmt:
+        %tmp.1 = lgetv %mode;
+        symbol [ mode %tmp.1 95 12 16 ];
+        %tmp.2 = "slot";
+        %tmp.3 = eq %tmp.1 %tmp.2;
+        bf %tmp.3 @_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SettingsMenu_mc_95_8_101_8_if_false;
+_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SettingsMenu_mc_95_8_101_8_if_true:
+_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SettingsMenu_mc_95_28_97_8_start:
+[ "/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SettingsMenu.mc" 96 12 ]
+        symbol [ Application %tmp.4 96 12 23 ];
+        %tmp.4 = getm $.Toybox.Application;
+        symbol [ Properties %tmp.5 96 24 34 ];
+        %tmp.5 = getv %tmp.4 :Properties;
+        symbol [ setValue %tmp.6 96 35 43 ];
+        %tmp.6 = getv function %tmp.5 :setValue;
+        %tmp.7 = "slot";
+        %tmp.8 = lgetv %slot;
+        symbol [ slot %tmp.8 96 54 58 ];
+        %tmp.9 = 1;
+        %tmp.10 = add %tmp.8 %tmp.9;
+        symbol [ toString %tmp.11 96 64 72 ];
+        %tmp.11 = getv function %tmp.10 :toString;
+        %tmp.12 = invoke %tmp.10 %tmp.11();
+        %tmp.13 = add %tmp.7 %tmp.12;
+        %tmp.14 = lgetv %value;
+        symbol [ value %tmp.14 96 76 81 ];
+        invoke %tmp.5 %tmp.6(%tmp.13, %tmp.14);
+_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SettingsMenu_mc_95_28_97_8_stop:
+        goto @_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SettingsMenu_mc_95_8_101_8_if_end;
+_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SettingsMenu_mc_95_8_101_8_if_false:
+[ "/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SettingsMenu.mc" 97 15 ]
+_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SettingsMenu_mc_97_15_101_8_if_stmt:
+        %tmp.15 = lgetv %mode;
+        symbol [ mode %tmp.15 97 19 23 ];
+        %tmp.16 = "tz";
+        %tmp.17 = eq %tmp.15 %tmp.16;
+        bf %tmp.17 @_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SettingsMenu_mc_97_15_101_8_if_else_false;
+_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SettingsMenu_mc_97_15_101_8_if_true:
+_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SettingsMenu_mc_97_33_99_8_start:
+[ "/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SettingsMenu.mc" 98 12 ]
+        symbol [ Application %tmp.18 98 12 23 ];
+        %tmp.18 = getm $.Toybox.Application;
+        symbol [ Properties %tmp.19 98 24 34 ];
+        %tmp.19 = getv %tmp.18 :Properties;
+        symbol [ setValue %tmp.20 98 35 43 ];
+        %tmp.20 = getv function %tmp.19 :setValue;
+        %tmp.21 = "tzOffset";
+        %tmp.22 = lgetv %value;
+        symbol [ value %tmp.22 98 56 61 ];
+        invoke %tmp.19 %tmp.20(%tmp.21, %tmp.22);
+_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SettingsMenu_mc_97_33_99_8_stop:
+        goto @_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SettingsMenu_mc_97_15_101_8_if_end;
+_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SettingsMenu_mc_97_15_101_8_if_else_false:
+_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SettingsMenu_mc_99_15_101_8_start:
+[ "/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SettingsMenu.mc" 100 12 ]
+        symbol [ Application %tmp.23 100 12 23 ];
+        %tmp.23 = getm $.Toybox.Application;
+        symbol [ Properties %tmp.24 100 24 34 ];
+        %tmp.24 = getv %tmp.23 :Properties;
+        symbol [ setValue %tmp.25 100 35 43 ];
+        %tmp.25 = getv function %tmp.24 :setValue;
+        %tmp.26 = "stealth";
+        %tmp.27 = lgetv %value;
+        symbol [ value %tmp.27 100 55 60 ];
+        invoke %tmp.24 %tmp.25(%tmp.26, %tmp.27);
+_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SettingsMenu_mc_99_15_101_8_stop:
+_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SettingsMenu_mc_97_15_101_8_if_end:
+_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SettingsMenu_mc_95_8_101_8_if_end:
+[ "/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SettingsMenu.mc" 102 8 ]
+        symbol [ WatchUi %tmp.28 102 8 15 ];
+        %tmp.28 = getm $.Toybox.WatchUi;
+        symbol [ switchToView %tmp.29 102 16 28 ];
+        %tmp.29 = getv function %tmp.28 :switchToView;
+        %tmp.30 = self;
+        symbol [ topMenu %tmp.31 102 29 36 ];
+        %tmp.31 = getv function %tmp.30 :topMenu;
+        %tmp.32 = invoke %tmp.30 %tmp.31();
+        symbol [ SettingsTopDelegate %tmp.36 102 44 63 ];
+        %tmp.36 = getv ? :SettingsTopDelegate;
+        %tmp.33 = newc %tmp.36 ();
+        symbol [ WatchUi %tmp.37 102 67 74 ];
+        %tmp.37 = getm $.Toybox.WatchUi;
+        symbol [ SLIDE_RIGHT %tmp.38 102 75 86 ];
+        %tmp.38 = getv %tmp.37 :SLIDE_RIGHT;
+        invoke %tmp.28 %tmp.29(%tmp.32, %tmp.33, %tmp.38);
+_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SettingsMenu_mc_94_54_103_4_stop:
+    }
+}
+[ @file = "/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SettingsMenu.mc"; @line = 107; @symbol_classdef = [SettingsTopDelegate,107,6,25]; @symbol_extends<0> = [WatchUi,107,34,41]; @symbol_extends<1> = [Menu2InputDelegate,107,42,60]; ]
+class SettingsTopDelegate extends WatchUi.Menu2InputDelegate {
+    [ @file = "/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SettingsMenu.mc"; @line = 107; ]
+    <init> {
+    }
+    [ @file = "/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SettingsMenu.mc"; @line = 107; ]
+    static
+    <init> {
+    }
+    [ @file = "/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SettingsMenu.mc"; @line = 109; @symbol_functiondef = [initialize,109,13,23]; ]
+    function initialize() as Void {
+_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SettingsMenu_mc_109_26_111_4_start:
+[ "/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SettingsMenu.mc" 110 8 ]
+        symbol [ Menu2InputDelegate %tmp.2 110 8 26 ];
+        %tmp.2 = getv ? :Menu2InputDelegate;
+        symbol [ initialize %tmp.3 110 27 37 ];
+        %tmp.3 = getv function %tmp.2 :initialize;
+        invoke %tmp.2 %tmp.3();
+_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SettingsMenu_mc_109_26_111_4_stop:
+    }
+    [ @file = "/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SettingsMenu.mc"; @line = 113; @symbol_functiondef = [onSelect,113,13,21]; @symbol_param<0> = [menuItem,113,22,30]; @symbol_param<0>_type<0> = [WatchUi,113,34,41]; @symbol_param<0>_type<1> = [MenuItem,113,42,50]; ]
+    function onSelect(menuItem as WatchUi.MenuItem) as Void {
+_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SettingsMenu_mc_113_60_115_4_start:
+[ "/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SettingsMenu.mc" 114 8 ]
+        symbol [ SettingsMenu %tmp.2 114 8 20 ];
+        %tmp.2 = getv ? :SettingsMenu;
+        symbol [ openSubmenu %tmp.3 114 21 32 ];
+        %tmp.3 = getv function %tmp.2 :openSubmenu;
+        %tmp.4 = lgetv %menuItem;
+        symbol [ menuItem %tmp.4 114 33 41 ];
+        symbol [ getId %tmp.5 114 42 47 ];
+        %tmp.5 = getv function %tmp.4 :getId;
+        %tmp.6 = invoke %tmp.4 %tmp.5();
+        invoke %tmp.2 %tmp.3(%tmp.6);
+_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SettingsMenu_mc_113_60_115_4_stop:
+    }
+}
+[ @file = "/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SettingsMenu.mc"; @line = 120; @symbol_classdef = [SettingsMenuDelegate,120,6,26]; @symbol_extends<0> = [WatchUi,120,35,42]; @symbol_extends<1> = [Menu2InputDelegate,120,43,61]; ]
+class SettingsMenuDelegate extends WatchUi.Menu2InputDelegate {
+    [ @file = "/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SettingsMenu.mc"; @line = 120; ]
+    <init> {
+    }
+    [ @file = "/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SettingsMenu.mc"; @line = 120; ]
+    static
+    <init> {
+    }
+    [ @file = "/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SettingsMenu.mc"; @line = 122; @position = 16; @symbol_vardef = [_mode,122,16,21]; ]
+    private
+    var _mode;
+    [ @file = "/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SettingsMenu.mc"; @line = 123; @position = 16; @symbol_vardef = [_slot,123,16,21]; ]
+    private
+    var _slot;
+    [ @file = "/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SettingsMenu.mc"; @line = 125; @symbol_functiondef = [initialize,125,13,23]; @symbol_param<0> = [mode,125,24,28]; @symbol_param<1> = [slot,125,30,34]; ]
+    function initialize(mode, slot) as Void {
+_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SettingsMenu_mc_125_36_129_4_start:
+[ "/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SettingsMenu.mc" 126 8 ]
+        symbol [ Menu2InputDelegate %tmp.2 126 8 26 ];
+        %tmp.2 = getv ? :Menu2InputDelegate;
+        symbol [ initialize %tmp.3 126 27 37 ];
+        %tmp.3 = getv function %tmp.2 :initialize;
+        invoke %tmp.2 %tmp.3();
+[ "/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SettingsMenu.mc" 127 8 ]
+        %tmp.4 = lgetv %mode;
+        symbol [ mode %tmp.4 127 16 20 ];
+        symbol [ _mode ? 127 8 13 ];
+        putv self :_mode %tmp.4;
+[ "/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SettingsMenu.mc" 128 8 ]
+        %tmp.5 = lgetv %slot;
+        symbol [ slot %tmp.5 128 16 20 ];
+        symbol [ _slot ? 128 8 13 ];
+        putv self :_slot %tmp.5;
+_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SettingsMenu_mc_125_36_129_4_stop:
+    }
+    [ @file = "/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SettingsMenu.mc"; @line = 131; @symbol_functiondef = [onSelect,131,13,21]; @symbol_param<0> = [menuItem,131,22,30]; @symbol_param<0>_type<0> = [WatchUi,131,34,41]; @symbol_param<0>_type<1> = [MenuItem,131,42,50]; ]
+    function onSelect(menuItem as WatchUi.MenuItem) as Void {
+_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SettingsMenu_mc_131_60_133_4_start:
+[ "/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SettingsMenu.mc" 132 8 ]
+        symbol [ SettingsMenu %tmp.2 132 8 20 ];
+        %tmp.2 = getv ? :SettingsMenu;
+        symbol [ choose %tmp.3 132 21 27 ];
+        %tmp.3 = getv function %tmp.2 :choose;
+        symbol [ _mode %tmp.5 132 28 33 ];
+        %tmp.5 = getv ? :_mode;
+        symbol [ _slot %tmp.7 132 35 40 ];
+        %tmp.7 = getv ? :_slot;
+        %tmp.8 = lgetv %menuItem;
+        symbol [ menuItem %tmp.8 132 42 50 ];
+        symbol [ getId %tmp.9 132 51 56 ];
+        %tmp.9 = getv function %tmp.8 :getId;
+        %tmp.10 = invoke %tmp.8 %tmp.9();
+        invoke %tmp.2 %tmp.3(%tmp.5, %tmp.7, %tmp.10);
+_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SettingsMenu_mc_131_60_133_4_stop:
+    }
+}
+[ @file = "/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SettingsMenu.mc"; @line = 9; ]
+<init> {
+[ "/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SettingsMenu.mc" 14 6 ]
+    %tmp.11 = newa 20;
+    %tmp.12 = "Off";
+    %tmp.13 = dup %tmp.11;
+    %tmp.14 = aputv %tmp.13 0 %tmp.12;
+    %tmp.15 = "Heart rate";
+    %tmp.16 = dup %tmp.14;
+    %tmp.17 = aputv %tmp.16 1 %tmp.15;
+    %tmp.18 = "Steps";
+    %tmp.19 = dup %tmp.17;
+    %tmp.20 = aputv %tmp.19 2 %tmp.18;
+    %tmp.21 = "Altitude";
+    %tmp.22 = dup %tmp.20;
+    %tmp.23 = aputv %tmp.22 3 %tmp.21;
+    %tmp.24 = "Barometer";
+    %tmp.25 = dup %tmp.23;
+    %tmp.26 = aputv %tmp.25 4 %tmp.24;
+    %tmp.27 = "Temperature";
+    %tmp.28 = dup %tmp.26;
+    %tmp.29 = aputv %tmp.28 5 %tmp.27;
+    %tmp.30 = "Weather";
+    %tmp.31 = dup %tmp.29;
+    %tmp.32 = aputv %tmp.31 6 %tmp.30;
+    %tmp.33 = "Battery";
+    %tmp.34 = dup %tmp.32;
+    %tmp.35 = aputv %tmp.34 7 %tmp.33;
+    %tmp.36 = "Calories";
+    %tmp.37 = dup %tmp.35;
+    %tmp.38 = aputv %tmp.37 8 %tmp.36;
+    %tmp.39 = "Calendar";
+    %tmp.40 = dup %tmp.38;
+    %tmp.41 = aputv %tmp.40 9 %tmp.39;
+    %tmp.42 = "Sunrise";
+    %tmp.43 = dup %tmp.41;
+    %tmp.44 = aputv %tmp.43 10 %tmp.42;
+    %tmp.45 = "Sunset";
+    %tmp.46 = dup %tmp.44;
+    %tmp.47 = aputv %tmp.46 11 %tmp.45;
+    %tmp.48 = "Stress";
+    %tmp.49 = dup %tmp.47;
+    %tmp.50 = aputv %tmp.49 12 %tmp.48;
+    %tmp.51 = "Body Battery";
+    %tmp.52 = dup %tmp.50;
+    %tmp.53 = aputv %tmp.52 13 %tmp.51;
+    %tmp.54 = "Sleep score";
+    %tmp.55 = dup %tmp.53;
+    %tmp.56 = aputv %tmp.55 14 %tmp.54;
+    %tmp.57 = "Pulse ox";
+    %tmp.58 = dup %tmp.56;
+    %tmp.59 = aputv %tmp.58 15 %tmp.57;
+    %tmp.60 = "Intensity minutes";
+    %tmp.61 = dup %tmp.59;
+    %tmp.62 = aputv %tmp.61 16 %tmp.60;
+    %tmp.63 = "Floors climbed";
+    %tmp.64 = dup %tmp.62;
+    %tmp.65 = aputv %tmp.64 17 %tmp.63;
+    %tmp.66 = "Notifications";
+    %tmp.67 = dup %tmp.65;
+    %tmp.68 = aputv %tmp.67 18 %tmp.66;
+    %tmp.69 = "Second time zone";
+    %tmp.70 = dup %tmp.68;
+    %tmp.71 = aputv %tmp.70 19 %tmp.69;
+    putv self :SLOT_LABELS %tmp.71;
+[ "/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SettingsMenu.mc" 22 6 ]
+    %tmp.72 = newa 3;
+    %tmp.73 = "Normal (pale grey)";
+    %tmp.74 = dup %tmp.72;
+    %tmp.75 = aputv %tmp.74 0 %tmp.73;
+    %tmp.76 = "Stealth red";
+    %tmp.77 = dup %tmp.75;
+    %tmp.78 = aputv %tmp.77 1 %tmp.76;
+    %tmp.79 = "Stealth green";
+    %tmp.80 = dup %tmp.78;
+    %tmp.81 = aputv %tmp.80 2 %tmp.79;
+    putv self :THEME_LABELS %tmp.81;
+}

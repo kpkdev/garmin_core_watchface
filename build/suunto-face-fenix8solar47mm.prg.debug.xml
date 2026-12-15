@@ -1,0 +1,914 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<debugInfo>
+    <manifest filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/manifest.xml"/>
+    <pcToLineNum>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SettingsMenu.mc" id="1" lineNum="120" parent="globals/SettingsMenuDelegate" pc="268435460" symbol="&lt;init&gt;"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="2" lineNum="46" parent="globals/FaceTapDelegate" pc="268435472" symbol="&lt;init&gt;"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="3" lineNum="59" parent="globals" pc="268435484" symbol="getApp"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="3" lineNum="60" parent="globals" pc="268435494" symbol="getApp"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/build/gen/006-B4532-00/source/Rez.mcgen" id="4" lineNum="7" parent="globals/Rez" pc="268435505" symbol="&lt;init&gt;"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SettingsMenu.mc" id="5" lineNum="107" parent="globals/SettingsTopDelegate" pc="268435525" symbol="&lt;init&gt;"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="6" lineNum="26" parent="globals/SuuntoCoreApp" pc="268435537" symbol="&lt;init&gt;"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="7" lineNum="63" parent="globals/SuuntoCoreView" pc="268435549" symbol="&lt;init&gt;"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SettingsMenu.mc" id="8" lineNum="125" parent="globals/SettingsMenuDelegate" pc="268435561" symbol="initialize"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SettingsMenu.mc" id="8" lineNum="126" parent="globals/SettingsMenuDelegate" pc="268435563" symbol="initialize"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SettingsMenu.mc" id="8" lineNum="127" parent="globals/SettingsMenuDelegate" pc="268435575" symbol="initialize"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SettingsMenu.mc" id="8" lineNum="128" parent="globals/SettingsMenuDelegate" pc="268435584" symbol="initialize"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SettingsMenu.mc" id="9" lineNum="131" parent="globals/SettingsMenuDelegate" pc="268435594" symbol="onSelect"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SettingsMenu.mc" id="9" lineNum="132" parent="globals/SettingsMenuDelegate" pc="268435596" symbol="onSelect"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/GlyphData.mc" id="10" lineNum="85" parent="globals/GlyphData" pc="268435628" symbol="glyph"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/GlyphData.mc" id="10" lineNum="86" parent="globals/GlyphData" pc="268435631" symbol="glyph"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/GlyphData.mc" id="10" lineNum="87" parent="globals/GlyphData" pc="268435641" symbol="glyph"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/GlyphData.mc" id="10" lineNum="88" parent="globals/GlyphData" pc="268435647" symbol="glyph"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/GlyphData.mc" id="10" lineNum="90" parent="globals/GlyphData" pc="268435652" symbol="glyph"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/GlyphData.mc" id="11" lineNum="8" parent="globals/GlyphData" pc="268435655" symbol="initialize"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/GlyphData.mc" id="11" lineNum="9" parent="globals/GlyphData" pc="268435657" symbol="initialize"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="12" lineNum="48" parent="globals/FaceTapDelegate" pc="268436462" symbol="initialize"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="12" lineNum="49" parent="globals/FaceTapDelegate" pc="268436464" symbol="initialize"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="13" lineNum="52" parent="globals/FaceTapDelegate" pc="268436477" symbol="onTap"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="13" lineNum="53" parent="globals/FaceTapDelegate" pc="268436479" symbol="onTap"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="13" lineNum="54" parent="globals/FaceTapDelegate" pc="268436492" symbol="onTap"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SettingsMenu.mc" id="14" lineNum="72" parent="globals/SettingsMenu" pc="268436494" symbol="tzLabel"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SettingsMenu.mc" id="14" lineNum="73" parent="globals/SettingsMenu" pc="268436496" symbol="tzLabel"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SettingsMenu.mc" id="14" lineNum="74" parent="globals/SettingsMenu" pc="268436503" symbol="tzLabel"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SettingsMenu.mc" id="14" lineNum="76" parent="globals/SettingsMenu" pc="268436512" symbol="tzLabel"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SettingsMenu.mc" id="14" lineNum="77" parent="globals/SettingsMenu" pc="268436519" symbol="tzLabel"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SettingsMenu.mc" id="14" lineNum="79" parent="globals/SettingsMenu" pc="268436549" symbol="tzLabel"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SettingsMenu.mc" id="15" lineNum="46" parent="globals/SettingsMenu" pc="268436576" symbol="slotMenu"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SettingsMenu.mc" id="15" lineNum="47" parent="globals/SettingsMenu" pc="268436579" symbol="slotMenu"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SettingsMenu.mc" id="15" lineNum="48" parent="globals/SettingsMenu" pc="268436633" symbol="slotMenu"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SettingsMenu.mc" id="15" lineNum="49" parent="globals/SettingsMenu" pc="268436644" symbol="slotMenu"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SettingsMenu.mc" id="15" lineNum="51" parent="globals/SettingsMenu" pc="268436698" symbol="slotMenu"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SettingsMenu.mc" id="16" lineNum="83" parent="globals/SettingsMenu" pc="268436701" symbol="openSubmenu"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SettingsMenu.mc" id="16" lineNum="84" parent="globals/SettingsMenu" pc="268436703" symbol="openSubmenu"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SettingsMenu.mc" id="16" lineNum="85" parent="globals/SettingsMenu" pc="268436711" symbol="openSubmenu"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SettingsMenu.mc" id="16" lineNum="86" parent="globals/SettingsMenu" pc="268436764" symbol="openSubmenu"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SettingsMenu.mc" id="16" lineNum="87" parent="globals/SettingsMenu" pc="268436772" symbol="openSubmenu"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SettingsMenu.mc" id="16" lineNum="89" parent="globals/SettingsMenu" pc="268436820" symbol="openSubmenu"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SettingsMenu.mc" id="17" lineNum="55" parent="globals/SettingsMenu" pc="268436866" symbol="tzMenu"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SettingsMenu.mc" id="17" lineNum="56" parent="globals/SettingsMenu" pc="268436869" symbol="tzMenu"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SettingsMenu.mc" id="17" lineNum="57" parent="globals/SettingsMenu" pc="268436923" symbol="tzMenu"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SettingsMenu.mc" id="17" lineNum="58" parent="globals/SettingsMenu" pc="268436935" symbol="tzMenu"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SettingsMenu.mc" id="17" lineNum="60" parent="globals/SettingsMenu" pc="268436991" symbol="tzMenu"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SettingsMenu.mc" id="18" lineNum="94" parent="globals/SettingsMenu" pc="268436994" symbol="choose"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SettingsMenu.mc" id="18" lineNum="95" parent="globals/SettingsMenu" pc="268436996" symbol="choose"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SettingsMenu.mc" id="18" lineNum="96" parent="globals/SettingsMenu" pc="268437007" symbol="choose"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SettingsMenu.mc" id="18" lineNum="97" parent="globals/SettingsMenu" pc="268437042" symbol="choose"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SettingsMenu.mc" id="18" lineNum="98" parent="globals/SettingsMenu" pc="268437053" symbol="choose"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SettingsMenu.mc" id="18" lineNum="100" parent="globals/SettingsMenu" pc="268437076" symbol="choose"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SettingsMenu.mc" id="18" lineNum="102" parent="globals/SettingsMenu" pc="268437096" symbol="choose"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SettingsMenu.mc" id="20" lineNum="64" parent="globals/SettingsMenu" pc="268437136" symbol="themeMenu"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SettingsMenu.mc" id="20" lineNum="65" parent="globals/SettingsMenu" pc="268437139" symbol="themeMenu"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SettingsMenu.mc" id="20" lineNum="66" parent="globals/SettingsMenu" pc="268437193" symbol="themeMenu"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SettingsMenu.mc" id="20" lineNum="67" parent="globals/SettingsMenu" pc="268437204" symbol="themeMenu"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SettingsMenu.mc" id="20" lineNum="69" parent="globals/SettingsMenu" pc="268437258" symbol="themeMenu"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SettingsMenu.mc" id="21" lineNum="27" parent="globals/SettingsMenu" pc="268437261" symbol="topMenu"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SettingsMenu.mc" id="21" lineNum="28" parent="globals/SettingsMenu" pc="268437264" symbol="topMenu"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SettingsMenu.mc" id="21" lineNum="29" parent="globals/SettingsMenu" pc="268437318" symbol="topMenu"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SettingsMenu.mc" id="21" lineNum="33" parent="globals/SettingsMenu" pc="268437434" symbol="topMenu"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SettingsMenu.mc" id="21" lineNum="34" parent="globals/SettingsMenu" pc="268437445" symbol="topMenu"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SettingsMenu.mc" id="21" lineNum="35" parent="globals/SettingsMenu" pc="268437464" symbol="topMenu"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SettingsMenu.mc" id="21" lineNum="36" parent="globals/SettingsMenu" pc="268437480" symbol="topMenu"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SettingsMenu.mc" id="21" lineNum="38" parent="globals/SettingsMenu" pc="268437538" symbol="topMenu"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SettingsMenu.mc" id="21" lineNum="39" parent="globals/SettingsMenu" pc="268437557" symbol="topMenu"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SettingsMenu.mc" id="21" lineNum="40" parent="globals/SettingsMenu" pc="268437621" symbol="topMenu"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SettingsMenu.mc" id="21" lineNum="41" parent="globals/SettingsMenu" pc="268437640" symbol="topMenu"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SettingsMenu.mc" id="21" lineNum="42" parent="globals/SettingsMenu" pc="268437703" symbol="topMenu"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SettingsMenu.mc" id="22" lineNum="109" parent="globals/SettingsTopDelegate" pc="268437706" symbol="initialize"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SettingsMenu.mc" id="22" lineNum="110" parent="globals/SettingsTopDelegate" pc="268437708" symbol="initialize"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SettingsMenu.mc" id="23" lineNum="113" parent="globals/SettingsTopDelegate" pc="268437721" symbol="onSelect"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SettingsMenu.mc" id="23" lineNum="114" parent="globals/SettingsTopDelegate" pc="268437723" symbol="onSelect"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="24" lineNum="39" parent="globals/SuuntoCoreApp" pc="268437745" symbol="getSettingsView"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="24" lineNum="40" parent="globals/SuuntoCoreApp" pc="268437747" symbol="getSettingsView"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="25" lineNum="32" parent="globals/SuuntoCoreApp" pc="268437787" symbol="getInitialView"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="25" lineNum="34" parent="globals/SuuntoCoreApp" pc="268437789" symbol="getInitialView"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="26" lineNum="28" parent="globals/SuuntoCoreApp" pc="268437836" symbol="initialize"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="26" lineNum="29" parent="globals/SuuntoCoreApp" pc="268437838" symbol="initialize"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="27" lineNum="322" parent="globals/SuuntoCoreView" pc="268437851" symbol="cellFor"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="27" lineNum="323" parent="globals/SuuntoCoreView" pc="268437854" symbol="cellFor"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="27" lineNum="324" parent="globals/SuuntoCoreView" pc="268437866" symbol="cellFor"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="27" lineNum="325" parent="globals/SuuntoCoreView" pc="268437873" symbol="cellFor"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="27" lineNum="327" parent="globals/SuuntoCoreView" pc="268437879" symbol="cellFor"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="27" lineNum="328" parent="globals/SuuntoCoreView" pc="268437889" symbol="cellFor"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="27" lineNum="329" parent="globals/SuuntoCoreView" pc="268437897" symbol="cellFor"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="27" lineNum="331" parent="globals/SuuntoCoreView" pc="268437904" symbol="cellFor"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="27" lineNum="332" parent="globals/SuuntoCoreView" pc="268437915" symbol="cellFor"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="27" lineNum="334" parent="globals/SuuntoCoreView" pc="268437925" symbol="cellFor"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="28" lineNum="433" parent="globals/SuuntoCoreView" pc="268437928" symbol="drawTime"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="28" lineNum="434" parent="globals/SuuntoCoreView" pc="268437931" symbol="drawTime"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="28" lineNum="435" parent="globals/SuuntoCoreView" pc="268437943" symbol="drawTime"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="28" lineNum="436" parent="globals/SuuntoCoreView" pc="268437980" symbol="drawTime"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="28" lineNum="437" parent="globals/SuuntoCoreView" pc="268437990" symbol="drawTime"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="28" lineNum="438" parent="globals/SuuntoCoreView" pc="268438011" symbol="drawTime"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="28" lineNum="438" parent="globals/SuuntoCoreView" pc="268438019" symbol="drawTime"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="28" lineNum="439" parent="globals/SuuntoCoreView" pc="268438026" symbol="drawTime"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="29" lineNum="258" parent="globals/SuuntoCoreView" pc="268438065" symbol="compValue"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="29" lineNum="260" parent="globals/SuuntoCoreView" pc="268438068" symbol="compValue"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="29" lineNum="261" parent="globals/SuuntoCoreView" pc="268438084" symbol="compValue"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="29" lineNum="262" parent="globals/SuuntoCoreView" pc="268438101" symbol="compValue"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="29" lineNum="264" parent="globals/SuuntoCoreView" pc="268438121" symbol="compValue"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="29" lineNum="265" parent="globals/SuuntoCoreView" pc="268438140" symbol="compValue"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="29" lineNum="267" parent="globals/SuuntoCoreView" pc="268438162" symbol="compValue"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="30" lineNum="155" parent="globals/SuuntoCoreView" pc="268438168" symbol="syncSlots"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="30" lineNum="156" parent="globals/SuuntoCoreView" pc="268438171" symbol="syncSlots"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="30" lineNum="157" parent="globals/SuuntoCoreView" pc="268438196" symbol="syncSlots"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="30" lineNum="158" parent="globals/SuuntoCoreView" pc="268438221" symbol="syncSlots"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="30" lineNum="159" parent="globals/SuuntoCoreView" pc="268438246" symbol="syncSlots"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="30" lineNum="160" parent="globals/SuuntoCoreView" pc="268438271" symbol="syncSlots"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="30" lineNum="161" parent="globals/SuuntoCoreView" pc="268438296" symbol="syncSlots"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="30" lineNum="163" parent="globals/SuuntoCoreView" pc="268438381" symbol="syncSlots"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="30" lineNum="164" parent="globals/SuuntoCoreView" pc="268438392" symbol="syncSlots"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="30" lineNum="166" parent="globals/SuuntoCoreView" pc="268438396" symbol="syncSlots"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="30" lineNum="167" parent="globals/SuuntoCoreView" pc="268438405" symbol="syncSlots"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="30" lineNum="169" parent="globals/SuuntoCoreView" pc="268438441" symbol="syncSlots"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="30" lineNum="170" parent="globals/SuuntoCoreView" pc="268438461" symbol="syncSlots"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="30" lineNum="172" parent="globals/SuuntoCoreView" pc="268438492" symbol="syncSlots"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="30" lineNum="173" parent="globals/SuuntoCoreView" pc="268438501" symbol="syncSlots"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="30" lineNum="174" parent="globals/SuuntoCoreView" pc="268438512" symbol="syncSlots"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="30" lineNum="175" parent="globals/SuuntoCoreView" pc="268438530" symbol="syncSlots"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="30" lineNum="176" parent="globals/SuuntoCoreView" pc="268438536" symbol="syncSlots"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="30" lineNum="177" parent="globals/SuuntoCoreView" pc="268438551" symbol="syncSlots"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="31" lineNum="349" parent="globals/SuuntoCoreView" pc="268438581" symbol="drawGlyphsLeft"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="31" lineNum="351" parent="globals/SuuntoCoreView" pc="268438584" symbol="drawGlyphsLeft"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="31" lineNum="352" parent="globals/SuuntoCoreView" pc="268438600" symbol="drawGlyphsLeft"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="31" lineNum="353" parent="globals/SuuntoCoreView" pc="268438604" symbol="drawGlyphsLeft"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="31" lineNum="354" parent="globals/SuuntoCoreView" pc="268438620" symbol="drawGlyphsLeft"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="31" lineNum="355" parent="globals/SuuntoCoreView" pc="268438638" symbol="drawGlyphsLeft"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="31" lineNum="356" parent="globals/SuuntoCoreView" pc="268438655" symbol="drawGlyphsLeft"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="31" lineNum="357" parent="globals/SuuntoCoreView" pc="268438661" symbol="drawGlyphsLeft"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="31" lineNum="358" parent="globals/SuuntoCoreView" pc="268438671" symbol="drawGlyphsLeft"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="31" lineNum="360" parent="globals/SuuntoCoreView" pc="268438677" symbol="drawGlyphsLeft"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="31" lineNum="361" parent="globals/SuuntoCoreView" pc="268438683" symbol="drawGlyphsLeft"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="31" lineNum="362" parent="globals/SuuntoCoreView" pc="268438694" symbol="drawGlyphsLeft"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="31" lineNum="363" parent="globals/SuuntoCoreView" pc="268438704" symbol="drawGlyphsLeft"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="31" lineNum="364" parent="globals/SuuntoCoreView" pc="268438711" symbol="drawGlyphsLeft"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="31" lineNum="366" parent="globals/SuuntoCoreView" pc="268438717" symbol="drawGlyphsLeft"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="31" lineNum="367" parent="globals/SuuntoCoreView" pc="268438728" symbol="drawGlyphsLeft"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="31" lineNum="368" parent="globals/SuuntoCoreView" pc="268438741" symbol="drawGlyphsLeft"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="31" lineNum="372" parent="globals/SuuntoCoreView" pc="268438794" symbol="drawGlyphsLeft"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="32" lineNum="108" parent="globals/SuuntoCoreView" pc="268438818" symbol="onLayout"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="32" lineNum="109" parent="globals/SuuntoCoreView" pc="268438820" symbol="onLayout"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="32" lineNum="110" parent="globals/SuuntoCoreView" pc="268438858" symbol="onLayout"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="32" lineNum="111" parent="globals/SuuntoCoreView" pc="268438896" symbol="onLayout"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="32" lineNum="112" parent="globals/SuuntoCoreView" pc="268438914" symbol="onLayout"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="32" lineNum="113" parent="globals/SuuntoCoreView" pc="268438940" symbol="onLayout"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="33" lineNum="338" parent="globals/SuuntoCoreView" pc="268438948" symbol="drawGlyphsCentered"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="33" lineNum="341" parent="globals/SuuntoCoreView" pc="268438951" symbol="drawGlyphsCentered"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="33" lineNum="342" parent="globals/SuuntoCoreView" pc="268438969" symbol="drawGlyphsCentered"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="33" lineNum="343" parent="globals/SuuntoCoreView" pc="268438984" symbol="drawGlyphsCentered"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="33" lineNum="344" parent="globals/SuuntoCoreView" pc="268438994" symbol="drawGlyphsCentered"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="33" lineNum="345" parent="globals/SuuntoCoreView" pc="268439007" symbol="drawGlyphsCentered"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="34" lineNum="464" parent="globals/SuuntoCoreView" pc="268439029" symbol="drawTzRow"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="34" lineNum="465" parent="globals/SuuntoCoreView" pc="268439032" symbol="drawTzRow"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="34" lineNum="466" parent="globals/SuuntoCoreView" pc="268439042" symbol="drawTzRow"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="34" lineNum="467" parent="globals/SuuntoCoreView" pc="268439058" symbol="drawTzRow"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="34" lineNum="468" parent="globals/SuuntoCoreView" pc="268439065" symbol="drawTzRow"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="34" lineNum="469" parent="globals/SuuntoCoreView" pc="268439072" symbol="drawTzRow"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="34" lineNum="470" parent="globals/SuuntoCoreView" pc="268439083" symbol="drawTzRow"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="34" lineNum="471" parent="globals/SuuntoCoreView" pc="268439095" symbol="drawTzRow"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="34" lineNum="472" parent="globals/SuuntoCoreView" pc="268439110" symbol="drawTzRow"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="34" lineNum="473" parent="globals/SuuntoCoreView" pc="268439121" symbol="drawTzRow"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="34" lineNum="474" parent="globals/SuuntoCoreView" pc="268439133" symbol="drawTzRow"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="34" lineNum="475" parent="globals/SuuntoCoreView" pc="268439145" symbol="drawTzRow"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="34" lineNum="476" parent="globals/SuuntoCoreView" pc="268439151" symbol="drawTzRow"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="34" lineNum="479" parent="globals/SuuntoCoreView" pc="268439169" symbol="drawTzRow"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="34" lineNum="480" parent="globals/SuuntoCoreView" pc="268439179" symbol="drawTzRow"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="34" lineNum="481" parent="globals/SuuntoCoreView" pc="268439228" symbol="drawTzRow"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="35" lineNum="146" parent="globals/SuuntoCoreView" pc="268439282" symbol="propNumber"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="35" lineNum="147" parent="globals/SuuntoCoreView" pc="268439285" symbol="propNumber"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="35" lineNum="148" parent="globals/SuuntoCoreView" pc="268439301" symbol="propNumber"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="35" lineNum="149" parent="globals/SuuntoCoreView" pc="268439307" symbol="propNumber"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="35" lineNum="151" parent="globals/SuuntoCoreView" pc="268439313" symbol="propNumber"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="36" lineNum="426" parent="globals/SuuntoCoreView" pc="268439316" symbol="drawDate"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="36" lineNum="427" parent="globals/SuuntoCoreView" pc="268439319" symbol="drawDate"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="36" lineNum="428" parent="globals/SuuntoCoreView" pc="268439334" symbol="drawDate"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="37" lineNum="233" parent="globals/SuuntoCoreView" pc="268439382" symbol="slotLabel"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="37" lineNum="234" parent="globals/SuuntoCoreView" pc="268439384" symbol="slotLabel"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="37" lineNum="234" parent="globals/SuuntoCoreView" pc="268439395" symbol="slotLabel"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="37" lineNum="235" parent="globals/SuuntoCoreView" pc="268439404" symbol="slotLabel"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="37" lineNum="235" parent="globals/SuuntoCoreView" pc="268439415" symbol="slotLabel"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="37" lineNum="236" parent="globals/SuuntoCoreView" pc="268439424" symbol="slotLabel"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="37" lineNum="236" parent="globals/SuuntoCoreView" pc="268439435" symbol="slotLabel"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="37" lineNum="237" parent="globals/SuuntoCoreView" pc="268439444" symbol="slotLabel"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="37" lineNum="237" parent="globals/SuuntoCoreView" pc="268439455" symbol="slotLabel"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="37" lineNum="238" parent="globals/SuuntoCoreView" pc="268439464" symbol="slotLabel"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="37" lineNum="238" parent="globals/SuuntoCoreView" pc="268439475" symbol="slotLabel"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="37" lineNum="239" parent="globals/SuuntoCoreView" pc="268439484" symbol="slotLabel"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="37" lineNum="239" parent="globals/SuuntoCoreView" pc="268439495" symbol="slotLabel"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="37" lineNum="240" parent="globals/SuuntoCoreView" pc="268439504" symbol="slotLabel"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="37" lineNum="240" parent="globals/SuuntoCoreView" pc="268439515" symbol="slotLabel"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="37" lineNum="241" parent="globals/SuuntoCoreView" pc="268439524" symbol="slotLabel"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="37" lineNum="241" parent="globals/SuuntoCoreView" pc="268439535" symbol="slotLabel"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="37" lineNum="242" parent="globals/SuuntoCoreView" pc="268439544" symbol="slotLabel"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="37" lineNum="242" parent="globals/SuuntoCoreView" pc="268439555" symbol="slotLabel"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="37" lineNum="243" parent="globals/SuuntoCoreView" pc="268439564" symbol="slotLabel"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="37" lineNum="243" parent="globals/SuuntoCoreView" pc="268439575" symbol="slotLabel"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="37" lineNum="244" parent="globals/SuuntoCoreView" pc="268439584" symbol="slotLabel"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="37" lineNum="244" parent="globals/SuuntoCoreView" pc="268439595" symbol="slotLabel"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="37" lineNum="245" parent="globals/SuuntoCoreView" pc="268439604" symbol="slotLabel"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="37" lineNum="245" parent="globals/SuuntoCoreView" pc="268439615" symbol="slotLabel"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="37" lineNum="246" parent="globals/SuuntoCoreView" pc="268439624" symbol="slotLabel"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="37" lineNum="246" parent="globals/SuuntoCoreView" pc="268439635" symbol="slotLabel"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="37" lineNum="247" parent="globals/SuuntoCoreView" pc="268439644" symbol="slotLabel"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="37" lineNum="247" parent="globals/SuuntoCoreView" pc="268439655" symbol="slotLabel"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="37" lineNum="248" parent="globals/SuuntoCoreView" pc="268439664" symbol="slotLabel"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="37" lineNum="248" parent="globals/SuuntoCoreView" pc="268439675" symbol="slotLabel"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="37" lineNum="249" parent="globals/SuuntoCoreView" pc="268439684" symbol="slotLabel"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="37" lineNum="249" parent="globals/SuuntoCoreView" pc="268439695" symbol="slotLabel"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="37" lineNum="250" parent="globals/SuuntoCoreView" pc="268439704" symbol="slotLabel"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="37" lineNum="250" parent="globals/SuuntoCoreView" pc="268439715" symbol="slotLabel"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="37" lineNum="251" parent="globals/SuuntoCoreView" pc="268439724" symbol="slotLabel"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="37" lineNum="251" parent="globals/SuuntoCoreView" pc="268439735" symbol="slotLabel"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="37" lineNum="252" parent="globals/SuuntoCoreView" pc="268439744" symbol="slotLabel"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="37" lineNum="252" parent="globals/SuuntoCoreView" pc="268439755" symbol="slotLabel"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="37" lineNum="253" parent="globals/SuuntoCoreView" pc="268439764" symbol="slotLabel"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="38" lineNum="280" parent="globals/SuuntoCoreView" pc="268439770" symbol="pad2"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="38" lineNum="281" parent="globals/SuuntoCoreView" pc="268439773" symbol="pad2"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="38" lineNum="282" parent="globals/SuuntoCoreView" pc="268439801" symbol="pad2"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="38" lineNum="283" parent="globals/SuuntoCoreView" pc="268439809" symbol="pad2"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="38" lineNum="285" parent="globals/SuuntoCoreView" pc="268439822" symbol="pad2"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="39" lineNum="503" parent="globals/SuuntoCoreView" pc="268439825" symbol="drawWordmark"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="39" lineNum="504" parent="globals/SuuntoCoreView" pc="268439828" symbol="drawWordmark"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="39" lineNum="505" parent="globals/SuuntoCoreView" pc="268439835" symbol="drawWordmark"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="39" lineNum="506" parent="globals/SuuntoCoreView" pc="268439844" symbol="drawWordmark"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="39" lineNum="508" parent="globals/SuuntoCoreView" pc="268439854" symbol="drawWordmark"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="39" lineNum="509" parent="globals/SuuntoCoreView" pc="268439860" symbol="drawWordmark"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="39" lineNum="510" parent="globals/SuuntoCoreView" pc="268439870" symbol="drawWordmark"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="39" lineNum="511" parent="globals/SuuntoCoreView" pc="268439880" symbol="drawWordmark"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="39" lineNum="512" parent="globals/SuuntoCoreView" pc="268439896" symbol="drawWordmark"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="40" lineNum="288" parent="globals/SuuntoCoreView" pc="268439946" symbol="tzLabel"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="40" lineNum="289" parent="globals/SuuntoCoreView" pc="268439949" symbol="tzLabel"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="40" lineNum="290" parent="globals/SuuntoCoreView" pc="268439965" symbol="tzLabel"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="40" lineNum="291" parent="globals/SuuntoCoreView" pc="268439972" symbol="tzLabel"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="40" lineNum="293" parent="globals/SuuntoCoreView" pc="268439981" symbol="tzLabel"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="40" lineNum="294" parent="globals/SuuntoCoreView" pc="268439988" symbol="tzLabel"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="40" lineNum="296" parent="globals/SuuntoCoreView" pc="268440018" symbol="tzLabel"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="41" lineNum="135" parent="globals/SuuntoCoreView" pc="268440045" symbol="onComplicationChange"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="41" lineNum="136" parent="globals/SuuntoCoreView" pc="268440048" symbol="onComplicationChange"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="41" lineNum="137" parent="globals/SuuntoCoreView" pc="268440060" symbol="onComplicationChange"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="41" lineNum="138" parent="globals/SuuntoCoreView" pc="268440089" symbol="onComplicationChange"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="41" lineNum="139" parent="globals/SuuntoCoreView" pc="268440114" symbol="onComplicationChange"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="41" lineNum="140" parent="globals/SuuntoCoreView" pc="268440123" symbol="onComplicationChange"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="42" lineNum="183" parent="globals/SuuntoCoreView" pc="268440138" symbol="slotId"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="42" lineNum="184" parent="globals/SuuntoCoreView" pc="268440141" symbol="slotId"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="42" lineNum="185" parent="globals/SuuntoCoreView" pc="268440145" symbol="slotId"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="42" lineNum="186" parent="globals/SuuntoCoreView" pc="268440160" symbol="slotId"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="42" lineNum="188" parent="globals/SuuntoCoreView" pc="268440166" symbol="slotId"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="43" lineNum="495" parent="globals/SuuntoCoreView" pc="268440175" symbol="colSecondary"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="43" lineNum="496" parent="globals/SuuntoCoreView" pc="268440177" symbol="colSecondary"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="43" lineNum="497" parent="globals/SuuntoCoreView" pc="268440187" symbol="colSecondary"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="43" lineNum="499" parent="globals/SuuntoCoreView" pc="268440197" symbol="colSecondary"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="44" lineNum="121" parent="globals/SuuntoCoreView" pc="268440203" symbol="onHide"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="44" lineNum="122" parent="globals/SuuntoCoreView" pc="268440205" symbol="onHide"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="45" lineNum="192" parent="globals/SuuntoCoreView" pc="268440218" symbol="slotCompId"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="45" lineNum="193" parent="globals/SuuntoCoreView" pc="268440220" symbol="slotCompId"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="45" lineNum="194" parent="globals/SuuntoCoreView" pc="268440231" symbol="slotCompId"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="45" lineNum="195" parent="globals/SuuntoCoreView" pc="268440259" symbol="slotCompId"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="45" lineNum="196" parent="globals/SuuntoCoreView" pc="268440270" symbol="slotCompId"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="45" lineNum="197" parent="globals/SuuntoCoreView" pc="268440298" symbol="slotCompId"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="45" lineNum="198" parent="globals/SuuntoCoreView" pc="268440309" symbol="slotCompId"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="45" lineNum="199" parent="globals/SuuntoCoreView" pc="268440337" symbol="slotCompId"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="45" lineNum="200" parent="globals/SuuntoCoreView" pc="268440348" symbol="slotCompId"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="45" lineNum="201" parent="globals/SuuntoCoreView" pc="268440376" symbol="slotCompId"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="45" lineNum="202" parent="globals/SuuntoCoreView" pc="268440387" symbol="slotCompId"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="45" lineNum="203" parent="globals/SuuntoCoreView" pc="268440415" symbol="slotCompId"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="45" lineNum="204" parent="globals/SuuntoCoreView" pc="268440426" symbol="slotCompId"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="45" lineNum="205" parent="globals/SuuntoCoreView" pc="268440454" symbol="slotCompId"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="45" lineNum="206" parent="globals/SuuntoCoreView" pc="268440465" symbol="slotCompId"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="45" lineNum="207" parent="globals/SuuntoCoreView" pc="268440493" symbol="slotCompId"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="45" lineNum="208" parent="globals/SuuntoCoreView" pc="268440504" symbol="slotCompId"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="45" lineNum="209" parent="globals/SuuntoCoreView" pc="268440532" symbol="slotCompId"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="45" lineNum="210" parent="globals/SuuntoCoreView" pc="268440543" symbol="slotCompId"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="45" lineNum="211" parent="globals/SuuntoCoreView" pc="268440571" symbol="slotCompId"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="45" lineNum="212" parent="globals/SuuntoCoreView" pc="268440582" symbol="slotCompId"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="45" lineNum="213" parent="globals/SuuntoCoreView" pc="268440610" symbol="slotCompId"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="45" lineNum="214" parent="globals/SuuntoCoreView" pc="268440621" symbol="slotCompId"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="45" lineNum="215" parent="globals/SuuntoCoreView" pc="268440649" symbol="slotCompId"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="45" lineNum="216" parent="globals/SuuntoCoreView" pc="268440660" symbol="slotCompId"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="45" lineNum="217" parent="globals/SuuntoCoreView" pc="268440688" symbol="slotCompId"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="45" lineNum="218" parent="globals/SuuntoCoreView" pc="268440699" symbol="slotCompId"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="45" lineNum="219" parent="globals/SuuntoCoreView" pc="268440727" symbol="slotCompId"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="45" lineNum="220" parent="globals/SuuntoCoreView" pc="268440738" symbol="slotCompId"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="45" lineNum="221" parent="globals/SuuntoCoreView" pc="268440766" symbol="slotCompId"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="45" lineNum="222" parent="globals/SuuntoCoreView" pc="268440777" symbol="slotCompId"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="45" lineNum="223" parent="globals/SuuntoCoreView" pc="268440805" symbol="slotCompId"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="45" lineNum="224" parent="globals/SuuntoCoreView" pc="268440816" symbol="slotCompId"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="45" lineNum="225" parent="globals/SuuntoCoreView" pc="268440844" symbol="slotCompId"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="45" lineNum="226" parent="globals/SuuntoCoreView" pc="268440855" symbol="slotCompId"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="45" lineNum="227" parent="globals/SuuntoCoreView" pc="268440883" symbol="slotCompId"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="45" lineNum="228" parent="globals/SuuntoCoreView" pc="268440894" symbol="slotCompId"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="45" lineNum="230" parent="globals/SuuntoCoreView" pc="268440922" symbol="slotCompId"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="46" lineNum="116" parent="globals/SuuntoCoreView" pc="268440924" symbol="onShow"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="46" lineNum="117" parent="globals/SuuntoCoreView" pc="268440926" symbol="onShow"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="46" lineNum="118" parent="globals/SuuntoCoreView" pc="268440957" symbol="onShow"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="47" lineNum="443" parent="globals/SuuntoCoreView" pc="268440969" symbol="drawCompRow"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="47" lineNum="444" parent="globals/SuuntoCoreView" pc="268440972" symbol="drawCompRow"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="47" lineNum="445" parent="globals/SuuntoCoreView" pc="268441034" symbol="drawCompRow"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="47" lineNum="446" parent="globals/SuuntoCoreView" pc="268441045" symbol="drawCompRow"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="47" lineNum="447" parent="globals/SuuntoCoreView" pc="268441055" symbol="drawCompRow"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="47" lineNum="448" parent="globals/SuuntoCoreView" pc="268441062" symbol="drawCompRow"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="47" lineNum="449" parent="globals/SuuntoCoreView" pc="268441073" symbol="drawCompRow"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="47" lineNum="450" parent="globals/SuuntoCoreView" pc="268441100" symbol="drawCompRow"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="47" lineNum="451" parent="globals/SuuntoCoreView" pc="268441111" symbol="drawCompRow"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="47" lineNum="452" parent="globals/SuuntoCoreView" pc="268441123" symbol="drawCompRow"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="47" lineNum="453" parent="globals/SuuntoCoreView" pc="268441129" symbol="drawCompRow"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="47" lineNum="456" parent="globals/SuuntoCoreView" pc="268441147" symbol="drawCompRow"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="47" lineNum="457" parent="globals/SuuntoCoreView" pc="268441194" symbol="drawCompRow"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="48" lineNum="485" parent="globals/SuuntoCoreView" pc="268441260" symbol="colPrimary"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="48" lineNum="486" parent="globals/SuuntoCoreView" pc="268441262" symbol="colPrimary"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="48" lineNum="487" parent="globals/SuuntoCoreView" pc="268441273" symbol="colPrimary"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="48" lineNum="489" parent="globals/SuuntoCoreView" pc="268441282" symbol="colPrimary"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="48" lineNum="490" parent="globals/SuuntoCoreView" pc="268441293" symbol="colPrimary"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="48" lineNum="492" parent="globals/SuuntoCoreView" pc="268441301" symbol="colPrimary"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="49" lineNum="302" parent="globals/SuuntoCoreView" pc="268441307" symbol="glyphCells"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="49" lineNum="303" parent="globals/SuuntoCoreView" pc="268441310" symbol="glyphCells"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="49" lineNum="304" parent="globals/SuuntoCoreView" pc="268441313" symbol="glyphCells"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="49" lineNum="305" parent="globals/SuuntoCoreView" pc="268441316" symbol="glyphCells"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="49" lineNum="306" parent="globals/SuuntoCoreView" pc="268441332" symbol="glyphCells"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="49" lineNum="307" parent="globals/SuuntoCoreView" pc="268441350" symbol="glyphCells"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="49" lineNum="308" parent="globals/SuuntoCoreView" pc="268441367" symbol="glyphCells"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="49" lineNum="309" parent="globals/SuuntoCoreView" pc="268441371" symbol="glyphCells"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="49" lineNum="310" parent="globals/SuuntoCoreView" pc="268441377" symbol="glyphCells"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="49" lineNum="312" parent="globals/SuuntoCoreView" pc="268441386" symbol="glyphCells"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="49" lineNum="313" parent="globals/SuuntoCoreView" pc="268441393" symbol="glyphCells"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="49" lineNum="315" parent="globals/SuuntoCoreView" pc="268441410" symbol="glyphCells"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="49" lineNum="316" parent="globals/SuuntoCoreView" pc="268441418" symbol="glyphCells"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="49" lineNum="318" parent="globals/SuuntoCoreView" pc="268441431" symbol="glyphCells"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="50" lineNum="271" parent="globals/SuuntoCoreView" pc="268441434" symbol="tzTimeString"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="50" lineNum="272" parent="globals/SuuntoCoreView" pc="268441437" symbol="tzTimeString"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="50" lineNum="273" parent="globals/SuuntoCoreView" pc="268441462" symbol="tzTimeString"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="50" lineNum="274" parent="globals/SuuntoCoreView" pc="268441483" symbol="tzTimeString"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="50" lineNum="275" parent="globals/SuuntoCoreView" pc="268441495" symbol="tzTimeString"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="50" lineNum="276" parent="globals/SuuntoCoreView" pc="268441515" symbol="tzTimeString"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="50" lineNum="277" parent="globals/SuuntoCoreView" pc="268441541" symbol="tzTimeString"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="51" lineNum="407" parent="globals/SuuntoCoreView" pc="268441569" symbol="drawMarkers"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="51" lineNum="408" parent="globals/SuuntoCoreView" pc="268441572" symbol="drawMarkers"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="51" lineNum="409" parent="globals/SuuntoCoreView" pc="268441579" symbol="drawMarkers"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="51" lineNum="410" parent="globals/SuuntoCoreView" pc="268441617" symbol="drawMarkers"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="51" lineNum="411" parent="globals/SuuntoCoreView" pc="268441627" symbol="drawMarkers"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="51" lineNum="412" parent="globals/SuuntoCoreView" pc="268441634" symbol="drawMarkers"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="51" lineNum="412" parent="globals/SuuntoCoreView" pc="268441642" symbol="drawMarkers"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="51" lineNum="413" parent="globals/SuuntoCoreView" pc="268441649" symbol="drawMarkers"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="51" lineNum="414" parent="globals/SuuntoCoreView" pc="268441656" symbol="drawMarkers"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="51" lineNum="414" parent="globals/SuuntoCoreView" pc="268441664" symbol="drawMarkers"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="51" lineNum="415" parent="globals/SuuntoCoreView" pc="268441671" symbol="drawMarkers"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="51" lineNum="416" parent="globals/SuuntoCoreView" pc="268441751" symbol="drawMarkers"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="51" lineNum="417" parent="globals/SuuntoCoreView" pc="268441758" symbol="drawMarkers"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="51" lineNum="418" parent="globals/SuuntoCoreView" pc="268441768" symbol="drawMarkers"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="51" lineNum="419" parent="globals/SuuntoCoreView" pc="268441778" symbol="drawMarkers"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="51" lineNum="420" parent="globals/SuuntoCoreView" pc="268441785" symbol="drawMarkers"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="51" lineNum="420" parent="globals/SuuntoCoreView" pc="268441793" symbol="drawMarkers"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="51" lineNum="421" parent="globals/SuuntoCoreView" pc="268441800" symbol="drawMarkers"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="51" lineNum="422" parent="globals/SuuntoCoreView" pc="268441830" symbol="drawMarkers"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="52" lineNum="96" parent="globals/SuuntoCoreView" pc="268441861" symbol="initialize"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="52" lineNum="97" parent="globals/SuuntoCoreView" pc="268441863" symbol="initialize"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="52" lineNum="98" parent="globals/SuuntoCoreView" pc="268441875" symbol="initialize"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="52" lineNum="99" parent="globals/SuuntoCoreView" pc="268441900" symbol="initialize"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="52" lineNum="100" parent="globals/SuuntoCoreView" pc="268441931" symbol="initialize"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="52" lineNum="101" parent="globals/SuuntoCoreView" pc="268441943" symbol="initialize"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="52" lineNum="104" parent="globals/SuuntoCoreView" pc="268441955" symbol="initialize"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="52" lineNum="105" parent="globals/SuuntoCoreView" pc="268441964" symbol="initialize"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="53" lineNum="378" parent="globals/SuuntoCoreView" pc="268441994" symbol="onUpdate"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="53" lineNum="379" parent="globals/SuuntoCoreView" pc="268441997" symbol="onUpdate"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="53" lineNum="380" parent="globals/SuuntoCoreView" pc="268442006" symbol="onUpdate"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="53" lineNum="381" parent="globals/SuuntoCoreView" pc="268442015" symbol="onUpdate"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="53" lineNum="382" parent="globals/SuuntoCoreView" pc="268442019" symbol="onUpdate"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="53" lineNum="383" parent="globals/SuuntoCoreView" pc="268442026" symbol="onUpdate"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="53" lineNum="385" parent="globals/SuuntoCoreView" pc="268442033" symbol="onUpdate"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="53" lineNum="386" parent="globals/SuuntoCoreView" pc="268442051" symbol="onUpdate"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="53" lineNum="388" parent="globals/SuuntoCoreView" pc="268442059" symbol="onUpdate"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="53" lineNum="389" parent="globals/SuuntoCoreView" pc="268442066" symbol="onUpdate"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="53" lineNum="391" parent="globals/SuuntoCoreView" pc="268442087" symbol="onUpdate"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="53" lineNum="392" parent="globals/SuuntoCoreView" pc="268442102" symbol="onUpdate"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="53" lineNum="393" parent="globals/SuuntoCoreView" pc="268442117" symbol="onUpdate"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="53" lineNum="394" parent="globals/SuuntoCoreView" pc="268442132" symbol="onUpdate"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="53" lineNum="395" parent="globals/SuuntoCoreView" pc="268442147" symbol="onUpdate"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="53" lineNum="396" parent="globals/SuuntoCoreView" pc="268442162" symbol="onUpdate"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="53" lineNum="397" parent="globals/SuuntoCoreView" pc="268442172" symbol="onUpdate"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="53" lineNum="400" parent="globals/SuuntoCoreView" pc="268442190" symbol="onUpdate"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="53" lineNum="403" parent="globals/SuuntoCoreView" pc="268442237" symbol="onUpdate"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="54" lineNum="126" parent="globals/SuuntoCoreView" pc="268442260" symbol="onTimer"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="54" lineNum="127" parent="globals/SuuntoCoreView" pc="268442263" symbol="onTimer"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="54" lineNum="128" parent="globals/SuuntoCoreView" pc="268442275" symbol="onTimer"/>
+        <entry filename="/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" id="54" lineNum="129" parent="globals/SuuntoCoreView" pc="268442290" symbol="onTimer"/>
+    </pcToLineNum>
+    <symbolTable>
+        <entry id="8388639" module="true" symbol="Graphics"/>
+        <entry id="18" method="true" symbol="glyph"/>
+        <entry field="true" id="37" symbol="&lt;globals/SuuntoCoreView/&lt;&gt;_wmSmall&gt;"/>
+        <entry field="true" id="26" symbol="&lt;globals/SuuntoCoreView/&lt;&gt;_dateId&gt;"/>
+        <entry id="21" method="true" symbol="slotMenu"/>
+        <entry id="8388632" method="true" symbol="&lt;init&gt;"/>
+        <entry id="43" method="true" symbol="drawDate"/>
+        <entry id="14" symbol="THEME_LABELS"/>
+        <entry id="38" method="true" symbol="cellFor"/>
+        <entry id="56" method="true" symbol="slotId"/>
+        <entry id="42" method="true" symbol="drawCompRow"/>
+        <entry field="true" id="33" symbol="&lt;globals/SuuntoCoreView/&lt;&gt;_subbed&gt;"/>
+        <entry id="9" object="true" symbol="SettingsMenu"/>
+        <entry field="true" id="65" symbol="slot2Title"/>
+        <entry id="10" object="true" symbol="SettingsMenuDelegate"/>
+        <entry id="53" method="true" symbol="pad2"/>
+        <entry id="45" method="true" symbol="drawGlyphsLeft"/>
+        <entry field="true" id="8388611" module="true" symbol="Toybox"/>
+        <entry id="20" method="true" symbol="openSubmenu"/>
+        <entry field="true" id="15" symbol="&lt;globals/SettingsMenuDelegate/&lt;&gt;_mode&gt;"/>
+        <entry id="19" method="true" symbol="choose"/>
+        <entry field="true" id="67" symbol="slot4Title"/>
+        <entry id="47" method="true" symbol="drawTime"/>
+        <entry id="7" object="true" symbol="GlyphData"/>
+        <entry id="4" module="true" symbol="globals/Rez/Strings"/>
+        <entry id="49" method="true" symbol="drawWordmark"/>
+        <entry id="8388648" module="true" symbol="WatchUi"/>
+        <entry id="24" method="true" symbol="tzLabel"/>
+        <entry id="2" module="true" symbol="globals/Rez"/>
+        <entry id="59" method="true" symbol="tzTimeString"/>
+        <entry id="58" method="true" symbol="syncSlots"/>
+        <entry id="8389124" method="true" symbol="onUpdate"/>
+        <entry id="8388771" module="true" object="true" symbol="Drawables"/>
+        <entry id="8389275" method="true" symbol="getApp"/>
+        <entry id="22" method="true" symbol="themeMenu"/>
+        <entry id="8389122" method="true" symbol="onLayout"/>
+        <entry id="57" method="true" symbol="slotLabel"/>
+        <entry field="true" id="32" symbol="&lt;globals/SuuntoCoreView/&lt;&gt;_slotOrder&gt;"/>
+        <entry id="44" method="true" symbol="drawGlyphsCentered"/>
+        <entry id="8389098" method="true" symbol="onTap"/>
+        <entry id="54" method="true" symbol="propNumber"/>
+        <entry field="true" id="17" symbol="_g"/>
+        <entry id="12" object="true" symbol="SuuntoCoreApp"/>
+        <entry id="3" module="true" symbol="globals/Rez/Drawables"/>
+        <entry field="true" id="28" symbol="&lt;globals/SuuntoCoreView/&lt;&gt;_lastCompUpdate&gt;"/>
+        <entry field="true" id="36" symbol="&lt;globals/SuuntoCoreView/&lt;&gt;_wmLarge&gt;"/>
+        <entry field="true" id="64" symbol="slot1Title"/>
+        <entry id="6" object="true" symbol="FaceTapDelegate"/>
+        <entry id="8388644" module="true" symbol="System"/>
+        <entry field="true" id="69" symbol="stealthTitle"/>
+        <entry field="true" id="27" symbol="&lt;globals/SuuntoCoreView/&lt;&gt;_glyphs&gt;"/>
+        <entry id="23" method="true" symbol="topMenu"/>
+        <entry field="true" id="61" symbol="WordmarkLarge"/>
+        <entry id="8389619" method="true" symbol="onSelect"/>
+        <entry id="40" method="true" symbol="colSecondary"/>
+        <entry id="8388645" module="true" symbol="Time"/>
+        <entry id="8388769" module="true" object="true" symbol="Rez"/>
+        <entry id="41" method="true" symbol="compValue"/>
+        <entry id="8388640" module="true" symbol="Lang"/>
+        <entry id="39" method="true" symbol="colPrimary"/>
+        <entry field="true" id="66" symbol="slot3Title"/>
+        <entry field="true" id="60" symbol="LauncherIcon"/>
+        <entry field="true" id="62" symbol="WordmarkSmall"/>
+        <entry id="8388610" symbol="statics"/>
+        <entry id="8389123" method="true" symbol="onShow"/>
+        <entry id="8389350" module="true" symbol="globals"/>
+        <entry id="8391962" module="true" symbol="Complications"/>
+        <entry id="8388770" module="true" object="true" symbol="Strings"/>
+        <entry field="true" id="30" symbol="&lt;globals/SuuntoCoreView/&lt;&gt;_slotIds&gt;"/>
+        <entry id="8388702" method="true" symbol="initialize"/>
+        <entry id="55" method="true" symbol="slotCompId"/>
+        <entry id="11" object="true" symbol="SettingsTopDelegate"/>
+        <entry field="true" id="68" symbol="slot5Title"/>
+        <entry field="true" id="63" symbol="appName"/>
+        <entry id="8388641" module="true" symbol="Math"/>
+        <entry field="true" id="34" symbol="&lt;globals/SuuntoCoreView/&lt;&gt;_theme&gt;"/>
+        <entry id="51" method="true" symbol="onComplicationChange"/>
+        <entry id="8391703" method="true" symbol="getSettingsView"/>
+        <entry id="5" module="true" symbol="globals/SettingsMenu/&lt;statics&gt;"/>
+        <entry id="8389280" method="true" symbol="getInitialView"/>
+        <entry field="true" id="29" symbol="&lt;globals/SuuntoCoreView/&lt;&gt;_lastMinute&gt;"/>
+        <entry id="13" object="true" symbol="SuuntoCoreView"/>
+        <entry field="true" id="35" symbol="&lt;globals/SuuntoCoreView/&lt;&gt;_timer&gt;"/>
+        <entry id="46" method="true" symbol="drawMarkers"/>
+        <entry field="true" id="31" symbol="&lt;globals/SuuntoCoreView/&lt;&gt;_slotKey&gt;"/>
+        <entry id="8388646" module="true" object="true" symbol="Timer"/>
+        <entry id="50" method="true" symbol="glyphCells"/>
+        <entry id="48" method="true" symbol="drawTzRow"/>
+        <entry field="true" id="16" symbol="&lt;globals/SettingsMenuDelegate/&lt;&gt;_slot&gt;"/>
+        <entry id="8389125" method="true" symbol="onHide"/>
+        <entry id="8388635" module="true" symbol="Application"/>
+        <entry field="true" id="8389642" symbol="title"/>
+        <entry id="8" symbol="SLOT_LABELS"/>
+        <entry id="52" method="true" symbol="onTimer"/>
+        <entry id="25" method="true" symbol="tzMenu"/>
+        <entry field="true" id="70" symbol="tzTitle"/>
+    </symbolTable>
+    <localVars>
+        <entry arg="true" endPc="268435593" name="mode" stackId="1" startPc="268435561"/>
+        <entry arg="true" endPc="268435593" name="slot" stackId="2" startPc="268435561"/>
+        <entry arg="true" endPc="268435627" name="menuItem" stackId="1" startPc="268435594"/>
+        <entry arg="true" endPc="268435654" name="ch" stackId="1" startPc="268435628"/>
+        <entry endPc="268435654" name="v" stackId="2" startPc="268435631"/>
+        <entry arg="true" endPc="268436493" name="clickEvent" stackId="1" startPc="268436477"/>
+        <entry arg="true" endPc="268436575" name="o" stackId="1" startPc="268436494"/>
+        <entry arg="true" endPc="268436700" name="slot" stackId="1" startPc="268436576"/>
+        <entry endPc="268436700" name="menu" stackId="2" startPc="268436579"/>
+        <entry endPc="268436697" name="i" stackId="3" startPc="268436644"/>
+        <entry arg="true" endPc="268436865" name="id" stackId="1" startPc="268436701"/>
+        <entry endPc="268436993" name="menu" stackId="1" startPc="268436869"/>
+        <entry endPc="268436990" name="o" stackId="2" startPc="268436935"/>
+        <entry arg="true" endPc="268437135" name="mode" stackId="1" startPc="268436994"/>
+        <entry arg="true" endPc="268437135" name="slot" stackId="2" startPc="268436994"/>
+        <entry arg="true" endPc="268437135" name="value" stackId="3" startPc="268436994"/>
+        <entry endPc="268437260" name="menu" stackId="1" startPc="268437139"/>
+        <entry endPc="268437257" name="i" stackId="2" startPc="268437204"/>
+        <entry endPc="268437705" name="menu" stackId="1" startPc="268437264"/>
+        <entry endPc="268437705" name="titles" stackId="2" startPc="268437264"/>
+        <entry endPc="268437537" name="i" stackId="3" startPc="268437445"/>
+        <entry endPc="268437527" name="key" stackId="4" startPc="268437445"/>
+        <entry endPc="268437527" name="cur" stackId="5" startPc="268437445"/>
+        <entry endPc="268437705" name="tz" stackId="6" startPc="268437264"/>
+        <entry endPc="268437705" name="theme" stackId="7" startPc="268437264"/>
+        <entry arg="true" endPc="268437744" name="menuItem" stackId="1" startPc="268437721"/>
+        <entry arg="true" endPc="268437927" name="str" stackId="1" startPc="268437851"/>
+        <entry arg="true" endPc="268437927" name="baseCell" stackId="2" startPc="268437851"/>
+        <entry arg="true" endPc="268437927" name="maxFrac" stackId="3" startPc="268437851"/>
+        <entry arg="true" endPc="268437927" name="s" stackId="4" startPc="268437851"/>
+        <entry endPc="268437927" name="cells" stackId="5" startPc="268437854"/>
+        <entry endPc="268437927" name="c" stackId="6" startPc="268437854"/>
+        <entry arg="true" endPc="268438064" name="dc" stackId="1" startPc="268437928"/>
+        <entry arg="true" endPc="268438064" name="cx" stackId="2" startPc="268437928"/>
+        <entry arg="true" endPc="268438064" name="s" stackId="3" startPc="268437928"/>
+        <entry endPc="268438063" name="ct" stackId="4" startPc="268437931"/>
+        <entry endPc="268438063" name="txt" stackId="5" startPc="268437931"/>
+        <entry endPc="268438063" name="cell" stackId="6" startPc="268437931"/>
+        <entry endPc="268438063" name="maxc" stackId="7" startPc="268437931"/>
+        <entry arg="true" endPc="268438167" name="id" stackId="1" startPc="268438065"/>
+        <entry endPc="268438114" name="comp" stackId="2" startPc="268438068"/>
+        <entry endPc="268438156" name="ex" stackId="3" startPc="268438121"/>
+        <entry endPc="268438579" name="a" stackId="1" startPc="268438171"/>
+        <entry endPc="268438579" name="b" stackId="2" startPc="268438171"/>
+        <entry endPc="268438579" name="c" stackId="3" startPc="268438171"/>
+        <entry endPc="268438579" name="d" stackId="4" startPc="268438171"/>
+        <entry endPc="268438579" name="e" stackId="5" startPc="268438171"/>
+        <entry endPc="268438579" name="key" stackId="6" startPc="268438171"/>
+        <entry endPc="268438491" name="j" stackId="7" startPc="268438461"/>
+        <entry endPc="268438579" name="k" stackId="8" startPc="268438512"/>
+        <entry endPc="268438569" name="cid" stackId="9" startPc="268438512"/>
+        <entry arg="true" endPc="268438817" name="dc" stackId="1" startPc="268438581"/>
+        <entry arg="true" endPc="268438817" name="x" stackId="2" startPc="268438581"/>
+        <entry arg="true" endPc="268438817" name="ytop" stackId="3" startPc="268438581"/>
+        <entry arg="true" endPc="268438817" name="str" stackId="4" startPc="268438581"/>
+        <entry arg="true" endPc="268438817" name="cell" stackId="5" startPc="268438581"/>
+        <entry arg="true" endPc="268438817" name="color" stackId="6" startPc="268438581"/>
+        <entry endPc="268438816" name="cx" stackId="7" startPc="268438584"/>
+        <entry endPc="268438816" name="i" stackId="8" startPc="268438620"/>
+        <entry endPc="268438806" name="ch" stackId="9" startPc="268438620"/>
+        <entry endPc="268438806" name="g" stackId="10" startPc="268438620"/>
+        <entry endPc="268438806" name="w" stackId="11" startPc="268438620"/>
+        <entry endPc="268438793" name="r" stackId="12" startPc="268438694"/>
+        <entry endPc="268438783" name="mask" stackId="13" startPc="268438694"/>
+        <entry endPc="268438783" name="c" stackId="14" startPc="268438728"/>
+        <entry arg="true" endPc="268438947" name="dc" stackId="1" startPc="268438818"/>
+        <entry arg="true" endPc="268439028" name="dc" stackId="1" startPc="268438948"/>
+        <entry arg="true" endPc="268439028" name="xc" stackId="2" startPc="268438948"/>
+        <entry arg="true" endPc="268439028" name="cy" stackId="3" startPc="268438948"/>
+        <entry arg="true" endPc="268439028" name="str" stackId="4" startPc="268438948"/>
+        <entry arg="true" endPc="268439028" name="baseCell" stackId="5" startPc="268438948"/>
+        <entry arg="true" endPc="268439028" name="maxFrac" stackId="6" startPc="268438948"/>
+        <entry arg="true" endPc="268439028" name="s" stackId="7" startPc="268438948"/>
+        <entry arg="true" endPc="268439028" name="color" stackId="8" startPc="268438948"/>
+        <entry endPc="268439027" name="cell" stackId="9" startPc="268438951"/>
+        <entry endPc="268439027" name="total" stackId="10" startPc="268438951"/>
+        <entry endPc="268439027" name="x" stackId="11" startPc="268438951"/>
+        <entry endPc="268439027" name="ytop" stackId="12" startPc="268438951"/>
+        <entry arg="true" endPc="268439281" name="dc" stackId="1" startPc="268439029"/>
+        <entry arg="true" endPc="268439281" name="cx" stackId="2" startPc="268439029"/>
+        <entry arg="true" endPc="268439281" name="s" stackId="3" startPc="268439029"/>
+        <entry endPc="268439280" name="id" stackId="4" startPc="268439032"/>
+        <entry endPc="268439280" name="off" stackId="5" startPc="268439032"/>
+        <entry endPc="268439280" name="lab" stackId="6" startPc="268439032"/>
+        <entry endPc="268439280" name="val" stackId="7" startPc="268439032"/>
+        <entry endPc="268439165" name="cid" stackId="8" startPc="268439121"/>
+        <entry endPc="268439280" name="labCell" stackId="9" startPc="268439032"/>
+        <entry arg="true" endPc="268439315" name="key" stackId="1" startPc="268439282"/>
+        <entry arg="true" endPc="268439315" name="fallback" stackId="2" startPc="268439282"/>
+        <entry endPc="268439315" name="v" stackId="3" startPc="268439285"/>
+        <entry arg="true" endPc="268439381" name="dc" stackId="1" startPc="268439316"/>
+        <entry arg="true" endPc="268439381" name="cx" stackId="2" startPc="268439316"/>
+        <entry arg="true" endPc="268439381" name="s" stackId="3" startPc="268439316"/>
+        <entry endPc="268439380" name="txt" stackId="4" startPc="268439319"/>
+        <entry arg="true" endPc="268439769" name="id" stackId="1" startPc="268439382"/>
+        <entry arg="true" endPc="268439824" name="v" stackId="1" startPc="268439770"/>
+        <entry endPc="268439824" name="s" stackId="2" startPc="268439773"/>
+        <entry arg="true" endPc="268439945" name="dc" stackId="1" startPc="268439825"/>
+        <entry arg="true" endPc="268439945" name="cx" stackId="2" startPc="268439825"/>
+        <entry arg="true" endPc="268439945" name="s" stackId="3" startPc="268439825"/>
+        <entry endPc="268439944" name="wm" stackId="4" startPc="268439828"/>
+        <entry endPc="268439941" name="ww" stackId="5" startPc="268439860"/>
+        <entry endPc="268439941" name="wh" stackId="6" startPc="268439860"/>
+        <entry endPc="268439941" name="wy" stackId="7" startPc="268439860"/>
+        <entry arg="true" endPc="268440044" name="offsetHours" stackId="1" startPc="268439946"/>
+        <entry endPc="268440044" name="oi" stackId="2" startPc="268439949"/>
+        <entry arg="true" endPc="268440137" name="id" stackId="1" startPc="268440045"/>
+        <entry endPc="268440136" name="ct" stackId="2" startPc="268440048"/>
+        <entry endPc="268440136" name="now" stackId="3" startPc="268440048"/>
+        <entry arg="true" endPc="268440174" name="v" stackId="1" startPc="268440138"/>
+        <entry endPc="268440174" name="i" stackId="2" startPc="268440141"/>
+        <entry arg="true" endPc="268440923" name="id" stackId="1" startPc="268440218"/>
+        <entry arg="true" endPc="268441259" name="dc" stackId="1" startPc="268440969"/>
+        <entry arg="true" endPc="268441259" name="cx" stackId="2" startPc="268440969"/>
+        <entry arg="true" endPc="268441259" name="s" stackId="3" startPc="268440969"/>
+        <entry endPc="268441258" name="xs" stackId="4" startPc="268440972"/>
+        <entry endPc="268441258" name="i" stackId="5" startPc="268441045"/>
+        <entry endPc="268441248" name="id" stackId="6" startPc="268441045"/>
+        <entry endPc="268441248" name="val" stackId="7" startPc="268441045"/>
+        <entry endPc="268441143" name="cid" stackId="8" startPc="268441111"/>
+        <entry arg="true" endPc="268441433" name="str" stackId="1" startPc="268441307"/>
+        <entry endPc="268441433" name="total" stackId="2" startPc="268441310"/>
+        <entry endPc="268441433" name="n" stackId="3" startPc="268441310"/>
+        <entry endPc="268441409" name="i" stackId="4" startPc="268441332"/>
+        <entry endPc="268441399" name="ch" stackId="5" startPc="268441332"/>
+        <entry endPc="268441399" name="g" stackId="6" startPc="268441332"/>
+        <entry endPc="268441399" name="w" stackId="7" startPc="268441332"/>
+        <entry arg="true" endPc="268441568" name="offsetHours" stackId="1" startPc="268441434"/>
+        <entry endPc="268441568" name="t" stackId="2" startPc="268441437"/>
+        <entry endPc="268441568" name="day" stackId="3" startPc="268441437"/>
+        <entry endPc="268441568" name="rem" stackId="4" startPc="268441437"/>
+        <entry endPc="268441568" name="hh" stackId="5" startPc="268441437"/>
+        <entry endPc="268441568" name="mm" stackId="6" startPc="268441437"/>
+        <entry arg="true" endPc="268441860" name="dc" stackId="1" startPc="268441569"/>
+        <entry arg="true" endPc="268441860" name="cx" stackId="2" startPc="268441569"/>
+        <entry arg="true" endPc="268441860" name="s" stackId="3" startPc="268441569"/>
+        <entry endPc="268441859" name="cy" stackId="4" startPc="268441572"/>
+        <entry endPc="268441859" name="my" stackId="5" startPc="268441572"/>
+        <entry endPc="268441859" name="mw" stackId="6" startPc="268441572"/>
+        <entry endPc="268441859" name="mh" stackId="7" startPc="268441572"/>
+        <entry endPc="268441859" name="r" stackId="8" startPc="268441572"/>
+        <entry endPc="268441859" name="r1" stackId="9" startPc="268441572"/>
+        <entry endPc="268441859" name="r2" stackId="10" startPc="268441572"/>
+        <entry endPc="268441859" name="th" stackId="11" startPc="268441572"/>
+        <entry arg="true" endPc="268442259" name="dc" stackId="1" startPc="268441994"/>
+        <entry endPc="268442258" name="w" stackId="2" startPc="268441997"/>
+        <entry endPc="268442258" name="h" stackId="3" startPc="268441997"/>
+        <entry endPc="268442258" name="s" stackId="4" startPc="268441997"/>
+        <entry endPc="268442258" name="cx" stackId="5" startPc="268441997"/>
+        <entry endPc="268442258" name="cy" stackId="6" startPc="268441997"/>
+        <entry endPc="268442303" name="ct" stackId="1" startPc="268442263"/>
+    </localVars>
+    <deviceInfo deviceVersion="69f9c27a08d175c50b86464a70c24d15718945cb" partNumber="006-B4532-00"/>
+    <annotations>
+        <annotationEntry annotation="initialized" class="Strings" module="globals/Rez" symbol="slot4Title"/>
+        <annotationEntry annotation="initialized" class="Drawables" module="globals/Rez" symbol="LauncherIcon"/>
+        <annotationEntry annotation="initialized" class="Strings" module="globals/Rez" symbol="slot1Title"/>
+        <annotationEntry annotation="initialized" class="Strings" module="globals/Rez" symbol="slot2Title"/>
+        <annotationEntry annotation="initialized" class="Strings" module="globals/Rez" symbol="appName"/>
+        <annotationEntry annotation="initialized" class="Strings" module="globals/Rez" symbol="tzTitle"/>
+        <annotationEntry annotation="initialized" class="Drawables" module="globals/Rez" symbol="WordmarkLarge"/>
+        <annotationEntry annotation="initialized" class="Strings" module="globals/Rez" symbol="slot3Title"/>
+        <annotationEntry annotation="initialized" class="Strings" module="globals/Rez" symbol="stealthTitle"/>
+        <annotationEntry annotation="initialized" class="Drawables" module="globals/Rez" symbol="WordmarkSmall"/>
+        <annotationEntry annotation="initialized" class="Strings" module="globals/Rez" symbol="slot5Title"/>
+    </annotations>
+    <dataEntryOffsetMappings>
+        <dataEntry label="globals" offset="58" parentId="" symbolId="globals" type="module"/>
+        <dataEntry label="globals/SettingsMenuDelegate" offset="654" parentId="globals" symbolId="SettingsMenuDelegate" type="class"/>
+        <dataEntry label="globals/GlyphData" offset="725" parentId="globals" symbolId="GlyphData" type="class"/>
+        <dataEntry label="globals/FaceTapDelegate" offset="787" parentId="globals" symbolId="FaceTapDelegate" type="class"/>
+        <dataEntry label="globals/SettingsMenu" offset="840" parentId="globals" symbolId="SettingsMenu" type="class"/>
+        <dataEntry label="globals/SettingsMenu/&lt;statics&gt;" offset="888" parentId="SettingsMenu" symbolId="&lt;statics&gt;" type="module"/>
+        <dataEntry label="globals/Rez" offset="973" parentId="globals" symbolId="Rez" type="module"/>
+        <dataEntry label="globals/SettingsTopDelegate" offset="1017" parentId="globals" symbolId="SettingsTopDelegate" type="class"/>
+        <dataEntry label="globals/SuuntoCoreApp" offset="1070" parentId="globals" symbolId="SuuntoCoreApp" type="class"/>
+        <dataEntry label="globals/SuuntoCoreView" offset="1132" parentId="globals" symbolId="SuuntoCoreView" type="class"/>
+        <dataEntry label="globals/Rez/Drawables" offset="1527" parentId="Rez" symbolId="Drawables" type="module"/>
+        <dataEntry label="globals/Rez/Strings" offset="1580" parentId="Rez" symbolId="Strings" type="module"/>
+    </dataEntryOffsetMappings>
+    <functions>
+        <functionEntry accessMode="public" endPc="268435471" name="&lt;init&gt;" parent="SettingsMenuDelegate" startPc="268435460">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" name="&lt;init&gt;" parent="GlyphData">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268435483" name="&lt;init&gt;" parent="FaceTapDelegate" startPc="268435472">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" name="&lt;init&gt;" parent="SettingsMenu">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" name="&lt;init&gt;" parent="globals/SettingsMenu">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268435504" name="getApp" startPc="268435484">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268435524" name="&lt;init&gt;" parent="Rez" startPc="268435505">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268435536" name="&lt;init&gt;" parent="SettingsTopDelegate" startPc="268435525">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268435548" name="&lt;init&gt;" parent="SuuntoCoreApp" startPc="268435537">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268435560" name="&lt;init&gt;" parent="SuuntoCoreView" startPc="268435549">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268435593" name="initialize" parent="SettingsMenuDelegate" startPc="268435561">
+            <param id="mode"/>
+            <param id="slot"/>
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268435627" name="onSelect" parent="SettingsMenuDelegate" startPc="268435594">
+            <param id="menuItem"/>
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268435654" name="glyph" parent="GlyphData" startPc="268435628">
+            <param id="ch"/>
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268436461" name="initialize" parent="GlyphData" startPc="268435655">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268436476" name="initialize" parent="FaceTapDelegate" startPc="268436462">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268436493" name="onTap" parent="FaceTapDelegate" startPc="268436477">
+            <param id="clickEvent"/>
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268436575" name="tzLabel" parent="SettingsMenu" startPc="268436494">
+            <param id="o"/>
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268436700" name="slotMenu" parent="SettingsMenu" startPc="268436576">
+            <param id="slot"/>
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268436865" name="openSubmenu" parent="SettingsMenu" startPc="268436701">
+            <param id="id"/>
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268436993" name="tzMenu" parent="SettingsMenu" startPc="268436866">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268437135" name="choose" parent="SettingsMenu" startPc="268436994">
+            <param id="mode"/>
+            <param id="slot"/>
+            <param id="value"/>
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" name="initialize" parent="SettingsMenu">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268437260" name="themeMenu" parent="SettingsMenu" startPc="268437136">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268437705" name="topMenu" parent="SettingsMenu" startPc="268437261">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" name="&lt;init&gt;" parent="Drawables">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" name="&lt;init&gt;" parent="Strings">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268437720" name="initialize" parent="SettingsTopDelegate" startPc="268437706">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268437744" name="onSelect" parent="SettingsTopDelegate" startPc="268437721">
+            <param id="menuItem"/>
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268437786" name="getSettingsView" parent="SuuntoCoreApp" startPc="268437745">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268437835" name="getInitialView" parent="SuuntoCoreApp" startPc="268437787">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268437850" name="initialize" parent="SuuntoCoreApp" startPc="268437836">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268437927" name="cellFor" parent="SuuntoCoreView" startPc="268437851">
+            <param id="str"/>
+            <param id="baseCell"/>
+            <param id="maxFrac"/>
+            <param id="s"/>
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268438064" name="drawTime" parent="SuuntoCoreView" startPc="268437928">
+            <param id="dc"/>
+            <param id="cx"/>
+            <param id="s"/>
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268438167" name="compValue" parent="SuuntoCoreView" startPc="268438065">
+            <param id="id"/>
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268438580" name="syncSlots" parent="SuuntoCoreView" startPc="268438168">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268438817" name="drawGlyphsLeft" parent="SuuntoCoreView" startPc="268438581">
+            <param id="dc"/>
+            <param id="x"/>
+            <param id="ytop"/>
+            <param id="str"/>
+            <param id="cell"/>
+            <param id="color"/>
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268438947" name="onLayout" parent="SuuntoCoreView" startPc="268438818">
+            <param id="dc"/>
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268439028" name="drawGlyphsCentered" parent="SuuntoCoreView" startPc="268438948">
+            <param id="dc"/>
+            <param id="xc"/>
+            <param id="cy"/>
+            <param id="str"/>
+            <param id="baseCell"/>
+            <param id="maxFrac"/>
+            <param id="s"/>
+            <param id="color"/>
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268439281" name="drawTzRow" parent="SuuntoCoreView" startPc="268439029">
+            <param id="dc"/>
+            <param id="cx"/>
+            <param id="s"/>
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268439315" name="propNumber" parent="SuuntoCoreView" startPc="268439282">
+            <param id="key"/>
+            <param id="fallback"/>
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268439381" name="drawDate" parent="SuuntoCoreView" startPc="268439316">
+            <param id="dc"/>
+            <param id="cx"/>
+            <param id="s"/>
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268439769" name="slotLabel" parent="SuuntoCoreView" startPc="268439382">
+            <param id="id"/>
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268439824" name="pad2" parent="SuuntoCoreView" startPc="268439770">
+            <param id="v"/>
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268439945" name="drawWordmark" parent="SuuntoCoreView" startPc="268439825">
+            <param id="dc"/>
+            <param id="cx"/>
+            <param id="s"/>
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268440044" name="tzLabel" parent="SuuntoCoreView" startPc="268439946">
+            <param id="offsetHours"/>
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268440137" name="onComplicationChange" parent="SuuntoCoreView" startPc="268440045">
+            <param id="id"/>
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268440174" name="slotId" parent="SuuntoCoreView" startPc="268440138">
+            <param id="v"/>
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268440202" name="colSecondary" parent="SuuntoCoreView" startPc="268440175">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268440217" name="onHide" parent="SuuntoCoreView" startPc="268440203">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268440923" name="slotCompId" parent="SuuntoCoreView" startPc="268440218">
+            <param id="id"/>
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268440968" name="onShow" parent="SuuntoCoreView" startPc="268440924">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268441259" name="drawCompRow" parent="SuuntoCoreView" startPc="268440969">
+            <param id="dc"/>
+            <param id="cx"/>
+            <param id="s"/>
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268441306" name="colPrimary" parent="SuuntoCoreView" startPc="268441260">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268441433" name="glyphCells" parent="SuuntoCoreView" startPc="268441307">
+            <param id="str"/>
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268441568" name="tzTimeString" parent="SuuntoCoreView" startPc="268441434">
+            <param id="offsetHours"/>
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268441860" name="drawMarkers" parent="SuuntoCoreView" startPc="268441569">
+            <param id="dc"/>
+            <param id="cx"/>
+            <param id="s"/>
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268441993" name="initialize" parent="SuuntoCoreView" startPc="268441861">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268442259" name="onUpdate" parent="SuuntoCoreView" startPc="268441994">
+            <param id="dc"/>
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268442304" name="onTimer" parent="SuuntoCoreView" startPc="268442260">
+            <documentation/>
+        </functionEntry>
+    </functions>
+</debugInfo>
