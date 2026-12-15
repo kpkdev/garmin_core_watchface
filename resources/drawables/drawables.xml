@@ -1,0 +1,5 @@
+<drawables xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://developer.garmin.com/downloads/connect-iq/resources.xsd">
+    <bitmap id="LauncherIcon" filename="launcher_icon.png" />
+    <bitmap id="WordmarkSmall" filename="garmin_wordmark_small.png" />
+    <bitmap id="WordmarkLarge" filename="garmin_wordmark_large.png" />
+</drawables>
