@@ -52,8 +52,12 @@ class FaceTapDelegate extends WatchUi.WatchFaceDelegate {
     }
 
     function onTap(clickEvent as ClickEvent) as Lang.Boolean {
-        WatchUi.pushView(SettingsMenu.topMenu(), new SettingsTopDelegate(), WatchUi.SLIDE_UP);
+        openSettings();
         return true;
+    }
+
+    function openSettings() as Void {
+        WatchUi.pushView(SettingsMenu.topMenu(), new SettingsTopDelegate(), WatchUi.SLIDE_UP);
     }
 
 }
