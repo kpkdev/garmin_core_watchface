@@ -92,7 +92,6 @@ class SuuntoCoreView extends WatchUi.WatchFace {
     private var _timer as Timer.Timer;
     private var _dateId as Complications.Id;
     private var _slotIds as Array<String>;
-    private var _slotOrder as Array<String>;
     private var _subbed as Array<Complications.Id>;
     private var _slotKey as String = "";
     private var _lastMinute as Number = -1;
@@ -104,9 +103,6 @@ class SuuntoCoreView extends WatchUi.WatchFace {
         _glyphs = new GlyphData();
         _dateId = new Complications.Id(Complications.COMPLICATION_TYPE_WEEKDAY_MONTHDAY);
         _slotIds = ["alt", "bar", "stp", "hr", "tz"];
-        _slotOrder = ["off", "hr", "stp", "alt", "bar", "tmp", "wx", "bat",
-                      "cal", "evt", "sun", "set", "str", "bb", "slp", "spo2",
-                      "int", "flr", "ntf", "tz"];
         _subbed = [];
         _timer = new Timer.Timer();
     }
@@ -149,23 +145,15 @@ class SuuntoCoreView extends WatchUi.WatchFace {
 
     // ---------------------------------------------------------------- settings
 
-    function propNumber(key as String, fallback as Number) as Number {
-        var v = Application.Properties.getValue(key);
-        if (v == null) {
-            return fallback;
-        }
-        return v as Number;
-    }
-
     // Re-read the five slot settings; re-subscribe complications when changed.
     function syncSlots() as Void {
-        var a = slotId(propNumber("slot1", 3));
-        var b = slotId(propNumber("slot2", 4));
-        var c = slotId(propNumber("slot3", 2));
-        var d = slotId(propNumber("slot4", 1));
-        var e = slotId(propNumber("slot5", 19));
+        var a = slotIdFromNum(propNum("slot1", 3), "alt");
+        var b = slotIdFromNum(propNum("slot2", 4), "bar");
+        var c = slotIdFromNum(propNum("slot3", 2), "stp");
+        var d = slotIdFromNum(propNum("slot4", 1), "hr");
+        var e = slotIdFromNum(propNum("slot5", 19), "tz");
         var key = a + "," + b + "," + c + "," + d + "," + e +
-                  "," + Lang.format("$1$", [propNumber("tzOffset", 0)]);
+                  "," + intToStr(propNum("tzOffset", 0));
         if (key == _slotKey) {
             return;
         }
@@ -183,15 +171,6 @@ class SuuntoCoreView extends WatchUi.WatchFace {
                 _subbed.add(cid as Complications.Id);
             }
         }
-    }
-
-    // Settings store slot indices into the slot table.
-    function slotId(v) as String {
-        var i = v as Number;
-        if (i < 0 || i > 19) {
-            i = 0;
-        }
-        return _slotOrder[i];
     }
 
     // Slot id -> complication type id, or null for "off" / "tz".
@@ -255,8 +234,9 @@ class SuuntoCoreView extends WatchUi.WatchFace {
         if (id == "int") { return "INT"; }
         if (id == "flr") { return "FLR"; }
         if (id == "ntf") { return "NTF"; }
+        if (id == "tz")  { return "TZ"; }
         if (id == "off") { return "OFF"; }
-        return "TZ";
+        return "--";
     }
 
     // ------------------------------------------------------------- complication
@@ -289,17 +269,6 @@ class SuuntoCoreView extends WatchUi.WatchFace {
             s = "0" + s;
         }
         return s;
-    }
-
-    function tzLabel(offsetHours) as String {
-        var oi = Math.round(offsetHours);
-        if (oi == 0) {
-            return "UTC";
-        }
-        if (oi > 0) {
-            return Lang.format("UTC+$1$", [oi]);
-        }
-        return Lang.format("UTC$1$", [oi]);
     }
 
     // ------------------------------------------------------------- glyph text
@@ -392,7 +361,7 @@ class SuuntoCoreView extends WatchUi.WatchFace {
         dc.clear();
 
         syncSlots();
-        _theme = propNumber("stealth", 0);
+        _theme = propNum("stealth", 0);
 
         drawMarkers(dc, cx, s);
         drawDate(dc, cx, s);
@@ -452,7 +421,7 @@ class SuuntoCoreView extends WatchUi.WatchFace {
             var id = _slotIds[i];
             var val = "--";
             if (id == "tz") {
-                val = tzTimeString(propNumber("tzOffset", 0));
+                val = tzTimeString(propNum("tzOffset", 0));
             } else if (id != "off") {
                 var cid = slotCompId(id);
                 if (cid != null) {
@@ -469,11 +438,11 @@ class SuuntoCoreView extends WatchUi.WatchFace {
     // by default, any other complication selectable in settings).
     function drawTzRow(dc as Dc, cx, s) as Void {
         var id = _slotIds[4];
-        var off = propNumber("tzOffset", 0);
+        var off = propNum("tzOffset", 0);
         var lab = "TZ";
         var val = "--";
         if (id == "tz") {
-            lab = tzLabel(off);
+            lab = tzLabelStr(off);
             val = tzTimeString(off);
         } else if (id != "off") {
             lab = slotLabel(id);

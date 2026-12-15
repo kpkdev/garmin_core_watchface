@@ -1,51 +1,196 @@
 // On-watch settings menu for the watch face.
 //
-// Opened from the watch face (tap) or from the system watch-face settings
-// entry via AppBase.getSettingsView(). Menu2-based: top level lists the five
-// complication slots, the second time zone offset and the stealth theme;
-// each item opens a submenu of choices. Changes are written to application
-// properties immediately and the face picks them up on its next update.
+// Opened from the watch face by tap (FaceTapDelegate) or from the system
+// settings editor via AppBase.getSettingsView(). Menu2-based: the top level
+// lists the five complication slots, the second time zone offset and the
+// stealth theme; each item opens a submenu of choices. Changes are written to
+// application properties immediately and the face picks them up on its next
+// update. Slot settings are stored as numeric ids (SLOT_IDS) so values never
+// suffer float/string coercion surprises.
 
 import Toybox.Application;
 import Toybox.WatchUi;
 import Toybox.Lang;
+import Toybox.Math;
 
-// Slot option labels, index = property value (see resources/properties.xml)
-const SLOT_LABELS = [
-    "Off", "Heart rate", "Steps", "Altitude", "Barometer",
-    "Temperature", "Weather", "Battery", "Calories", "Calendar",
-    "Sunrise", "Sunset", "Stress", "Body Battery", "Sleep score",
-    "Pulse ox", "Intensity minutes", "Floors climbed", "Notifications",
-    "Second time zone"
-];
+// Slot ids in menu order; matches the list entries in properties.xml.
+const SLOT_IDS = ["off", "hr", "stp", "alt", "bar", "tmp", "wx", "bat",
+                  "cal", "evt", "sun", "set", "str", "bb", "slp", "spo2",
+                  "int", "flr", "ntf", "tz"];
+
+const SLOT_LABELS = ["Off", "Heart rate", "Steps", "Altitude", "Barometer",
+                     "Temperature", "Weather", "Battery", "Calories", "Calendar",
+                     "Sunrise", "Sunset", "Stress", "Body Battery", "Sleep score",
+                     "Pulse ox", "Intensity minutes", "Floors climbed", "Notifications",
+                     "Second time zone"];
 
 const THEME_LABELS = ["Normal (pale grey)", "Stealth red", "Stealth green"];
 
+const SLOT_DEFAULTS = [3, 4, 2, 1, 19];
+
+// ---------------------------------------------------------------- helpers
+
+// Read a numeric property without type-coercion surprises.
+function propNum(key as String, fallback as Number) as Number {
+    try {
+        var v = Application.Properties.getValue(key);
+        if (v == null) {
+            return fallback;
+        }
+        if (v instanceof Lang.Number) {
+            return v as Number;
+        }
+        if (v instanceof Lang.String) {
+            return strToNum(v as String);
+        }
+    } catch (ex instanceof Lang.Exception) {
+        return fallback;
+    }
+    return fallback;
+}
+
+function digitVal(ch as String) as Number {
+    if (ch == "0") { return 0; }
+    if (ch == "1") { return 1; }
+    if (ch == "2") { return 2; }
+    if (ch == "3") { return 3; }
+    if (ch == "4") { return 4; }
+    if (ch == "5") { return 5; }
+    if (ch == "6") { return 6; }
+    if (ch == "7") { return 7; }
+    if (ch == "8") { return 8; }
+    if (ch == "9") { return 9; }
+    return 0;
+}
+
+function strToNum(s as String) as Number {
+    var neg = false;
+    var i = 0;
+    if (s.length() > 0 && s.substring(0, 1) == "-") {
+        neg = true;
+        i = 1;
+    }
+    var n = 0;
+    for (; i < s.length(); i++) {
+        n = n * 10 + digitVal(s.substring(i, i + 1));
+    }
+    if (neg) {
+        n = -n;
+    }
+    return n;
+}
+
+function digitChar(d as Number) as String {
+    if (d == 0) { return "0"; }
+    if (d == 1) { return "1"; }
+    if (d == 2) { return "2"; }
+    if (d == 3) { return "3"; }
+    if (d == 4) { return "4"; }
+    if (d == 5) { return "5"; }
+    if (d == 6) { return "6"; }
+    if (d == 7) { return "7"; }
+    if (d == 8) { return "8"; }
+    if (d == 9) { return "9"; }
+    return "?";
+}
+
+function intToStr(n as Number) as String {
+    if (n < 0) {
+        return "-" + intToStr(-n);
+    }
+    var tens = Math.floor(n / 10);
+    var ones = n - tens * 10;
+    if (tens > 0) {
+        return digitChar(tens) + digitChar(ones);
+    }
+    return digitChar(ones);
+}
+
+// Map a stored numeric slot id back to its string id.
+function slotIdFromNum(n as Number, fallback as String) as String {
+    if (n == 0) { return SLOT_IDS[0]; }
+    if (n == 1) { return SLOT_IDS[1]; }
+    if (n == 2) { return SLOT_IDS[2]; }
+    if (n == 3) { return SLOT_IDS[3]; }
+    if (n == 4) { return SLOT_IDS[4]; }
+    if (n == 5) { return SLOT_IDS[5]; }
+    if (n == 6) { return SLOT_IDS[6]; }
+    if (n == 7) { return SLOT_IDS[7]; }
+    if (n == 8) { return SLOT_IDS[8]; }
+    if (n == 9) { return SLOT_IDS[9]; }
+    if (n == 10) { return SLOT_IDS[10]; }
+    if (n == 11) { return SLOT_IDS[11]; }
+    if (n == 12) { return SLOT_IDS[12]; }
+    if (n == 13) { return SLOT_IDS[13]; }
+    if (n == 14) { return SLOT_IDS[14]; }
+    if (n == 15) { return SLOT_IDS[15]; }
+    if (n == 16) { return SLOT_IDS[16]; }
+    if (n == 17) { return SLOT_IDS[17]; }
+    if (n == 18) { return SLOT_IDS[18]; }
+    if (n == 19) { return SLOT_IDS[19]; }
+    return fallback;
+}
+
+function slotLabelForNum(n as Number) as String {
+    return slotLabelForId(slotIdFromNum(n, "off"));
+}
+
+function slotLabelForId(id as String) as String {
+    var idx = SLOT_IDS.indexOf(id);
+    if (idx < 0) {
+        return "--";
+    }
+    return SLOT_LABELS[idx];
+}
+
+function tzLabelStr(n as Number) as String {
+    if (n == 0) {
+        return "UTC";
+    }
+    if (n > 0) {
+        return "UTC+" + intToStr(n);
+    }
+    return "UTC-" + intToStr(-n);
+}
+
+// ---------------------------------------------------------------- menus
+
 class SettingsMenu {
+
+    static function titles() {
+        return [Rez.Strings.slot1Title, Rez.Strings.slot2Title,
+                Rez.Strings.slot3Title, Rez.Strings.slot4Title,
+                Rez.Strings.slot5Title];
+    }
 
     // Top-level menu: one entry per slot + TZ offset + theme.
     static function topMenu() as WatchUi.Menu2 {
         var menu = new WatchUi.Menu2({:title => Rez.Strings.appName});
-        var titles = [
-            Rez.Strings.slot1Title, Rez.Strings.slot2Title, Rez.Strings.slot3Title,
-            Rez.Strings.slot4Title, Rez.Strings.slot5Title
-        ];
+        var titles = titles();
         for (var i = 0; i < 5; i++) {
-            var key = "slot" + (i + 1).toString();
-            var cur = Application.Properties.getValue(key) as Number;
-            menu.addItem(new WatchUi.MenuItem(titles[i], SLOT_LABELS[cur], i, null));
+            var id = propNum("slot" + (i + 1).toString(), SLOT_DEFAULTS[i]);
+            menu.addItem(new WatchUi.MenuItem(titles[i],
+                                              slotLabelForNum(id), i, null));
         }
-        var tz = Application.Properties.getValue("tzOffset") as Number;
-        menu.addItem(new WatchUi.MenuItem(Rez.Strings.tzTitle, tzLabel(tz), 100, null));
-        var theme = Application.Properties.getValue("stealth") as Number;
-        menu.addItem(new WatchUi.MenuItem(Rez.Strings.stealthTitle, THEME_LABELS[theme], 200, null));
+        menu.addItem(new WatchUi.MenuItem(Rez.Strings.tzTitle,
+                                          tzLabelStr(propNum("tzOffset", 0)),
+                                          100, null));
+        var t = propNum("stealth", 0);
+        var themeLabel = THEME_LABELS[0];
+        if (t == 1) {
+            themeLabel = THEME_LABELS[1];
+        } else if (t == 2) {
+            themeLabel = THEME_LABELS[2];
+        }
+        menu.addItem(new WatchUi.MenuItem(Rez.Strings.stealthTitle, themeLabel, 200, null));
         return menu;
     }
 
-    // Submenu with the 20 slot choices. _slot = slot index (0..4).
+    // Submenu with the 20 slot choices.
     static function slotMenu(slot as Number) as WatchUi.Menu2 {
-        var menu = new WatchUi.Menu2({:title => Rez.Strings.slot5Title});
-        for (var i = 0; i < 20; i++) {
+        var titles = titles();
+        var menu = new WatchUi.Menu2({:title => titles[slot]});
+        for (var i = 0; i < SLOT_IDS.size(); i++) {
             menu.addItem(new WatchUi.MenuItem(SLOT_LABELS[i], null, i, null));
         }
         return menu;
@@ -55,7 +200,7 @@ class SettingsMenu {
     static function tzMenu() as WatchUi.Menu2 {
         var menu = new WatchUi.Menu2({:title => Rez.Strings.tzTitle});
         for (var o = -12; o <= 14; o++) {
-            menu.addItem(new WatchUi.MenuItem(tzLabel(o), null, o, null));
+            menu.addItem(new WatchUi.MenuItem(tzLabelStr(o), null, o, null));
         }
         return menu;
     }
@@ -69,35 +214,29 @@ class SettingsMenu {
         return menu;
     }
 
-    static function tzLabel(o as Number) as String {
-        if (o == 0) {
-            return "UTC";
-        }
-        if (o > 0) {
-            return Lang.format("UTC+$1$", [o]);
-        }
-        return Lang.format("UTC$1$", [o]);
-    }
-
     // Push a submenu for a top-level selection.
     static function openSubmenu(id) as Void {
-        if (id < 5) {
-            WatchUi.pushView(slotMenu(id), new SettingsMenuDelegate("slot", id), WatchUi.SLIDE_LEFT);
-        } else if (id == 100) {
+        if (id == 100) {
             WatchUi.pushView(tzMenu(), new SettingsMenuDelegate("tz", 0), WatchUi.SLIDE_LEFT);
-        } else {
+        } else if (id == 200) {
             WatchUi.pushView(themeMenu(), new SettingsMenuDelegate("theme", 0), WatchUi.SLIDE_LEFT);
+        } else if (id >= 0 && id < 5) {
+            WatchUi.pushView(slotMenu(id), new SettingsMenuDelegate("slot", id), WatchUi.SLIDE_LEFT);
         }
     }
 
     // Apply a submenu choice and return to the top menu showing fresh values.
     static function choose(mode, slot, value) as Void {
-        if (mode == "slot") {
-            Application.Properties.setValue("slot" + (slot + 1).toString(), value);
-        } else if (mode == "tz") {
-            Application.Properties.setValue("tzOffset", value);
-        } else {
-            Application.Properties.setValue("stealth", value);
+        try {
+            if (mode == "slot") {
+                Application.Properties.setValue("slot" + (slot + 1).toString(), value);
+            } else if (mode == "tz") {
+                Application.Properties.setValue("tzOffset", value);
+            } else {
+                Application.Properties.setValue("stealth", value);
+            }
+        } catch (ex instanceof Lang.Exception) {
+            // property missing: ignore, menu still returns to top level
         }
         WatchUi.switchToView(topMenu(), new SettingsTopDelegate(), WatchUi.SLIDE_RIGHT);
     }
