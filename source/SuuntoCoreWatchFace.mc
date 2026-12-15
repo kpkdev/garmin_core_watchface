@@ -43,7 +43,6 @@ class SuuntoCoreView extends WatchUi.WatchFace {
 
     // Suunto Core inspired palette (flat colours only - safe on 64-colour MIP)
     const BG_COLOR    = 0x0D0F0D;  // near-black background
-    const BAND_COLOR  = 0x171A17;  // slightly lighter LCD panel bands
     const DIGIT_COLOR = 0xD8DDD0;  // pale grey-green digits
     const MARK_COLOR  = 0xD6DAD2;  // near-white marker / ticks
     const GREY_COLOR  = 0x929890;  // muted grey (complication labels)
@@ -51,12 +50,8 @@ class SuuntoCoreView extends WatchUi.WatchFace {
     // Layout fractions of screen width S
     const DATE_BAND_Y0 = 0.194;
     const DATE_BAND_Y1 = 0.294;
-    const TIME_BAND_Y0 = 0.322;
-    const TIME_BAND_Y1 = 0.590;
     const COMP_VAL_Y   = 0.632;   // optical centre of comp values
     const COMP_LAB_Y   = 0.700;   // optical centre of comp labels
-    const TZ_BAND_Y0   = 0.745;
-    const TZ_BAND_Y1   = 0.858;
     const TZ_VAL_Y     = 0.8015;
     const WORDMARK_Y   = 0.895;
 
@@ -395,14 +390,8 @@ class SuuntoCoreView extends WatchUi.WatchFace {
         dc.fillRectangle(cx - r1, cy - th / 2, r1 - r2, th);
     }
 
-    function drawBand(dc as Dc, s, y0, y1) as Void {
-        dc.setColor(BAND_COLOR, BAND_COLOR);
-        dc.fillRectangle(s * 0.06, s * y0, s * 0.88, s * (y1 - y0));
-    }
-
     // Date complication in the top band.
     function drawDate(dc as Dc, cx, s) as Void {
-        drawBand(dc, s, DATE_BAND_Y0, DATE_BAND_Y1);
         var txt = compValue(_dateId);
         drawGlyphsCentered(dc, cx, s * (DATE_BAND_Y0 + DATE_BAND_Y1) / 2, txt,
                            s * 0.0145, 0.84, s, DIGIT_COLOR);
@@ -410,7 +399,6 @@ class SuuntoCoreView extends WatchUi.WatchFace {
 
     // Big dot-matrix HH:MM in the middle band.
     function drawTime(dc as Dc, cx, s) as Void {
-        drawBand(dc, s, TIME_BAND_Y0, TIME_BAND_Y1);
         var ct = System.getClockTime();
         var txt = pad2(ct.hour) + ":" + pad2(ct.min);
         var cell = s * 0.033;
@@ -442,7 +430,6 @@ class SuuntoCoreView extends WatchUi.WatchFace {
     // Fifth slot: band with a left label and the value (second time zone
     // by default, any other complication selectable in settings).
     function drawTzRow(dc as Dc, cx, s) as Void {
-        drawBand(dc, s, TZ_BAND_Y0, TZ_BAND_Y1);
         var id = _slotIds[4];
         var off = propNumber("tzOffset", 0);
         var lab = "TZ";

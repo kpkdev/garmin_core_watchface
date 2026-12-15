@@ -16,7 +16,6 @@ G = json.load(open(os.path.join(HERE, "glyphs.json")))
 GLYPHS = G["glyphs"]
 
 BG = (13, 15, 13)
-BAND = (23, 26, 23)
 DIGIT = (216, 221, 208)
 GREY = (146, 152, 144)
 LIME = (190, 202, 86)
@@ -66,10 +65,6 @@ def draw_text_left(d, x, cy, s, cell, color, text=""):
     return draw_text(d, x, ytop, text, cell, color, center=False)
 
 
-def band(d, s, y0, y1):
-    d.rectangle([s * 0.06, y0 * s, s * 0.94, y1 * s], fill=BAND)
-
-
 def main():
     size = int(sys.argv[1]) if len(sys.argv) > 1 else 454
     out = sys.argv[2] if len(sys.argv) > 2 else os.path.join(HERE, "mockup_face.png")
@@ -88,11 +83,9 @@ def main():
     d.rectangle([cx - r1, cx - th / 2, cx - r2, cx + th / 2], fill=MARK)
 
     # date band
-    band(d, s, 0.194, 0.294)
     draw_text_centered(d, cx, s * 0.244, s, s * 0.0145, DIGIT, 0.84, "Wed 15.7")
 
     # time band
-    band(d, s, 0.322, 0.590)
     cell = s * 0.0330
     if text_width("19:36", cell) > 0.90 * s:
         cell = 0.90 * s / text_width("19:36", 1)
@@ -106,7 +99,6 @@ def main():
         draw_text_centered(d, x, s * 0.700, s, s * 0.0080, GREY, 0.15, lab)
 
     # second-time-zone band
-    band(d, s, 0.745, 0.858)
     draw_text_centered(d, cx + s * 0.050, s * 0.8015, s, s * 0.0130, DIGIT, 0.55, "14:24")
     draw_text_left(d, cx - s * 0.300, s * 0.8015, s, s * 0.0075, GREY, "UTC+2")
 
