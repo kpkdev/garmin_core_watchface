@@ -46,6 +46,8 @@ class SuuntoCoreView extends WatchUi.WatchFace {
     const DIGIT_COLOR = 0xD8DDD0;  // pale grey-green digits
     const MARK_COLOR  = 0xD6DAD2;  // near-white marker / ticks
     const GREY_COLOR  = 0x929890;  // muted grey (complication labels)
+    const GREEN_COLOR = 0x00E64C;  // stealth mode: primary text (night-vision green)
+    const RED_COLOR   = 0xFF3B30;  // stealth mode: secondary text / accents
 
     // Layout fractions of screen width S
     const DATE_BAND_Y0 = 0.194;
@@ -65,6 +67,7 @@ class SuuntoCoreView extends WatchUi.WatchFace {
     private var _subbed as Array<Complications.Id>;
     private var _slotKey as String = "";
     private var _lastMinute as Number = -1;
+    private var _stealth;
     private var _lastCompUpdate as Number = 0;
 
     function initialize() {
@@ -360,13 +363,16 @@ class SuuntoCoreView extends WatchUi.WatchFace {
         dc.clear();
 
         syncSlots();
+        _stealth = propNumber("stealth", 0) != 0;
 
         drawMarkers(dc, cx, s);
         drawDate(dc, cx, s);
         drawTime(dc, cx, s);
         drawCompRow(dc, cx, s);
         drawTzRow(dc, cx, s);
-        drawWordmark(dc, cx, s);
+        if (!_stealth) {
+            drawWordmark(dc, cx, s);
+        }
 
         _lastMinute = System.getClockTime().min;
     }
@@ -374,7 +380,7 @@ class SuuntoCoreView extends WatchUi.WatchFace {
     // Light triangle at 12 o'clock + ticks at 3 and 9 o'clock.
     function drawMarkers(dc as Dc, cx, s) as Void {
         var cy = s / 2;
-        dc.setColor(MARK_COLOR, BG_COLOR);
+        dc.setColor(_stealth ? RED_COLOR : MARK_COLOR, BG_COLOR);
         var my = s * 0.058;
         var mw = s / 32;
         if (mw < 9) { mw = 9; }
@@ -394,7 +400,7 @@ class SuuntoCoreView extends WatchUi.WatchFace {
     function drawDate(dc as Dc, cx, s) as Void {
         var txt = compValue(_dateId);
         drawGlyphsCentered(dc, cx, s * (DATE_BAND_Y0 + DATE_BAND_Y1) / 2, txt,
-                           s * 0.0145, 0.84, s, DIGIT_COLOR);
+                           s * 0.0145, 0.84, s, colPrimary());
     }
 
     // Big dot-matrix HH:MM in the middle band.
@@ -404,7 +410,7 @@ class SuuntoCoreView extends WatchUi.WatchFace {
         var cell = s * 0.033;
         var maxc = 0.90 * s / glyphCells(txt);
         if (maxc < cell) { cell = maxc; }
-        drawGlyphsCentered(dc, cx, s * 0.456, txt, cell, 1.0, s, DIGIT_COLOR);
+        drawGlyphsCentered(dc, cx, s * 0.456, txt, cell, 1.0, s, colPrimary());
     }
 
     // Four configurable complications: value over label.
@@ -421,9 +427,9 @@ class SuuntoCoreView extends WatchUi.WatchFace {
                     val = compValue(cid);
                 }
             }
-            drawGlyphsCentered(dc, xs[i], s * COMP_VAL_Y, val, s * 0.0085, 0.16, s, DIGIT_COLOR);
+            drawGlyphsCentered(dc, xs[i], s * COMP_VAL_Y, val, s * 0.0085, 0.16, s, colPrimary());
             drawGlyphsCentered(dc, xs[i], s * COMP_LAB_Y, slotLabel(id),
-                               s * 0.0080, 0.15, s, GREY_COLOR);
+                               s * 0.0080, 0.15, s, colSecondary());
         }
     }
 
@@ -445,8 +451,17 @@ class SuuntoCoreView extends WatchUi.WatchFace {
             }
         }
         var labCell = s * 0.0075;
-        drawGlyphsLeft(dc, cx - s * 0.30, s * TZ_VAL_Y - 4.5 * labCell, lab, labCell, GREY_COLOR);
-        drawGlyphsCentered(dc, cx + s * 0.05, s * TZ_VAL_Y, val, s * 0.013, 0.55, s, DIGIT_COLOR);
+        drawGlyphsLeft(dc, cx - s * 0.30, s * TZ_VAL_Y - 4.5 * labCell, lab, labCell, colSecondary());
+        drawGlyphsCentered(dc, cx + s * 0.05, s * TZ_VAL_Y, val, s * 0.013, 0.55, s, colPrimary());
+    }
+
+    // Stealth palette helpers.
+    function colPrimary() {
+        return _stealth ? GREEN_COLOR : DIGIT_COLOR;
+    }
+
+    function colSecondary() {
+        return _stealth ? RED_COLOR : GREY_COLOR;
     }
 
     // Official Garmin wordmark near the bottom (small bitmap on Solar/MIP).

@@ -16,6 +16,7 @@ module Rez {
         (:initialized) var tzTitle as ResourceId;
         (:initialized) var slot5Title as ResourceId;
         (:initialized) var slot1Title as ResourceId;
+        (:initialized) var stealthTitle as ResourceId;
         (:initialized) var appName as ResourceId;
         (:initialized) var slot3Title as ResourceId;
         (:initialized) var slot4Title as ResourceId;

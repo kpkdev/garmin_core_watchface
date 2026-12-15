@@ -22,6 +22,13 @@ LIME = (190, 202, 86)
 WORDMARK = (226, 229, 222)
 MARK = (214, 218, 210)
 
+STEALTH = len(sys.argv) > 3 and sys.argv[3] == "stealth"
+if STEALTH:
+    # stealth palette: green primary text, red secondary/accents
+    DIGIT = (0, 230, 76)
+    GREY = (255, 59, 48)
+    MARK = (255, 59, 48)
+
 
 def glyph(ch):
     if ch == " ":
@@ -102,16 +109,16 @@ def main():
     draw_text_centered(d, cx + s * 0.050, s * 0.8015, s, s * 0.0130, DIGIT, 0.55, "14:24")
     draw_text_left(d, cx - s * 0.300, s * 0.8015, s, s * 0.0075, GREY, "UTC+2")
 
-    # Garmin wordmark (falls back to a plain bar)
-    wm_path = os.path.join(HERE, "..", "..", "garmin_wordmark_pale.png")
+    # Garmin wordmark (falls back to a plain bar); hidden in stealth mode
+    wm_path = None if STEALTH else os.path.join(HERE, "..", "..", "garmin_wordmark_pale.png")
     wm = None
-    if os.path.exists(wm_path):
+    if wm_path and os.path.exists(wm_path):
         wm = Image.open(wm_path).convert("RGBA")
         tw = int(s * 0.24)
         wm = wm.resize((tw, max(1, int(tw * wm.height / wm.width))), Image.LANCZOS)
     if wm is not None:
         img.paste(wm, (int(cx - wm.width / 2), int(s * 0.895 - wm.height / 2)), wm)
-    else:
+    elif not STEALTH:
         d.rectangle([cx - s * 0.09, s * 0.885, cx + s * 0.09, s * 0.885 + s * 0.018],
                     fill=WORDMARK)
 
