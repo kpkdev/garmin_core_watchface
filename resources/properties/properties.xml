@@ -1,0 +1,154 @@
+<?xml version="1.0"?>
+<resources xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://developer.garmin.com/downloads/connect-iq/resources.xsd">
+
+    <!-- The five complication slots store slot indices into the face's
+         slot table (see SuuntoCoreWatchFace.mc):
+         0 off, 1 hr, 2 stp, 3 alt, 4 bar, 5 tmp, 6 wx, 7 bat, 8 cal,
+         9 evt, 10 sun, 11 set, 12 str, 13 bb, 14 slp, 15 spo2, 16 int,
+         17 flr, 18 ntf, 19 second time zone -->
+    <properties>
+        <property id="slot1" type="number">3</property>
+        <property id="slot2" type="number">4</property>
+        <property id="slot3" type="number">2</property>
+        <property id="slot4" type="number">1</property>
+        <property id="slot5" type="number">19</property>
+        <!-- UTC offset (hours) used by the "second time zone" slot -->
+        <property id="tzOffset" type="number">0</property>
+    </properties>
+
+    <strings>
+        <string id="slot1Title">Complication 1 (left)</string>
+        <string id="slot2Title">Complication 2 (center-left)</string>
+        <string id="slot3Title">Complication 3 (center-right)</string>
+        <string id="slot4Title">Complication 4 (right)</string>
+        <string id="slot5Title">Bottom slot (second time zone)</string>
+        <string id="tzTitle">Second time zone UTC offset</string>
+    </strings>
+
+    <settings>
+        <setting propertyKey="@Properties.slot1" title="@Strings.slot1Title">
+            <settingConfig type="list">
+                <listEntry value="0">Off</listEntry>
+                <listEntry value="1">Heart rate</listEntry>
+                <listEntry value="2">Steps</listEntry>
+                <listEntry value="3">Altitude</listEntry>
+                <listEntry value="4">Barometer</listEntry>
+                <listEntry value="5">Temperature</listEntry>
+                <listEntry value="6">Weather</listEntry>
+                <listEntry value="7">Battery</listEntry>
+                <listEntry value="8">Calories</listEntry>
+                <listEntry value="9">Calendar</listEntry>
+                <listEntry value="10">Sunrise</listEntry>
+                <listEntry value="11">Sunset</listEntry>
+                <listEntry value="12">Stress</listEntry>
+                <listEntry value="13">Body Battery</listEntry>
+                <listEntry value="14">Sleep score</listEntry>
+                <listEntry value="15">Pulse ox</listEntry>
+                <listEntry value="16">Intensity minutes</listEntry>
+                <listEntry value="17">Floors climbed</listEntry>
+                <listEntry value="18">Notifications</listEntry>
+                <listEntry value="19">Second time zone</listEntry>
+            </settingConfig>
+        </setting>
+        <setting propertyKey="@Properties.slot2" title="@Strings.slot2Title">
+            <settingConfig type="list">
+                <listEntry value="0">Off</listEntry>
+                <listEntry value="1">Heart rate</listEntry>
+                <listEntry value="2">Steps</listEntry>
+                <listEntry value="3">Altitude</listEntry>
+                <listEntry value="4">Barometer</listEntry>
+                <listEntry value="5">Temperature</listEntry>
+                <listEntry value="6">Weather</listEntry>
+                <listEntry value="7">Battery</listEntry>
+                <listEntry value="8">Calories</listEntry>
+                <listEntry value="9">Calendar</listEntry>
+                <listEntry value="10">Sunrise</listEntry>
+                <listEntry value="11">Sunset</listEntry>
+                <listEntry value="12">Stress</listEntry>
+                <listEntry value="13">Body Battery</listEntry>
+                <listEntry value="14">Sleep score</listEntry>
+                <listEntry value="15">Pulse ox</listEntry>
+                <listEntry value="16">Intensity minutes</listEntry>
+                <listEntry value="17">Floors climbed</listEntry>
+                <listEntry value="18">Notifications</listEntry>
+                <listEntry value="19">Second time zone</listEntry>
+            </settingConfig>
+        </setting>
+        <setting propertyKey="@Properties.slot3" title="@Strings.slot3Title">
+            <settingConfig type="list">
+                <listEntry value="0">Off</listEntry>
+                <listEntry value="1">Heart rate</listEntry>
+                <listEntry value="2">Steps</listEntry>
+                <listEntry value="3">Altitude</listEntry>
+                <listEntry value="4">Barometer</listEntry>
+                <listEntry value="5">Temperature</listEntry>
+                <listEntry value="6">Weather</listEntry>
+                <listEntry value="7">Battery</listEntry>
+                <listEntry value="8">Calories</listEntry>
+                <listEntry value="9">Calendar</listEntry>
+                <listEntry value="10">Sunrise</listEntry>
+                <listEntry value="11">Sunset</listEntry>
+                <listEntry value="12">Stress</listEntry>
+                <listEntry value="13">Body Battery</listEntry>
+                <listEntry value="14">Sleep score</listEntry>
+                <listEntry value="15">Pulse ox</listEntry>
+                <listEntry value="16">Intensity minutes</listEntry>
+                <listEntry value="17">Floors climbed</listEntry>
+                <listEntry value="18">Notifications</listEntry>
+                <listEntry value="19">Second time zone</listEntry>
+            </settingConfig>
+        </setting>
+        <setting propertyKey="@Properties.slot4" title="@Strings.slot4Title">
+            <settingConfig type="list">
+                <listEntry value="0">Off</listEntry>
+                <listEntry value="1">Heart rate</listEntry>
+                <listEntry value="2">Steps</listEntry>
+                <listEntry value="3">Altitude</listEntry>
+                <listEntry value="4">Barometer</listEntry>
+                <listEntry value="5">Temperature</listEntry>
+                <listEntry value="6">Weather</listEntry>
+                <listEntry value="7">Battery</listEntry>
+                <listEntry value="8">Calories</listEntry>
+                <listEntry value="9">Calendar</listEntry>
+                <listEntry value="10">Sunrise</listEntry>
+                <listEntry value="11">Sunset</listEntry>
+                <listEntry value="12">Stress</listEntry>
+                <listEntry value="13">Body Battery</listEntry>
+                <listEntry value="14">Sleep score</listEntry>
+                <listEntry value="15">Pulse ox</listEntry>
+                <listEntry value="16">Intensity minutes</listEntry>
+                <listEntry value="17">Floors climbed</listEntry>
+                <listEntry value="18">Notifications</listEntry>
+                <listEntry value="19">Second time zone</listEntry>
+            </settingConfig>
+        </setting>
+        <setting propertyKey="@Properties.slot5" title="@Strings.slot5Title">
+            <settingConfig type="list">
+                <listEntry value="19">Second time zone</listEntry>
+                <listEntry value="0">Off</listEntry>
+                <listEntry value="1">Heart rate</listEntry>
+                <listEntry value="2">Steps</listEntry>
+                <listEntry value="3">Altitude</listEntry>
+                <listEntry value="4">Barometer</listEntry>
+                <listEntry value="5">Temperature</listEntry>
+                <listEntry value="6">Weather</listEntry>
+                <listEntry value="7">Battery</listEntry>
+                <listEntry value="8">Calories</listEntry>
+                <listEntry value="9">Calendar</listEntry>
+                <listEntry value="10">Sunrise</listEntry>
+                <listEntry value="11">Sunset</listEntry>
+                <listEntry value="12">Stress</listEntry>
+                <listEntry value="13">Body Battery</listEntry>
+                <listEntry value="14">Sleep score</listEntry>
+                <listEntry value="15">Pulse ox</listEntry>
+                <listEntry value="16">Intensity minutes</listEntry>
+                <listEntry value="17">Floors climbed</listEntry>
+                <listEntry value="18">Notifications</listEntry>
+            </settingConfig>
+        </setting>
+        <setting propertyKey="@Properties.tzOffset" title="@Strings.tzTitle">
+            <settingConfig type="numeric" min="-12" max="14" />
+        </setting>
+    </settings>
+
+</resources>

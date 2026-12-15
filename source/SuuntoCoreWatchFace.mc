@@ -1,10 +1,17 @@
 // Suunto Core style watch face for fenix 8 (AMOLED + Solar/MIP).
-// Dot-matrix 5x7 time in the centre, date complication above, three
-// complications below (ALT / BARO / HR), Garmin wordmark near the bottom,
-// lime accents + 12 o'clock triangle and 3/9 o'clock ticks.
 //
-// Layout is expressed as fractions of screen width S so one layout scales
-// across fenix8 43mm (416), 47mm (454), Solar 47mm (260) and 51mm (280).
+// Layout (fractions of screen width S, matching the Suunto Core look):
+//   - lime/white 12-o'clock triangle + 3/9 o'clock ticks
+//   - date complication in a subtle band at the top
+//   - big hand-drawn dot-matrix HH:MM in a band in the middle
+//     (glyphs extracted from the Suunto LCD font, see tools/gen_glyphs.py)
+//   - a row of four user-configurable complications (value + label)
+//   - a second band below with a fifth slot, defaulted to a second
+//     time zone (UTC offset configurable in settings)
+//   - Garmin wordmark near the bottom
+//
+// All five slots are user configurable in the Connect IQ app settings;
+// the bottom slot doubles as the second time zone ("UTC+n" via settings).
 
 import Toybox.Application;
 import Toybox.WatchUi;
@@ -13,6 +20,7 @@ import Toybox.System;
 import Toybox.Math;
 import Toybox.Complications;
 import Toybox.Timer;
+import Toybox.Time;
 import Toybox.Lang;
 
 class SuuntoCoreApp extends Application.AppBase {
@@ -35,55 +43,53 @@ class SuuntoCoreView extends WatchUi.WatchFace {
 
     // Suunto Core inspired palette (flat colours only - safe on 64-colour MIP)
     const BG_COLOR    = 0x0D0F0D;  // near-black background
-    const GHOST_COLOR = 0x121512;  // faint unlit dot-matrix grid
+    const BAND_COLOR  = 0x171A17;  // slightly lighter LCD panel bands
     const DIGIT_COLOR = 0xD8DDD0;  // pale grey-green digits
-    const LIME_COLOR  = 0xBECA56;  // Suunto lime accent
-    const WHITE_COLOR = 0xE2E5DE;  // near-white (date)
+    const MARK_COLOR  = 0xD6DAD2;  // near-white marker / ticks
     const GREY_COLOR  = 0x929890;  // muted grey (complication labels)
 
-    // 5x7 dot-matrix glyphs for digits 0-9. Each row is a 5-bit mask,
-    // bit 4 = leftmost dot, bit 0 = rightmost dot.
-    private var _glyphs;
+    // Layout fractions of screen width S
+    const DATE_BAND_Y0 = 0.194;
+    const DATE_BAND_Y1 = 0.294;
+    const TIME_BAND_Y0 = 0.322;
+    const TIME_BAND_Y1 = 0.590;
+    const COMP_VAL_Y   = 0.632;   // optical centre of comp values
+    const COMP_LAB_Y   = 0.700;   // optical centre of comp labels
+    const TZ_BAND_Y0   = 0.745;
+    const TZ_BAND_Y1   = 0.858;
+    const TZ_VAL_Y     = 0.8015;
+    const WORDMARK_Y   = 0.895;
 
+    private var _glyphs as GlyphData;
     private var _wmSmall as WatchUi.BitmapResource or Null;
     private var _wmLarge as WatchUi.BitmapResource or Null;
     private var _timer as Timer.Timer;
-    private var _topId as Complications.Id;
-    private var _altId as Complications.Id;
-    private var _baroId as Complications.Id;
-    private var _hrId as Complications.Id;
+    private var _dateId as Complications.Id;
+    private var _slotIds as Array<String>;
+    private var _slotOrder as Array<String>;
+    private var _subbed as Array<Complications.Id>;
+    private var _slotKey as String = "";
     private var _lastMinute as Number = -1;
     private var _lastCompUpdate as Number = 0;
 
     function initialize() {
         WatchFace.initialize();
-        _glyphs = [
-            [0x0E,0x11,0x11,0x11,0x11,0x11,0x0E], // 0
-            [0x04,0x0C,0x04,0x04,0x04,0x04,0x0E], // 1
-            [0x0E,0x11,0x01,0x02,0x04,0x08,0x1F], // 2
-            [0x0E,0x01,0x01,0x0E,0x01,0x01,0x0E], // 3
-            [0x02,0x06,0x0A,0x12,0x1F,0x02,0x02], // 4
-            [0x1F,0x10,0x1E,0x01,0x01,0x11,0x0E], // 5
-            [0x06,0x08,0x10,0x1E,0x11,0x11,0x0E], // 6
-            [0x1F,0x01,0x02,0x04,0x08,0x08,0x08], // 7
-            [0x0E,0x11,0x11,0x0E,0x11,0x11,0x0E], // 8
-            [0x0E,0x11,0x11,0x0F,0x01,0x02,0x0C]  // 9
-        ];
-        _topId  = new Complications.Id(Complications.COMPLICATION_TYPE_WEEKDAY_MONTHDAY);
-        _altId  = new Complications.Id(Complications.COMPLICATION_TYPE_ALTITUDE);
-        _baroId = new Complications.Id(Complications.COMPLICATION_TYPE_SEA_LEVEL_PRESSURE);
-        _hrId   = new Complications.Id(Complications.COMPLICATION_TYPE_HEART_RATE);
+        _glyphs = new GlyphData();
+        _dateId = new Complications.Id(Complications.COMPLICATION_TYPE_WEEKDAY_MONTHDAY);
+        _slotIds = ["alt", "bar", "stp", "hr", "tz"];
+        _slotOrder = ["off", "hr", "stp", "alt", "bar", "tmp", "wx", "bat",
+                      "cal", "evt", "sun", "set", "str", "bb", "slp", "spo2",
+                      "int", "flr", "ntf", "tz"];
+        _subbed = [];
         _timer = new Timer.Timer();
     }
 
     function onLayout(dc as Dc) as Void {
         _wmSmall = WatchUi.loadResource(Rez.Drawables.WordmarkSmall) as WatchUi.BitmapResource;
         _wmLarge = WatchUi.loadResource(Rez.Drawables.WordmarkLarge) as WatchUi.BitmapResource;
-        Complications.subscribeToUpdates(_topId);
-        Complications.subscribeToUpdates(_altId);
-        Complications.subscribeToUpdates(_baroId);
-        Complications.subscribeToUpdates(_hrId);
+        Complications.subscribeToUpdates(_dateId);
         Complications.registerComplicationChangeCallback(method(:onComplicationChange));
+        syncSlots();
     }
 
     function onShow() as Void {
@@ -114,6 +120,240 @@ class SuuntoCoreView extends WatchUi.WatchFace {
         }
     }
 
+    // ---------------------------------------------------------------- settings
+
+    function propNumber(key as String, fallback as Number) as Number {
+        var v = Application.Properties.getValue(key);
+        if (v == null) {
+            return fallback;
+        }
+        return v as Number;
+    }
+
+    // Re-read the five slot settings; re-subscribe complications when changed.
+    function syncSlots() as Void {
+        var a = slotId(propNumber("slot1", 3));
+        var b = slotId(propNumber("slot2", 4));
+        var c = slotId(propNumber("slot3", 2));
+        var d = slotId(propNumber("slot4", 1));
+        var e = slotId(propNumber("slot5", 19));
+        var key = a + "," + b + "," + c + "," + d + "," + e +
+                  "," + Lang.format("$1$", [propNumber("tzOffset", 0)]);
+        if (key == _slotKey) {
+            return;
+        }
+        _slotKey = key;
+        _slotIds = [a, b, c, d, e];
+
+        for (var j = 0; j < _subbed.size(); j++) {
+            Complications.unsubscribeFromUpdates(_subbed[j]);
+        }
+        _subbed = [];
+        for (var k = 0; k < 5; k++) {
+            var cid = slotCompId(_slotIds[k]);
+            if (cid != null) {
+                Complications.subscribeToUpdates(cid as Complications.Id);
+                _subbed.add(cid as Complications.Id);
+            }
+        }
+    }
+
+    // Settings store slot indices into the slot table.
+    function slotId(v) as String {
+        var i = v as Number;
+        if (i < 0 || i > 19) {
+            i = 0;
+        }
+        return _slotOrder[i];
+    }
+
+    // Slot id -> complication type id, or null for "off" / "tz".
+    function slotCompId(id as String) as Complications.Id or Null {
+        if (id == "hr") {
+            return new Complications.Id(Complications.COMPLICATION_TYPE_HEART_RATE);
+        } else if (id == "stp") {
+            return new Complications.Id(Complications.COMPLICATION_TYPE_STEPS);
+        } else if (id == "alt") {
+            return new Complications.Id(Complications.COMPLICATION_TYPE_ALTITUDE);
+        } else if (id == "bar") {
+            return new Complications.Id(Complications.COMPLICATION_TYPE_SEA_LEVEL_PRESSURE);
+        } else if (id == "tmp") {
+            return new Complications.Id(Complications.COMPLICATION_TYPE_CURRENT_TEMPERATURE);
+        } else if (id == "wx") {
+            return new Complications.Id(Complications.COMPLICATION_TYPE_CURRENT_WEATHER);
+        } else if (id == "bat") {
+            return new Complications.Id(Complications.COMPLICATION_TYPE_BATTERY);
+        } else if (id == "cal") {
+            return new Complications.Id(Complications.COMPLICATION_TYPE_CALORIES);
+        } else if (id == "evt") {
+            return new Complications.Id(Complications.COMPLICATION_TYPE_CALENDAR_EVENTS);
+        } else if (id == "sun") {
+            return new Complications.Id(Complications.COMPLICATION_TYPE_SUNRISE);
+        } else if (id == "set") {
+            return new Complications.Id(Complications.COMPLICATION_TYPE_SUNSET);
+        } else if (id == "str") {
+            return new Complications.Id(Complications.COMPLICATION_TYPE_STRESS);
+        } else if (id == "bb") {
+            return new Complications.Id(Complications.COMPLICATION_TYPE_BODY_BATTERY);
+        } else if (id == "slp") {
+            return new Complications.Id(Complications.COMPLICATION_TYPE_SLEEP_SCORE);
+        } else if (id == "spo2") {
+            return new Complications.Id(Complications.COMPLICATION_TYPE_PULSE_OX);
+        } else if (id == "int") {
+            return new Complications.Id(Complications.COMPLICATION_TYPE_INTENSITY_MINUTES);
+        } else if (id == "flr") {
+            return new Complications.Id(Complications.COMPLICATION_TYPE_FLOORS_CLIMBED);
+        } else if (id == "ntf") {
+            return new Complications.Id(Complications.COMPLICATION_TYPE_NOTIFICATION_COUNT);
+        }
+        return null;
+    }
+
+    function slotLabel(id as String) as String {
+        if (id == "hr")  { return "HR"; }
+        if (id == "stp") { return "STEPS"; }
+        if (id == "alt") { return "ALT"; }
+        if (id == "bar") { return "BARO"; }
+        if (id == "tmp") { return "TEMP"; }
+        if (id == "wx")  { return "WX"; }
+        if (id == "bat") { return "BAT"; }
+        if (id == "cal") { return "CAL"; }
+        if (id == "evt") { return "EVT"; }
+        if (id == "sun") { return "SUN"; }
+        if (id == "set") { return "SET"; }
+        if (id == "str") { return "STRS"; }
+        if (id == "bb")  { return "BBAT"; }
+        if (id == "slp") { return "SLP"; }
+        if (id == "spo2"){ return "SPO2"; }
+        if (id == "int") { return "INT"; }
+        if (id == "flr") { return "FLR"; }
+        if (id == "ntf") { return "NTF"; }
+        if (id == "off") { return "OFF"; }
+        return "TZ";
+    }
+
+    // ------------------------------------------------------------- complication
+
+    function compValue(id as Complications.Id) as String {
+        try {
+            var comp = Complications.getComplication(id);
+            if (comp != null && comp.value != null) {
+                return comp.value as String;
+            }
+        } catch (ex instanceof Lang.Exception) {
+            return "--";
+        }
+        return "--";
+    }
+
+    // Second time zone: UTC offset from settings, computed from UTC now.
+    function tzTimeString(offsetHours) as String {
+        var t = Time.now().value() + offsetHours * 3600;
+        var day = Math.floor(t / 86400);
+        var rem = t - day * 86400;
+        var hh = Math.floor(rem / 3600);
+        var mm = Math.floor((rem - hh * 3600) / 60);
+        return pad2(hh) + ":" + pad2(mm);
+    }
+
+    function pad2(v) as String {
+        var s = Lang.format("$1$", [v]);
+        if (v < 10) {
+            s = "0" + s;
+        }
+        return s;
+    }
+
+    function tzLabel(offsetHours) as String {
+        var oi = Math.round(offsetHours);
+        if (oi == 0) {
+            return "UTC";
+        }
+        if (oi > 0) {
+            return Lang.format("UTC+$1$", [oi]);
+        }
+        return Lang.format("UTC$1$", [oi]);
+    }
+
+    // ------------------------------------------------------------- glyph text
+
+    // Width of a string in cell units (glyph columns + 1 cell gap).
+    function glyphCells(str as String) {
+        var total = 0;
+        var n = 0;
+        for (var i = 0; i < str.length(); i++) {
+            var ch = str.substring(i, i + 1);
+            var g = _glyphs.glyph(ch);
+            var w = 3;
+            if (g != null) {
+                w = g[0];
+            }
+            total = total + w;
+            n = n + 1;
+        }
+        if (n > 1) {
+            total = total + (n - 1);
+        }
+        return total;
+    }
+
+    // Cell size that fits maxFrac of screen width; never above baseCell.
+    function cellFor(str as String, baseCell, maxFrac, s) {
+        var cells = glyphCells(str);
+        if (cells <= 0) {
+            return baseCell;
+        }
+        var c = maxFrac * s / cells;
+        if (c > baseCell) {
+            c = baseCell;
+        }
+        if (c < 1.5) {
+            c = 1.5;
+        }
+        return c;
+    }
+
+    // Draw str centred on xc, cap-height block vertically centred on cy.
+    function drawGlyphsCentered(dc as Dc, xc, cy, str as String,
+                                baseCell, maxFrac, s,
+                                color) as Void {
+        var cell = cellFor(str, baseCell, maxFrac, s);
+        var total = glyphCells(str) * cell;
+        var x = xc - total / 2;
+        var ytop = cy - 4.5 * cell;   // cap rows are grid rows 1..7
+        drawGlyphsLeft(dc, x, ytop, str, cell, color);
+    }
+
+    // Draw str starting at left x with the window top at ytop.
+    function drawGlyphsLeft(dc as Dc, x, ytop, str as String,
+                            cell, color) as Void {
+        dc.setColor(color, BG_COLOR);
+        var cx = x;
+        for (var i = 0; i < str.length(); i++) {
+            var ch = str.substring(i, i + 1);
+            var g = _glyphs.glyph(ch);
+            if (g == null) {
+                cx = cx + 3 * cell;
+                continue;
+            }
+            var w = g[0] as Number;
+            for (var r = 0; r < 10; r++) {
+                var mask = g[1 + r] as Number;
+                if (mask == 0) {
+                    continue;
+                }
+                for (var c = 0; c < w; c++) {
+                    if ((mask & (1 << c)) != 0) {
+                        dc.fillRectangle(cx + c * cell, ytop + r * cell, cell, cell);
+                    }
+                }
+            }
+            cx = cx + (w + 1) * cell;
+        }
+    }
+
+    // ------------------------------------------------------------------- draw
+
     function onUpdate(dc as Dc) as Void {
         var w = dc.getWidth();
         var h = dc.getHeight();
@@ -124,30 +364,28 @@ class SuuntoCoreView extends WatchUi.WatchFace {
         dc.setColor(BG_COLOR, BG_COLOR);
         dc.clear();
 
-        drawTopMarker(dc, cx, s);
-        drawSideTicks(dc, cx, cy, s);
+        syncSlots();
+
+        drawMarkers(dc, cx, s);
         drawDate(dc, cx, s);
         drawTime(dc, cx, s);
-        drawComplications(dc, cx, s);
+        drawCompRow(dc, cx, s);
+        drawTzRow(dc, cx, s);
         drawWordmark(dc, cx, s);
 
         _lastMinute = System.getClockTime().min;
     }
 
-    // Lime triangle at 12 o'clock (Suunto Core signature).
-    function drawTopMarker(dc as Dc, cx as Number, s as Number) as Void {
-        dc.setColor(LIME_COLOR, BG_COLOR);
+    // Light triangle at 12 o'clock + ticks at 3 and 9 o'clock.
+    function drawMarkers(dc as Dc, cx, s) as Void {
+        var cy = s / 2;
+        dc.setColor(MARK_COLOR, BG_COLOR);
         var my = s * 0.058;
         var mw = s / 32;
         if (mw < 9) { mw = 9; }
         var mh = s / 22;
         if (mh < 12) { mh = 12; }
         dc.fillPolygon([[cx - mw / 2, my], [cx + mw / 2, my], [cx, my + mh]]);
-    }
-
-    // Lime ticks at 3 and 9 o'clock.
-    function drawSideTicks(dc as Dc, cx as Number, cy as Number, s as Number) as Void {
-        dc.setColor(LIME_COLOR, BG_COLOR);
         var r = s / 2;
         var r1 = r * 0.895;
         var r2 = r * 0.855;
@@ -157,103 +395,75 @@ class SuuntoCoreView extends WatchUi.WatchFace {
         dc.fillRectangle(cx - r1, cy - th / 2, r1 - r2, th);
     }
 
-    // Date complication centred above the clock.
-    function drawDate(dc as Dc, cx as Number, s as Number) as Void {
-        var comp = Complications.getComplication(_topId);
-        var dateText = "--";
-        if (comp != null && comp.value != null) {
-            dateText = comp.value;
-        }
-        dc.setColor(WHITE_COLOR, BG_COLOR);
-        dc.drawText(cx, s * 0.245, Graphics.FONT_SYSTEM_SMALL, dateText,
-                    Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
+    function drawBand(dc as Dc, s, y0, y1) as Void {
+        dc.setColor(BAND_COLOR, BAND_COLOR);
+        dc.fillRectangle(s * 0.06, s * y0, s * 0.88, s * (y1 - y0));
     }
 
-    // Dot-matrix HH:MM, centred slightly above the middle.
-    function drawTime(dc as Dc, cx as Number, s as Number) as Void {
-        var cell = Math.round(s * 0.028);
-        if (cell < 4) { cell = 4; }
-        var dot = cell - 2;
-        var off = (cell - dot) / 2;
+    // Date complication in the top band.
+    function drawDate(dc as Dc, cx, s) as Void {
+        drawBand(dc, s, DATE_BAND_Y0, DATE_BAND_Y1);
+        var txt = compValue(_dateId);
+        drawGlyphsCentered(dc, cx, s * (DATE_BAND_Y0 + DATE_BAND_Y1) / 2, txt,
+                           s * 0.0145, 0.84, s, DIGIT_COLOR);
+    }
 
+    // Big dot-matrix HH:MM in the middle band.
+    function drawTime(dc as Dc, cx, s) as Void {
+        drawBand(dc, s, TIME_BAND_Y0, TIME_BAND_Y1);
         var ct = System.getClockTime();
-        var hhT = Math.floor(ct.hour / 10);
-        var hhO = ct.hour % 10;
-        var mmT = Math.floor(ct.min / 10);
-        var mmO = ct.min % 10;
-
-        // "HH:MM" = 5 glyphs (5 cells each) + colon slot (3 cells) + 4 gaps = 27 cells
-        var x0 = Math.floor(cx - (27 * cell) / 2);
-        var y0 = Math.floor(s * 0.45 - (7 * cell) / 2);
-
-        drawDigit(dc, x0, y0, hhT, cell, dot, off);
-        drawDigit(dc, x0 + 6 * cell, y0, hhO, cell, dot, off);
-        drawColon(dc, x0 + 12 * cell, y0, cell, dot, off);
-        drawDigit(dc, x0 + 16 * cell, y0, mmT, cell, dot, off);
-        drawDigit(dc, x0 + 22 * cell, y0, mmO, cell, dot, off);
+        var txt = pad2(ct.hour) + ":" + pad2(ct.min);
+        var cell = s * 0.033;
+        var maxc = 0.90 * s / glyphCells(txt);
+        if (maxc < cell) { cell = maxc; }
+        drawGlyphsCentered(dc, cx, s * 0.456, txt, cell, 1.0, s, DIGIT_COLOR);
     }
 
-    // One 5x7 digit: faint ghost grid + lit dots (LCD look).
-    function drawDigit(dc as Dc, x as Number, y as Number, digit as Number,
-                       cell as Number, dot as Number, off as Number) as Void {
-        var glyph = _glyphs[digit];
-        var row = 0;
-        var mask = 0;
-        dc.setColor(GHOST_COLOR, BG_COLOR);
-        for (var r = 0; r < 7; r++) {
-            for (var c = 0; c < 5; c++) {
-                dc.fillRectangle(x + c * cell + off, y + r * cell + off, dot, dot);
-            }
-        }
-        dc.setColor(DIGIT_COLOR, BG_COLOR);
-        for (var r = 0; r < 7; r++) {
-            row = glyph[r];
-            for (var c = 0; c < 5; c++) {
-                mask = 1 << (4 - c);
-                if ((row & mask) != 0) {
-                    dc.fillRectangle(x + c * cell + off, y + r * cell + off, dot, dot);
+    // Four configurable complications: value over label.
+    function drawCompRow(dc as Dc, cx, s) as Void {
+        var xs = [cx - s * 0.28, cx - s * 0.095, cx + s * 0.095, cx + s * 0.28];
+        for (var i = 0; i < 4; i++) {
+            var id = _slotIds[i];
+            var val = "--";
+            if (id == "tz") {
+                val = tzTimeString(propNumber("tzOffset", 0));
+            } else if (id != "off") {
+                var cid = slotCompId(id);
+                if (cid != null) {
+                    val = compValue(cid);
                 }
             }
+            drawGlyphsCentered(dc, xs[i], s * COMP_VAL_Y, val, s * 0.0085, 0.16, s, DIGIT_COLOR);
+            drawGlyphsCentered(dc, xs[i], s * COMP_LAB_Y, slotLabel(id),
+                               s * 0.0080, 0.15, s, GREY_COLOR);
         }
     }
 
-    // Two-dot lime colon between hours and minutes.
-    function drawColon(dc as Dc, xSlot as Number, y as Number,
-                       cell as Number, dot as Number, off as Number) as Void {
-        dc.setColor(LIME_COLOR, BG_COLOR);
-        var cx2 = xSlot + cell + off;
-        dc.fillRectangle(cx2, y + 2 * cell + off, dot, dot);
-        dc.fillRectangle(cx2, y + 4 * cell + off, dot, dot);
-    }
-
-    // Three complications below the clock: ALT / BARO / HR.
-    function drawComplications(dc as Dc, cx as Number, s as Number) as Void {
-        var valY = s * 0.655;
-        var labY = s * 0.713;
-        var col0 = cx - s * 0.245;
-        var col2 = cx + s * 0.245;
-        drawCompartment(dc, col0, valY, labY, _altId, "ALT");
-        drawCompartment(dc, cx, valY, labY, _baroId, "BARO");
-        drawCompartment(dc, col2, valY, labY, _hrId, "HR");
-    }
-
-    function drawCompartment(dc as Dc, x as Numeric, valY as Numeric, labY as Numeric,
-                             compId as Complications.Id, label as String) as Void {
-        var comp = Complications.getComplication(compId);
+    // Fifth slot: band with a left label and the value (second time zone
+    // by default, any other complication selectable in settings).
+    function drawTzRow(dc as Dc, cx, s) as Void {
+        drawBand(dc, s, TZ_BAND_Y0, TZ_BAND_Y1);
+        var id = _slotIds[4];
+        var off = propNumber("tzOffset", 0);
+        var lab = "TZ";
         var val = "--";
-        if (comp != null && comp.value != null) {
-            val = comp.value;
+        if (id == "tz") {
+            lab = tzLabel(off);
+            val = tzTimeString(off);
+        } else if (id != "off") {
+            lab = slotLabel(id);
+            var cid = slotCompId(id);
+            if (cid != null) {
+                val = compValue(cid);
+            }
         }
-        dc.setColor(DIGIT_COLOR, BG_COLOR);
-        dc.drawText(x, valY, Graphics.FONT_SYSTEM_SMALL, val,
-                    Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
-        dc.setColor(GREY_COLOR, BG_COLOR);
-        dc.drawText(x, labY, Graphics.FONT_SYSTEM_TINY, label,
-                    Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
+        var labCell = s * 0.0075;
+        drawGlyphsLeft(dc, cx - s * 0.30, s * TZ_VAL_Y - 4.5 * labCell, lab, labCell, GREY_COLOR);
+        drawGlyphsCentered(dc, cx + s * 0.05, s * TZ_VAL_Y, val, s * 0.013, 0.55, s, DIGIT_COLOR);
     }
 
     // Official Garmin wordmark near the bottom (small bitmap on Solar/MIP).
-    function drawWordmark(dc as Dc, cx as Number, s as Number) as Void {
+    function drawWordmark(dc as Dc, cx, s) as Void {
         var wm = _wmLarge;
         if (s <= 300) {
             wm = _wmSmall;
@@ -261,8 +471,8 @@ class SuuntoCoreView extends WatchUi.WatchFace {
         if (wm != null) {
             var ww = wm.getWidth();
             var wh = wm.getHeight();
-            var wy = s * 0.825;
-            dc.drawBitmap(Math.floor(cx - ww / 2), Math.floor(wy - wh / 2), wm);
+            var wy = s * WORDMARK_Y - wh / 2;
+            dc.drawBitmap(Math.floor(cx - ww / 2), Math.floor(wy), wm);
         }
     }
 
