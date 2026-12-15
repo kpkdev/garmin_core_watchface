@@ -42,7 +42,9 @@ class SuuntoCoreApp extends Application.AppBase {
 
 }
 
-// Tap anywhere on the face opens the settings editor.
+// Tap anywhere on the face opens the on-watch settings menu. The system
+// settings editor (getSettingsView) is only reachable from the Connect IQ
+// app / Garmin Express, so the menu is pushed directly here.
 class FaceTapDelegate extends WatchUi.WatchFaceDelegate {
 
     function initialize() {
@@ -50,7 +52,7 @@ class FaceTapDelegate extends WatchUi.WatchFaceDelegate {
     }
 
     function onTap(clickEvent as ClickEvent) as Lang.Boolean {
-        getApp().openAppSettingsEditor();
+        WatchUi.pushView(SettingsMenu.topMenu(), new SettingsTopDelegate(), WatchUi.SLIDE_UP);
         return true;
     }
 
