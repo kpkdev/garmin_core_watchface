@@ -531,6 +531,7 @@ class SuuntoCoreView extends WatchUi.WatchFace {
     // Pretty-print a complication value: whole numbers for counts/altitudes,
     // HH:MM for sunrise/sunset seconds-since-midnight style values, and a
     // "k" abbreviation for big counts (12345 -> "12.3k", 10000 -> "10k").
+    // Which slots get the k abbreviation: usesKFormat().
     function fmtCompVal(id as String, s as String) as String {
         var n = numFromString(s);
         if (n == null) {
@@ -550,10 +551,8 @@ class SuuntoCoreView extends WatchUi.WatchFace {
         }
         // Big counts read better abbreviated than as 5-6 digits in the small
         // value slot: 12345 -> "12.3k", 10000 -> "10k".
-        if (id.equals("stp") || id.equals("cal")) {
-            if (n >= 1000) {
-                return kFormat(n);
-            }
+        if (usesKFormat(id) and n >= 1000) {
+            return kFormat(n);
         }
         var hasDot = false;
         for (var i = 0; i < s.length(); i++) {
@@ -565,6 +564,17 @@ class SuuntoCoreView extends WatchUi.WatchFace {
             return intToStr(Math.round(n));
         }
         return s;
+    }
+
+    // Counts/elevations that can reach four digits get the "k" abbreviation:
+    // steps, calories, altitude, intensity minutes, floors climbed. Barometric
+    // pressure is deliberately excluded: in hPa it always sits in the
+    // thousands and its exact value is the whole point ("1k" carries no
+    // information). Temperatures, heart rate and percentages never reach
+    // 1000, so they stay as-is.
+    function usesKFormat(id as String) as Lang.Boolean {
+        return id.equals("stp") or id.equals("cal") or id.equals("alt") or
+               id.equals("int") or id.equals("flr");
     }
 
     // Parse a plain decimal string to Number, or null if not numeric.
@@ -626,7 +636,7 @@ class SuuntoCoreView extends WatchUi.WatchFace {
                 var v = comp.value;
                 if (v instanceof Lang.Number) {
                     var n = v as Number;
-                    if ((id.equals("stp") or id.equals("cal")) and n >= 1000) {
+                    if (usesKFormat(id) and n >= 1000) {
                         return kFormat(n);
                     }
                 }
