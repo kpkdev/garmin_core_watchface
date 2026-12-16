@@ -127,26 +127,28 @@ function intToStr(n as Number) as String {
 
 // Map a stored numeric slot id back to its string id.
 function slotIdFromNum(n as Number, fallback as String) as String {
-    if (n == 0) { return SLOT_IDS[0]; }
-    if (n == 1) { return SLOT_IDS[1]; }
-    if (n == 2) { return SLOT_IDS[2]; }
-    if (n == 3) { return SLOT_IDS[3]; }
-    if (n == 4) { return SLOT_IDS[4]; }
-    if (n == 5) { return SLOT_IDS[5]; }
-    if (n == 6) { return SLOT_IDS[6]; }
-    if (n == 7) { return SLOT_IDS[7]; }
-    if (n == 8) { return SLOT_IDS[8]; }
-    if (n == 9) { return SLOT_IDS[9]; }
-    if (n == 10) { return SLOT_IDS[10]; }
-    if (n == 11) { return SLOT_IDS[11]; }
-    if (n == 12) { return SLOT_IDS[12]; }
-    if (n == 13) { return SLOT_IDS[13]; }
-    if (n == 14) { return SLOT_IDS[14]; }
-    if (n == 15) { return SLOT_IDS[15]; }
-    if (n == 16) { return SLOT_IDS[16]; }
-    if (n == 17) { return SLOT_IDS[17]; }
-    if (n == 18) { return SLOT_IDS[18]; }
-    if (n == 19) { return SLOT_IDS[19]; }
+    // Explicit chain: indexing an array by a runtime Number can throw at
+    // runtime (float index), and stale stored values must never crash the face.
+    if (n == 20) { return "off"; }
+    if (n == 1) { return "hr"; }
+    if (n == 2) { return "stp"; }
+    if (n == 3) { return "alt"; }
+    if (n == 4) { return "bar"; }
+    if (n == 5) { return "tmp"; }
+    if (n == 6) { return "wx"; }
+    if (n == 7) { return "bat"; }
+    if (n == 8) { return "cal"; }
+    if (n == 9) { return "evt"; }
+    if (n == 10) { return "sun"; }
+    if (n == 11) { return "set"; }
+    if (n == 12) { return "str"; }
+    if (n == 13) { return "bb"; }
+    if (n == 14) { return "slp"; }
+    if (n == 15) { return "spo2"; }
+    if (n == 16) { return "int"; }
+    if (n == 17) { return "flr"; }
+    if (n == 18) { return "ntf"; }
+    if (n == 19) { return "tz"; }
     return fallback;
 }
 
