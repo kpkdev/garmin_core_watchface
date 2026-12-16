@@ -23,7 +23,7 @@ import Toybox.Timer;
 import Toybox.Time;
 import Toybox.Lang;
 
-const DBG_ON = true;
+const DBG_ON = false;
 
 class SuuntoCoreApp extends Application.AppBase {
 
@@ -248,7 +248,12 @@ class SuuntoCoreView extends WatchUi.WatchFace {
         try {
             var comp = Complications.getComplication(id);
             if (comp != null && comp.value != null) {
-                return comp.value as String;
+                var v = comp.value;
+                if (v instanceof Lang.String) {
+                    return v;
+                }
+                // complication values can come back as Number
+                return Lang.format("$1$", [v]);
             }
         } catch (ex instanceof Lang.Exception) {
             return "--";
@@ -278,6 +283,9 @@ class SuuntoCoreView extends WatchUi.WatchFace {
 
     // Width of a string in cell units (glyph columns + 1 cell gap).
     function glyphCells(str as String) {
+        if (str == null) {
+            return 0;
+        }
         var total = 0;
         var n = 0;
         for (var i = 0; i < str.length(); i++) {
@@ -326,6 +334,9 @@ class SuuntoCoreView extends WatchUi.WatchFace {
     // Draw str starting at left x with the window top at ytop.
     function drawGlyphsLeft(dc as Dc, x, ytop, str as String,
                             cell, color) as Void {
+        if (str == null) {
+            return;
+        }
         dc.setColor(color, BG_COLOR);
         var cx = x;
         for (var i = 0; i < str.length(); i++) {
