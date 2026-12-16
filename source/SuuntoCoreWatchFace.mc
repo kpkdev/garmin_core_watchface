@@ -100,6 +100,11 @@ class SuuntoCoreView extends WatchUi.WatchFace {
     private var _theme;
     private var _dbgDone = false;
     private var _lastCompUpdate as Number = 0;
+    // High power mode = screen at full brightness after a gesture / returning
+    // to the face. HR is only refreshed while this is true (saves power).
+    private var _highPower = true;
+    private var _hrCache;
+    private var _hrId;
 
     function initialize() {
         WatchFace.initialize();
@@ -119,12 +124,30 @@ class SuuntoCoreView extends WatchUi.WatchFace {
     }
 
     function onShow() as Void {
+        _highPower = true;
+        if (_hrId == null) {
+            _hrId = new Complications.Id(Complications.COMPLICATION_TYPE_HEART_RATE);
+        }
         _timer.start(method(:onTimer), 1000, true);
         WatchUi.requestUpdate();
     }
 
     function onHide() as Void {
         _timer.stop();
+    }
+
+    // System drops to low power after ~10s without a gesture: stop live HR
+    // refreshes; the last value stays on screen until the next gesture.
+    function onEnterSleep() as Void {
+        _highPower = false;
+        _timer.stop();
+    }
+
+    // Gesture / wake: back to full brightness, refresh HR immediately.
+    function onExitSleep() as Void {
+        _highPower = true;
+        _timer.start(method(:onTimer), 1000, true);
+        WatchUi.requestUpdate();
     }
 
     // 1 Hz tick: repaint only when the minute actually changes.
@@ -138,6 +161,10 @@ class SuuntoCoreView extends WatchUi.WatchFace {
     // Complication changed - throttle redraws so a live heart-rate feed can't
     // repaint the MIP every second and drain the solar battery.
     function onComplicationChange(id as Complications.Id) as Void {
+        // HR only refreshes while the screen is at full brightness
+        if (_hrId != null and id.equals(_hrId) and !_highPower) {
+            return;
+        }
         var ct = System.getClockTime();
         var now = ct.hour * 3600 + ct.min * 60 + ct.sec;
         if ((now - _lastCompUpdate >= 10) || (now < _lastCompUpdate)) {
@@ -568,7 +595,14 @@ class SuuntoCoreView extends WatchUi.WatchFace {
             } else if (!id.equals("off")) {
                 var cid = slotCompId(id);
                 if (cid != null) {
-                    val = fmtCompVal(id, compValue(cid));
+                    if (id.equals("hr") and _hrCache != null and !_highPower) {
+                        val = _hrCache;
+                    } else {
+                        val = fmtCompVal(id, compValue(cid));
+                        if (id.equals("hr")) {
+                            _hrCache = val;
+                        }
+                    }
                 }
             }
             drawGlyphsCentered(dc, xs[i], s * COMP_VAL_Y, val, s * 0.0085, 0.16, s, colPrimary());
