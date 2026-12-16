@@ -25,7 +25,7 @@ MARK = (214, 218, 210)
 THEME = sys.argv[3] if len(sys.argv) > 3 else "normal"
 # stealth palettes: all text in one muted colour (red sampled from the
 # Suunto Core reference photo; green matched to the same muted weight)
-STEALTH_COLORS = {"stealth": (176, 52, 56), "stealthgreen": (53, 122, 56)}
+STEALTH_COLORS = {"stealth": (232, 67, 60), "stealthgreen": (58, 208, 94)}
 STEALTH = THEME in STEALTH_COLORS
 if STEALTH:
     C = STEALTH_COLORS[THEME]

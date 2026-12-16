@@ -164,9 +164,9 @@ class SuuntoCoreView extends WatchUi.WatchFace {
     [ @file = "/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc"; @line = 75; @position = 10; @symbol_constdef = [GREY_COLOR,75,10,20]; ]
     const GREY_COLOR = 0x929890;
     [ @file = "/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc"; @line = 78; @position = 10; @symbol_constdef = [RED_COLOR,78,10,19]; ]
-    const RED_COLOR = 0xB03438;
+    const RED_COLOR = 0xE8433C;
     [ @file = "/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc"; @line = 79; @position = 10; @symbol_constdef = [GREEN_COLOR,79,10,21]; ]
-    const GREEN_COLOR = 0x357A38;
+    const GREEN_COLOR = 0x3AD05E;
     [ @file = "/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc"; @line = 82; @position = 10; @symbol_constdef = [DATE_BAND_Y0,82,10,22]; ]
     const DATE_BAND_Y0 = 0.194;
     [ @file = "/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc"; @line = 83; @position = 10; @symbol_constdef = [DATE_BAND_Y1,83,10,22]; ]

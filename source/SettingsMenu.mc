@@ -239,6 +239,7 @@ class SettingsMenu {
             // property missing: ignore, menu still returns to top level
         }
         WatchUi.switchToView(topMenu(), new SettingsTopDelegate(), WatchUi.SLIDE_RIGHT);
+        WatchUi.requestUpdate();
     }
 }
 

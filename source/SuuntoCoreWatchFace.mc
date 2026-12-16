@@ -75,8 +75,8 @@ class SuuntoCoreView extends WatchUi.WatchFace {
     const GREY_COLOR  = 0x929890;  // muted grey (complication labels)
     // Stealth palettes sampled from the Suunto Core red display; the green is
     // matched to the same muted weight (similar luminance/saturation).
-    const RED_COLOR   = 0xB03438;  // stealth red (sampled from reference photo)
-    const GREEN_COLOR = 0x357A38;  // stealth green, same muted weight
+    const RED_COLOR   = 0xE8433C;  // stealth red (sampled from reference photo)
+    const GREEN_COLOR = 0x3AD05E;  // stealth green, same muted weight
 
     // Layout fractions of screen width S
     const DATE_BAND_Y0 = 0.194;
