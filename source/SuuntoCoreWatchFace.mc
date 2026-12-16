@@ -83,8 +83,8 @@ class SuuntoCoreView extends WatchUi.WatchFace {
     // Layout fractions of screen width S
     const DATE_BAND_Y0 = 0.194;
     const DATE_BAND_Y1 = 0.294;
-    const COMP_VAL_Y   = 0.632;   // optical centre of comp values
-    const COMP_LAB_Y   = 0.700;   // optical centre of comp labels
+    const COMP_VAL_Y   = 0.700;   // optical centre of comp values (below labels)
+    const COMP_LAB_Y   = 0.632;   // optical centre of comp labels (above values)
     const TZ_VAL_Y     = 0.8015;
     const WORDMARK_Y   = 0.895;
 
@@ -485,6 +485,79 @@ class SuuntoCoreView extends WatchUi.WatchFace {
     }
 
     // Four configurable complications: value over label.
+    // Pretty-print a complication value: whole numbers for counts/altitudes,
+    // HH:MM for sunrise/sunset seconds-since-midnight style values.
+    function fmtCompVal(id as String, s as String) as String {
+        var n = numFromString(s);
+        if (n == null) {
+            return s;
+        }
+        if (id.equals("sun") || id.equals("set")) {
+            if (n >= 1000) {
+                var secs = n % 86400;
+                if (secs < 0) {
+                    secs = secs + 86400;
+                }
+                var hh = Math.floor(secs / 3600);
+                var mm = Math.floor((secs - hh * 3600) / 60);
+                return pad2(hh) + ":" + pad2(mm);
+            }
+            return s;
+        }
+        var hasDot = false;
+        for (var i = 0; i < s.length(); i++) {
+            if (s.substring(i, i + 1).equals(".")) {
+                hasDot = true;
+            }
+        }
+        if (hasDot) {
+            return intToStr(Math.round(n));
+        }
+        return s;
+    }
+
+    // Parse a plain decimal string to Number, or null if not numeric.
+    function numFromString(s as String) as Number or Null {
+        if (s == null || s.length() == 0) {
+            return null;
+        }
+        var neg = false;
+        var i = 0;
+        if (s.substring(0, 1).equals("-")) {
+            neg = true;
+            i = 1;
+        }
+        var n = 0;
+        var frac = 0;
+        var div = 0;
+        var seenDot = false;
+        for (; i < s.length(); i++) {
+            var ch = s.substring(i, i + 1);
+            if (ch.equals(".")) {
+                seenDot = true;
+                div = 10;
+            } else if (ch.equals("0") || ch.equals("1") || ch.equals("2") ||
+                       ch.equals("3") || ch.equals("4") || ch.equals("5") ||
+                       ch.equals("6") || ch.equals("7") || ch.equals("8") ||
+                       ch.equals("9")) {
+                var d = digitVal(ch);
+                if (seenDot) {
+                    frac = frac + d / div;
+                    div = div * 10;
+                } else {
+                    n = n * 10 + d;
+                }
+            } else {
+                return null;
+            }
+        }
+        var r = n + frac;
+        if (neg) {
+            return -r;
+        }
+        return r;
+    }
+
     function drawCompRow(dc as Dc, cx, s) as Void {
         var xs = [cx - s * 0.28, cx - s * 0.095, cx + s * 0.095, cx + s * 0.28];
         for (var i = 0; i < 4; i++) {
@@ -495,7 +568,7 @@ class SuuntoCoreView extends WatchUi.WatchFace {
             } else if (!id.equals("off")) {
                 var cid = slotCompId(id);
                 if (cid != null) {
-                    val = compValue(cid);
+                    val = fmtCompVal(id, compValue(cid));
                 }
             }
             drawGlyphsCentered(dc, xs[i], s * COMP_VAL_Y, val, s * 0.0085, 0.16, s, colPrimary());
