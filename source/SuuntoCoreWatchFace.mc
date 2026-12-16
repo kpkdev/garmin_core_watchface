@@ -77,8 +77,8 @@ class SuuntoCoreView extends WatchUi.WatchFace {
     const GREY_COLOR  = 0x929890;  // muted grey (complication labels)
     // Stealth palettes sampled from the Suunto Core red display; the green is
     // matched to the same muted weight (similar luminance/saturation).
-    const RED_COLOR   = 0xE8433C;  // stealth red (sampled from reference photo)
-    const GREEN_COLOR = 0x3AD05E;  // stealth green, same muted weight
+    const RED_COLOR   = 0xDB0000;  // stealth red
+    const GREEN_COLOR = 0x66BF2F;  // stealth green
 
     // Layout fractions of screen width S
     const DATE_BAND_Y0 = 0.194;
@@ -116,8 +116,6 @@ class SuuntoCoreView extends WatchUi.WatchFace {
     }
 
     function onLayout(dc as Dc) as Void {
-        _wmSmall = WatchUi.loadResource(Rez.Drawables.WordmarkSmall) as WatchUi.BitmapResource;
-        _wmLarge = WatchUi.loadResource(Rez.Drawables.WordmarkLarge) as WatchUi.BitmapResource;
         Complications.subscribeToUpdates(_dateId);
         Complications.registerComplicationChangeCallback(method(:onComplicationChange));
         syncSlots();
@@ -465,12 +463,7 @@ class SuuntoCoreView extends WatchUi.WatchFace {
         if (DBG_ON) {
             drawDebug(dc, cx, s);
         }
-        if (_theme == 0) {
-            drawWordmark(dc, cx, s);
-        } else {
-            // stealth themes are monochrome: render the wordmark in the theme colour
-            drawGlyphsCentered(dc, cx, s * WORDMARK_Y, "GARMIN", s * 0.0085, 0.40, s, colPrimary());
-        }
+
 
         _lastMinute = System.getClockTime().min;
     }
@@ -628,7 +621,7 @@ class SuuntoCoreView extends WatchUi.WatchFace {
                 val = compValue(cid);
             }
         }
-        var labCell = s * 0.0075;
+        var labCell = s * 0.0080;
         drawGlyphsLeft(dc, cx - s * 0.30, s * TZ_VAL_Y - 4.5 * labCell, lab, labCell, colSecondary());
         drawGlyphsCentered(dc, cx + s * 0.05, s * TZ_VAL_Y, val, s * 0.013, 0.55, s, colPrimary());
     }
@@ -704,19 +697,6 @@ class SuuntoCoreView extends WatchUi.WatchFace {
         System.println("DBG tz " + l6);
     }
 
-    // Official Garmin wordmark near the bottom (small bitmap on Solar/MIP).
-    function drawWordmark(dc as Dc, cx, s) as Void {
-        var wm = _wmLarge;
-        if (s <= 300) {
-            wm = _wmSmall;
-        }
-        if (wm != null) {
-            var ww = wm.getWidth();
-            var wh = wm.getHeight();
-            var wy = s * WORDMARK_Y - wh / 2;
-            dc.drawBitmap(Math.floor(cx - ww / 2), Math.floor(wy), wm);
-        }
-    }
 
 }
 
