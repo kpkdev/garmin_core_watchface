@@ -23,7 +23,7 @@ import Toybox.Timer;
 import Toybox.Time;
 import Toybox.Lang;
 
-const DBG_ON = true;
+const DBG_ON = false;
 
 class SuuntoCoreApp extends Application.AppBase {
 
@@ -98,6 +98,7 @@ class SuuntoCoreView extends WatchUi.WatchFace {
     private var _slotKey as String = "";
     private var _lastMinute as Number = -1;
     private var _theme;
+    private var _dbgDone = false;
     private var _lastCompUpdate as Number = 0;
 
     function initialize() {
@@ -149,11 +150,11 @@ class SuuntoCoreView extends WatchUi.WatchFace {
 
     // Re-read the five slot settings; re-subscribe complications when changed.
     function syncSlots() as Void {
-        var a = slotIdFromNum(propNumRange("slot1", 1, 0, 19), "stp");
-        var b = slotIdFromNum(propNumRange("slot2", 3, 0, 19), "alt");
-        var c = slotIdFromNum(propNumRange("slot3", 10, 0, 19), "sun");
-        var d = slotIdFromNum(propNumRange("slot4", 16, 0, 19), "int");
-        var e = slotIdFromNum(propNumRange("slot5", 19, 0, 19), "tz");
+        var a = slotIdFromNum(propNumRange("slot1", 2, 1, 20), "stp");
+        var b = slotIdFromNum(propNumRange("slot2", 3, 1, 20), "alt");
+        var c = slotIdFromNum(propNumRange("slot3", 10, 1, 20), "sun");
+        var d = slotIdFromNum(propNumRange("slot4", 16, 1, 20), "int");
+        var e = slotIdFromNum(propNumRange("slot5", 19, 1, 20), "tz");
         var key = a + "," + b + "," + c + "," + d + "," + e +
                   "," + intToStr(propNumRange("tzOffset", 2, -12, 14));
         if (key == _slotKey) {
@@ -352,7 +353,60 @@ class SuuntoCoreView extends WatchUi.WatchFace {
 
     // ------------------------------------------------------------------- draw
 
+    // TEMPORARY self-test: round-trip property writes/reads on first update,
+    // then restore the originals, and show the result in the debug overlay.
+    function selfTest() as Void {
+        var msg = "";
+        var orig = null;
+        try {
+            orig = Application.Properties.getValue("slot1");
+        } catch (ex instanceof Lang.Exception) {
+            msg = msg + "r1=ERR ";
+        }
+        var os = "nil";
+        if (orig != null) {
+            os = orig.toString();
+        }
+        var ok = "ok";
+        try {
+            Application.Properties.setValue("slot1", 7);
+            var rb = Application.Properties.getValue("slot1");
+            if (rb != 7) {
+                ok = "rb=" + rb.toString();
+            }
+        } catch (ex instanceof Lang.Exception) {
+            ok = "ERR";
+        }
+        var ok2 = "ok";
+        try {
+            Application.Properties.setValue("stealth", 2);
+            var rb2 = Application.Properties.getValue("stealth");
+            if (rb2 != 2) {
+                ok2 = "rb=" + rb2.toString();
+            }
+        } catch (ex instanceof Lang.Exception) {
+            ok2 = "ERR";
+        }
+        msg = msg + "s1=" + os + " w1=" + ok + " w2=" + ok2;
+        try {
+            if (orig != null) {
+                Application.Properties.setValue("slot1", orig);
+            }
+            Application.Properties.setValue("stealth", 0);
+            var rb3 = Application.Properties.getValue("slot1");
+            var rb4 = Application.Properties.getValue("stealth");
+            msg = msg + " res=" + rb3.toString() + "," + rb4.toString();
+        } catch (ex instanceof Lang.Exception) {
+            msg = msg + " res=ERR";
+        }
+        Dbg.set(msg);
+    }
+
     function onUpdate(dc as Dc) as Void {
+        if (DBG_ON && !_dbgDone) {
+            _dbgDone = true;
+            selfTest();
+        }
         var w = dc.getWidth();
         var h = dc.getHeight();
         var s = w;          // square face: width drives the layout
@@ -370,11 +424,11 @@ class SuuntoCoreView extends WatchUi.WatchFace {
         drawTime(dc, cx, s);
         drawCompRow(dc, cx, s);
         drawTzRow(dc, cx, s);
-        if (_theme == 0) {
         if (DBG_ON) {
             drawDebug(dc, cx, s);
         }
-        drawWordmark(dc, cx, s);
+        if (_theme == 0) {
+            drawWordmark(dc, cx, s);
         } else {
             // stealth themes are monochrome: render the wordmark in the theme colour
             drawGlyphsCentered(dc, cx, s * WORDMARK_Y, "GARMIN", s * 0.0085, 0.40, s, colPrimary());
@@ -498,18 +552,28 @@ class SuuntoCoreView extends WatchUi.WatchFace {
             } catch (ex instanceof Lang.Exception) {
                 v = "ERR";
             }
-            if (i < 4) {
-                l1 = l1 + keys[i] + "=" + v + " ";
+            if (i < 3) {
+                l1 = l1 + "s" + (i + 1).toString() + "=" + v + " ";
+            } else if (i < 5) {
+                l2 = l2 + "s" + (i + 1).toString() + "=" + v + " ";
             } else {
-                l2 = l2 + keys[i] + "=" + v + " ";
+                l2 = l2 + "s" + (i + 1).toString() + "=" + v + " ";
             }
         }
-        l2 = l2 + "| " + Dbg.msg;
-        dc.setColor(GREY_COLOR, BG_COLOR);
-        dc.drawText(cx, s * 0.895, Graphics.FONT_TINY, l1,
+        var l3 = Dbg.msg;
+        if (l3.length() == 0) {
+            l3 = "no write yet";
+        }
+        dc.setColor(DIGIT_COLOR, BG_COLOR);
+        dc.drawText(cx, s * 0.14, Graphics.FONT_SMALL, l1,
                     Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
-        dc.drawText(cx, s * 0.945, Graphics.FONT_TINY, l2,
+        dc.drawText(cx, s * 0.18, Graphics.FONT_SMALL, l2,
                     Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
+        dc.drawText(cx, s * 0.22, Graphics.FONT_SMALL, l3,
+                    Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
+        System.println("DBG " + l1);
+        System.println("DBG " + l2);
+        System.println("DBG " + l3);
     }
 
     // Official Garmin wordmark near the bottom (small bitmap on Solar/MIP).

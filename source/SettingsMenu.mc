@@ -14,11 +14,13 @@ import Toybox.Lang;
 import Toybox.Math;
 
 // Slot ids in menu order; matches the list entries in properties.xml.
-const SLOT_IDS = ["off", "hr", "stp", "alt", "bar", "tmp", "wx", "bat",
+// ids 1..19 map to SLOT_IDS[n-1]; 20 = off. 0 is reserved as "never set"
+// so values written by older buggy builds are treated as unset.
+const SLOT_IDS = ["hr", "stp", "alt", "bar", "tmp", "wx", "bat",
                   "cal", "evt", "sun", "set", "str", "bb", "slp", "spo2",
                   "int", "flr", "ntf", "tz"];
 
-const SLOT_LABELS = ["Off", "Heart rate", "Steps", "Altitude", "Barometer",
+const SLOT_LABELS = ["Heart rate", "Steps", "Altitude", "Barometer",
                      "Temperature", "Weather", "Battery", "Calories", "Calendar",
                      "Sunrise", "Sunset", "Stress", "Body Battery", "Sleep score",
                      "Pulse ox", "Intensity minutes", "Floors climbed", "Notifications",
@@ -26,7 +28,7 @@ const SLOT_LABELS = ["Off", "Heart rate", "Steps", "Altitude", "Barometer",
 
 const THEME_LABELS = ["Normal (pale grey)", "Stealth red", "Stealth green"];
 
-const SLOT_DEFAULTS = [1, 3, 10, 16, 19];
+const SLOT_DEFAULTS = [2, 3, 10, 16, 19];
 
 // ---------------------------------------------------------------- helpers
 
@@ -185,7 +187,7 @@ class SettingsMenu {
         var menu = new WatchUi.Menu2({:title => Rez.Strings.appName});
         var titles = titles();
         for (var i = 0; i < 5; i++) {
-            var id = propNumRange("slot" + (i + 1).toString(), SLOT_DEFAULTS[i], 0, 19);
+            var id = propNumRange("slot" + (i + 1).toString(), SLOT_DEFAULTS[i], 1, 20);
             menu.addItem(new WatchUi.MenuItem(titles[i],
                                               slotLabelForNum(id), i, null));
         }
@@ -207,8 +209,9 @@ class SettingsMenu {
     static function slotMenu(slot as Number) as WatchUi.Menu2 {
         var titles = titles();
         var menu = new WatchUi.Menu2({:title => titles[slot]});
+        menu.addItem(new WatchUi.MenuItem("Off", null, 20, null));
         for (var i = 0; i < SLOT_IDS.size(); i++) {
-            menu.addItem(new WatchUi.MenuItem(SLOT_LABELS[i], null, i, null));
+            menu.addItem(new WatchUi.MenuItem(SLOT_LABELS[i], null, i + 1, null));
         }
         return menu;
     }

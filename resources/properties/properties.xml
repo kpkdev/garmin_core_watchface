@@ -7,7 +7,7 @@
          9 evt, 10 sun, 11 set, 12 str, 13 bb, 14 slp, 15 spo2, 16 int,
          17 flr, 18 ntf, 19 second time zone -->
     <properties>
-        <property id="slot1" type="number">1</property>
+        <property id="slot1" type="number">2</property>
         <property id="slot2" type="number">3</property>
         <property id="slot3" type="number">10</property>
         <property id="slot4" type="number">16</property>
@@ -31,7 +31,7 @@
     <settings>
         <setting propertyKey="@Properties.slot1" title="@Strings.slot1Title">
             <settingConfig type="list">
-                <listEntry value="0">Off</listEntry>
+                <listEntry value="20">Off</listEntry>
                 <listEntry value="1">Heart rate</listEntry>
                 <listEntry value="2">Steps</listEntry>
                 <listEntry value="3">Altitude</listEntry>
@@ -55,7 +55,7 @@
         </setting>
         <setting propertyKey="@Properties.slot2" title="@Strings.slot2Title">
             <settingConfig type="list">
-                <listEntry value="0">Off</listEntry>
+                <listEntry value="20">Off</listEntry>
                 <listEntry value="1">Heart rate</listEntry>
                 <listEntry value="2">Steps</listEntry>
                 <listEntry value="3">Altitude</listEntry>
@@ -79,7 +79,7 @@
         </setting>
         <setting propertyKey="@Properties.slot3" title="@Strings.slot3Title">
             <settingConfig type="list">
-                <listEntry value="0">Off</listEntry>
+                <listEntry value="20">Off</listEntry>
                 <listEntry value="1">Heart rate</listEntry>
                 <listEntry value="2">Steps</listEntry>
                 <listEntry value="3">Altitude</listEntry>
@@ -103,7 +103,7 @@
         </setting>
         <setting propertyKey="@Properties.slot4" title="@Strings.slot4Title">
             <settingConfig type="list">
-                <listEntry value="0">Off</listEntry>
+                <listEntry value="20">Off</listEntry>
                 <listEntry value="1">Heart rate</listEntry>
                 <listEntry value="2">Steps</listEntry>
                 <listEntry value="3">Altitude</listEntry>
@@ -128,7 +128,7 @@
         <setting propertyKey="@Properties.slot5" title="@Strings.slot5Title">
             <settingConfig type="list">
                 <listEntry value="19">Second time zone</listEntry>
-                <listEntry value="0">Off</listEntry>
+                <listEntry value="20">Off</listEntry>
                 <listEntry value="1">Heart rate</listEntry>
                 <listEntry value="2">Steps</listEntry>
                 <listEntry value="3">Altitude</listEntry>
