@@ -4,7 +4,7 @@
     <!-- The five complication slots store slot indices into the face's
          slot table (see SuuntoCoreWatchFace.mc):
          0 off, 1 hr, 2 stp, 3 alt, 4 bar, 5 tmp, 6 wx, 7 bat, 8 cal,
-         9 evt, 10 sun, 11 set, 12 str, 13 bb, 14 slp, 15 spo2, 16 int,
+         9 evt, 10 next sun event, 11 set, 12 str, 13 bb, 14 slp, 15 spo2, 16 int,
          17 flr, 18 ntf, 19 second time zone -->
     <properties>
         <property id="slot1" type="number">2</property>
@@ -41,7 +41,7 @@
                 <listEntry value="7">Battery</listEntry>
                 <listEntry value="8">Calories</listEntry>
                 <listEntry value="9">Calendar</listEntry>
-                <listEntry value="10">Sunrise</listEntry>
+                <listEntry value="10">Next sun</listEntry>
                 <listEntry value="11">Sunset</listEntry>
                 <listEntry value="12">Stress</listEntry>
                 <listEntry value="13">Body Battery</listEntry>
@@ -65,7 +65,7 @@
                 <listEntry value="7">Battery</listEntry>
                 <listEntry value="8">Calories</listEntry>
                 <listEntry value="9">Calendar</listEntry>
-                <listEntry value="10">Sunrise</listEntry>
+                <listEntry value="10">Next sun</listEntry>
                 <listEntry value="11">Sunset</listEntry>
                 <listEntry value="12">Stress</listEntry>
                 <listEntry value="13">Body Battery</listEntry>
@@ -89,7 +89,7 @@
                 <listEntry value="7">Battery</listEntry>
                 <listEntry value="8">Calories</listEntry>
                 <listEntry value="9">Calendar</listEntry>
-                <listEntry value="10">Sunrise</listEntry>
+                <listEntry value="10">Next sun</listEntry>
                 <listEntry value="11">Sunset</listEntry>
                 <listEntry value="12">Stress</listEntry>
                 <listEntry value="13">Body Battery</listEntry>
@@ -113,7 +113,7 @@
                 <listEntry value="7">Battery</listEntry>
                 <listEntry value="8">Calories</listEntry>
                 <listEntry value="9">Calendar</listEntry>
-                <listEntry value="10">Sunrise</listEntry>
+                <listEntry value="10">Next sun</listEntry>
                 <listEntry value="11">Sunset</listEntry>
                 <listEntry value="12">Stress</listEntry>
                 <listEntry value="13">Body Battery</listEntry>
@@ -138,7 +138,7 @@
                 <listEntry value="7">Battery</listEntry>
                 <listEntry value="8">Calories</listEntry>
                 <listEntry value="9">Calendar</listEntry>
-                <listEntry value="10">Sunrise</listEntry>
+                <listEntry value="10">Next sun</listEntry>
                 <listEntry value="11">Sunset</listEntry>
                 <listEntry value="12">Stress</listEntry>
                 <listEntry value="13">Body Battery</listEntry>

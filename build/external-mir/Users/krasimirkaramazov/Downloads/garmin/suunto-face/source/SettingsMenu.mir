@@ -2479,7 +2479,7 @@ _Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SettingsMenu_mc_306
     %tmp.94 = "Calendar";
     %tmp.95 = dup %tmp.93;
     %tmp.96 = aputv %tmp.95 8 %tmp.94;
-    %tmp.97 = "Sunrise";
+    %tmp.97 = "Next sun";
     %tmp.98 = dup %tmp.96;
     %tmp.99 = aputv %tmp.98 9 %tmp.97;
     %tmp.100 = "Sunset";

@@ -105,6 +105,10 @@ class SuuntoCoreView extends WatchUi.WatchFace {
     private var _highPower = true;
     private var _hrCache;
     private var _hrId;
+    // "Next sun event" slot state: label ("SUN"/"SET") + HH:MM, refreshed on
+    // every update so the slot flips to whichever event comes next.
+    private var _sunNextLab = "SUN";
+    private var _sunNextVal = "--";
 
     function initialize() {
         WatchFace.initialize();
@@ -197,6 +201,25 @@ class SuuntoCoreView extends WatchUi.WatchFace {
             if (cid != null) {
                 Complications.subscribeToUpdates(cid as Complications.Id);
                 _subbed.add(cid as Complications.Id);
+            }
+        }
+        // The "next sun" slot reads both sun complications, so subscribe to
+        // the other one as well when only one of the two is in a slot.
+        var hasSun = false;
+        var hasSet = false;
+        for (var k = 0; k < 5; k++) {
+            if (_slotIds[k].equals("sun")) {
+                hasSun = true;
+            }
+            if (_slotIds[k].equals("set")) {
+                hasSet = true;
+            }
+        }
+        if (hasSun and !hasSet) {
+            var cid2 = slotCompId("set");
+            if (cid2 != null) {
+                Complications.subscribeToUpdates(cid2 as Complications.Id);
+                _subbed.add(cid2 as Complications.Id);
             }
         }
     }
@@ -477,6 +500,7 @@ class SuuntoCoreView extends WatchUi.WatchFace {
 
         syncSlots();
         _theme = propNumRange("stealth", 0, 0, 2);
+        refreshSunNext();
 
         drawMarkers(dc, cx, s);
         drawDate(dc, cx, s);
@@ -647,13 +671,88 @@ class SuuntoCoreView extends WatchUi.WatchFace {
         return fmtCompVal(id, compValue(cid));
     }
 
+    // ---------------------------------------------------------- sun events
+
+    // Seconds since midnight for a sun complication value, or null when the
+    // value is missing/unparsable. Accepts the numeric seconds-since-midnight
+    // the complication reports as well as a plain "HH:MM" string.
+    function sunSecs(id as String) as Number or Null {
+        var cid = slotCompId(id);
+        if (cid == null) {
+            return null;
+        }
+        var s = compValue(cid);
+        if (s == null or s.equals("--")) {
+            return null;
+        }
+        if (s.length() == 5 and s.substring(2, 3).equals(":")) {
+            var hh = numFromString(s.substring(0, 2));
+            var mm = numFromString(s.substring(3, 5));
+            if (hh == null or mm == null) {
+                return null;
+            }
+            return hh * 3600 + mm * 60;
+        }
+        var n = numFromString(s);
+        if (n == null) {
+            return null;
+        }
+        if (n >= 1000) {
+            return n % 86400;
+        }
+        return n * 60;
+    }
+
+    function secsHm(secs as Number) as String {
+        var hh = Math.floor(secs / 3600);
+        var mm = Math.floor((secs - hh * 3600) / 60);
+        return pad2(hh) + ":" + pad2(mm);
+    }
+
+    // The "sun" slot shows whichever sun event comes next: today's sunrise,
+    // today's sunset, or tomorrow's sunrise once both of today's events have
+    // passed. The label flips between SUN and SET accordingly.
+    function refreshSunNext() as Void {
+        _sunNextLab = "SUN";
+        _sunNextVal = "--";
+        var sunS = sunSecs("sun");
+        var setS = sunSecs("set");
+        if (sunS == null and setS == null) {
+            return;
+        }
+        if (sunS == null) {
+            _sunNextLab = "SET";
+            _sunNextVal = secsHm(setS);
+            return;
+        }
+        if (setS == null) {
+            _sunNextVal = secsHm(sunS);
+            return;
+        }
+        var ct = System.getClockTime();
+        var now = ct.hour * 3600 + ct.min * 60 + ct.sec;
+        if (now < sunS) {
+            _sunNextVal = secsHm(sunS);
+        } else if (now < setS) {
+            _sunNextLab = "SET";
+            _sunNextVal = secsHm(setS);
+        } else {
+            // Both of today's events are past: next up is tomorrow's sunrise.
+            _sunNextVal = secsHm(sunS);
+        }
+    }
+
     function drawCompRow(dc as Dc, cx, s) as Void {
         var xs = [cx - s * 0.28, cx - s * 0.095, cx + s * 0.095, cx + s * 0.28];
         for (var i = 0; i < 4; i++) {
             var id = _slotIds[i];
             var val = "--";
+            var lab = slotLabel(id);
             if (id.equals("tz")) {
                 val = tzTimeString(propNumRange("tzOffset", 2, -12, 14));
+            } else if (id.equals("sun")) {
+                lab = _sunNextLab;
+                val = _sunNextVal;
             } else if (!id.equals("off")) {
                 var cid = slotCompId(id);
                 if (cid != null) {
@@ -668,7 +767,7 @@ class SuuntoCoreView extends WatchUi.WatchFace {
                 }
             }
             drawGlyphsCentered(dc, xs[i], s * COMP_VAL_Y, val, s * 0.0085, 0.16, s, colPrimary());
-            drawGlyphsCentered(dc, xs[i], s * COMP_LAB_Y, slotLabel(id),
+            drawGlyphsCentered(dc, xs[i], s * COMP_LAB_Y, lab,
                                s * 0.0080, 0.15, s, colSecondary());
         }
     }
@@ -683,6 +782,9 @@ class SuuntoCoreView extends WatchUi.WatchFace {
         if (id.equals("tz")) {
             lab = tzLabelStr(off);
             val = tzTimeString(off);
+        } else if (id.equals("sun")) {
+            lab = _sunNextLab;
+            val = _sunNextVal;
         } else if (!id.equals("off")) {
             lab = slotLabel(id);
             var cid = slotCompId(id);
