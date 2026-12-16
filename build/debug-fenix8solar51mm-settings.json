@@ -1,0 +1,453 @@
+{
+  "settings" : [ {
+    "key" : "slot1",
+    "valueType" : "number",
+    "defaultValue" : 1,
+    "configTitle" : "slot1Title",
+    "configPrompt" : null,
+    "configType" : "list",
+    "configError" : null,
+    "configHelpUrl" : null,
+    "configReadonly" : false,
+    "configRequired" : false,
+    "configOptions" : [ {
+      "display" : "$literal0$",
+      "value" : 0
+    }, {
+      "display" : "$literal1$",
+      "value" : 1
+    }, {
+      "display" : "$literal2$",
+      "value" : 2
+    }, {
+      "display" : "$literal3$",
+      "value" : 3
+    }, {
+      "display" : "$literal4$",
+      "value" : 4
+    }, {
+      "display" : "$literal5$",
+      "value" : 5
+    }, {
+      "display" : "$literal6$",
+      "value" : 6
+    }, {
+      "display" : "$literal7$",
+      "value" : 7
+    }, {
+      "display" : "$literal8$",
+      "value" : 8
+    }, {
+      "display" : "$literal9$",
+      "value" : 9
+    }, {
+      "display" : "$literal10$",
+      "value" : 10
+    }, {
+      "display" : "$literal11$",
+      "value" : 11
+    }, {
+      "display" : "$literal12$",
+      "value" : 12
+    }, {
+      "display" : "$literal13$",
+      "value" : 13
+    }, {
+      "display" : "$literal14$",
+      "value" : 14
+    }, {
+      "display" : "$literal15$",
+      "value" : 15
+    }, {
+      "display" : "$literal16$",
+      "value" : 16
+    }, {
+      "display" : "$literal17$",
+      "value" : 17
+    }, {
+      "display" : "$literal18$",
+      "value" : 18
+    }, {
+      "display" : "$literal19$",
+      "value" : 19
+    } ],
+    "configMin" : null,
+    "configMax" : null,
+    "configMaxLength" : null
+  }, {
+    "key" : "slot2",
+    "valueType" : "number",
+    "defaultValue" : 3,
+    "configTitle" : "slot2Title",
+    "configPrompt" : null,
+    "configType" : "list",
+    "configError" : null,
+    "configHelpUrl" : null,
+    "configReadonly" : false,
+    "configRequired" : false,
+    "configOptions" : [ {
+      "display" : "$literal0$",
+      "value" : 0
+    }, {
+      "display" : "$literal1$",
+      "value" : 1
+    }, {
+      "display" : "$literal2$",
+      "value" : 2
+    }, {
+      "display" : "$literal3$",
+      "value" : 3
+    }, {
+      "display" : "$literal4$",
+      "value" : 4
+    }, {
+      "display" : "$literal5$",
+      "value" : 5
+    }, {
+      "display" : "$literal6$",
+      "value" : 6
+    }, {
+      "display" : "$literal7$",
+      "value" : 7
+    }, {
+      "display" : "$literal8$",
+      "value" : 8
+    }, {
+      "display" : "$literal9$",
+      "value" : 9
+    }, {
+      "display" : "$literal10$",
+      "value" : 10
+    }, {
+      "display" : "$literal11$",
+      "value" : 11
+    }, {
+      "display" : "$literal12$",
+      "value" : 12
+    }, {
+      "display" : "$literal13$",
+      "value" : 13
+    }, {
+      "display" : "$literal14$",
+      "value" : 14
+    }, {
+      "display" : "$literal15$",
+      "value" : 15
+    }, {
+      "display" : "$literal16$",
+      "value" : 16
+    }, {
+      "display" : "$literal17$",
+      "value" : 17
+    }, {
+      "display" : "$literal18$",
+      "value" : 18
+    }, {
+      "display" : "$literal19$",
+      "value" : 19
+    } ],
+    "configMin" : null,
+    "configMax" : null,
+    "configMaxLength" : null
+  }, {
+    "key" : "slot3",
+    "valueType" : "number",
+    "defaultValue" : 10,
+    "configTitle" : "slot3Title",
+    "configPrompt" : null,
+    "configType" : "list",
+    "configError" : null,
+    "configHelpUrl" : null,
+    "configReadonly" : false,
+    "configRequired" : false,
+    "configOptions" : [ {
+      "display" : "$literal0$",
+      "value" : 0
+    }, {
+      "display" : "$literal1$",
+      "value" : 1
+    }, {
+      "display" : "$literal2$",
+      "value" : 2
+    }, {
+      "display" : "$literal3$",
+      "value" : 3
+    }, {
+      "display" : "$literal4$",
+      "value" : 4
+    }, {
+      "display" : "$literal5$",
+      "value" : 5
+    }, {
+      "display" : "$literal6$",
+      "value" : 6
+    }, {
+      "display" : "$literal7$",
+      "value" : 7
+    }, {
+      "display" : "$literal8$",
+      "value" : 8
+    }, {
+      "display" : "$literal9$",
+      "value" : 9
+    }, {
+      "display" : "$literal10$",
+      "value" : 10
+    }, {
+      "display" : "$literal11$",
+      "value" : 11
+    }, {
+      "display" : "$literal12$",
+      "value" : 12
+    }, {
+      "display" : "$literal13$",
+      "value" : 13
+    }, {
+      "display" : "$literal14$",
+      "value" : 14
+    }, {
+      "display" : "$literal15$",
+      "value" : 15
+    }, {
+      "display" : "$literal16$",
+      "value" : 16
+    }, {
+      "display" : "$literal17$",
+      "value" : 17
+    }, {
+      "display" : "$literal18$",
+      "value" : 18
+    }, {
+      "display" : "$literal19$",
+      "value" : 19
+    } ],
+    "configMin" : null,
+    "configMax" : null,
+    "configMaxLength" : null
+  }, {
+    "key" : "slot4",
+    "valueType" : "number",
+    "defaultValue" : 16,
+    "configTitle" : "slot4Title",
+    "configPrompt" : null,
+    "configType" : "list",
+    "configError" : null,
+    "configHelpUrl" : null,
+    "configReadonly" : false,
+    "configRequired" : false,
+    "configOptions" : [ {
+      "display" : "$literal0$",
+      "value" : 0
+    }, {
+      "display" : "$literal1$",
+      "value" : 1
+    }, {
+      "display" : "$literal2$",
+      "value" : 2
+    }, {
+      "display" : "$literal3$",
+      "value" : 3
+    }, {
+      "display" : "$literal4$",
+      "value" : 4
+    }, {
+      "display" : "$literal5$",
+      "value" : 5
+    }, {
+      "display" : "$literal6$",
+      "value" : 6
+    }, {
+      "display" : "$literal7$",
+      "value" : 7
+    }, {
+      "display" : "$literal8$",
+      "value" : 8
+    }, {
+      "display" : "$literal9$",
+      "value" : 9
+    }, {
+      "display" : "$literal10$",
+      "value" : 10
+    }, {
+      "display" : "$literal11$",
+      "value" : 11
+    }, {
+      "display" : "$literal12$",
+      "value" : 12
+    }, {
+      "display" : "$literal13$",
+      "value" : 13
+    }, {
+      "display" : "$literal14$",
+      "value" : 14
+    }, {
+      "display" : "$literal15$",
+      "value" : 15
+    }, {
+      "display" : "$literal16$",
+      "value" : 16
+    }, {
+      "display" : "$literal17$",
+      "value" : 17
+    }, {
+      "display" : "$literal18$",
+      "value" : 18
+    }, {
+      "display" : "$literal19$",
+      "value" : 19
+    } ],
+    "configMin" : null,
+    "configMax" : null,
+    "configMaxLength" : null
+  }, {
+    "key" : "slot5",
+    "valueType" : "number",
+    "defaultValue" : 19,
+    "configTitle" : "slot5Title",
+    "configPrompt" : null,
+    "configType" : "list",
+    "configError" : null,
+    "configHelpUrl" : null,
+    "configReadonly" : false,
+    "configRequired" : false,
+    "configOptions" : [ {
+      "display" : "$literal19$",
+      "value" : 19
+    }, {
+      "display" : "$literal0$",
+      "value" : 0
+    }, {
+      "display" : "$literal1$",
+      "value" : 1
+    }, {
+      "display" : "$literal2$",
+      "value" : 2
+    }, {
+      "display" : "$literal3$",
+      "value" : 3
+    }, {
+      "display" : "$literal4$",
+      "value" : 4
+    }, {
+      "display" : "$literal5$",
+      "value" : 5
+    }, {
+      "display" : "$literal6$",
+      "value" : 6
+    }, {
+      "display" : "$literal7$",
+      "value" : 7
+    }, {
+      "display" : "$literal8$",
+      "value" : 8
+    }, {
+      "display" : "$literal9$",
+      "value" : 9
+    }, {
+      "display" : "$literal10$",
+      "value" : 10
+    }, {
+      "display" : "$literal11$",
+      "value" : 11
+    }, {
+      "display" : "$literal12$",
+      "value" : 12
+    }, {
+      "display" : "$literal13$",
+      "value" : 13
+    }, {
+      "display" : "$literal14$",
+      "value" : 14
+    }, {
+      "display" : "$literal15$",
+      "value" : 15
+    }, {
+      "display" : "$literal16$",
+      "value" : 16
+    }, {
+      "display" : "$literal17$",
+      "value" : 17
+    }, {
+      "display" : "$literal18$",
+      "value" : 18
+    } ],
+    "configMin" : null,
+    "configMax" : null,
+    "configMaxLength" : null
+  }, {
+    "key" : "tzOffset",
+    "valueType" : "number",
+    "defaultValue" : 2,
+    "configTitle" : "tzTitle",
+    "configPrompt" : null,
+    "configType" : "numeric",
+    "configError" : null,
+    "configHelpUrl" : null,
+    "configReadonly" : false,
+    "configRequired" : false,
+    "configOptions" : null,
+    "configMin" : -12,
+    "configMax" : 14,
+    "configMaxLength" : null
+  }, {
+    "key" : "stealth",
+    "valueType" : "number",
+    "defaultValue" : 0,
+    "configTitle" : "stealthTitle",
+    "configPrompt" : null,
+    "configType" : "list",
+    "configError" : null,
+    "configHelpUrl" : null,
+    "configReadonly" : false,
+    "configRequired" : false,
+    "configOptions" : [ {
+      "display" : "$literal20$",
+      "value" : 0
+    }, {
+      "display" : "$literal21$",
+      "value" : 1
+    }, {
+      "display" : "$literal22$",
+      "value" : 2
+    } ],
+    "configMin" : null,
+    "configMax" : null,
+    "configMaxLength" : null
+  } ],
+  "supportsLiveValidation" : false,
+  "languages" : {
+    "valyrian" : {
+      "slot3Title" : "Complication 3 (center-right)",
+      "$literal0$" : "Off",
+      "$literal16$" : "Intensity minutes",
+      "$literal2$" : "Steps",
+      "$literal14$" : "Sleep score",
+      "$literal4$" : "Barometer",
+      "$literal6$" : "Weather",
+      "$literal18$" : "Notifications",
+      "$literal8$" : "Calories",
+      "$literal22$" : "Stealth green",
+      "slot4Title" : "Complication 4 (right)",
+      "$literal12$" : "Stress",
+      "$literal20$" : "Normal (pale grey)",
+      "$literal10$" : "Sunrise",
+      "tzTitle" : "Second time zone UTC offset",
+      "slot1Title" : "Complication 1 (left)",
+      "stealthTitle" : "Stealth theme",
+      "appName" : "Dot Matrix",
+      "$literal1$" : "Heart rate",
+      "$literal15$" : "Pulse ox",
+      "slot2Title" : "Complication 2 (center-left)",
+      "slot5Title" : "Bottom slot (second time zone)",
+      "$literal3$" : "Altitude",
+      "$literal13$" : "Body Battery",
+      "$literal5$" : "Temperature",
+      "$literal19$" : "Second time zone",
+      "$literal7$" : "Battery",
+      "$literal17$" : "Floors climbed",
+      "$literal9$" : "Calendar",
+      "$literal11$" : "Sunset",
+      "$literal21$" : "Stealth red"
+    }
+  }
+}

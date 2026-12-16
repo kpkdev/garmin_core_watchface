@@ -23,6 +23,8 @@ import Toybox.Timer;
 import Toybox.Time;
 import Toybox.Lang;
 
+const DBG_ON = true;
+
 class SuuntoCoreApp extends Application.AppBase {
 
     function initialize() {
@@ -369,7 +371,10 @@ class SuuntoCoreView extends WatchUi.WatchFace {
         drawCompRow(dc, cx, s);
         drawTzRow(dc, cx, s);
         if (_theme == 0) {
-            drawWordmark(dc, cx, s);
+        if (DBG_ON) {
+            drawDebug(dc, cx, s);
+        }
+        drawWordmark(dc, cx, s);
         } else {
             // stealth themes are monochrome: render the wordmark in the theme colour
             drawGlyphsCentered(dc, cx, s * WORDMARK_Y, "GARMIN", s * 0.0085, 0.40, s, colPrimary());
@@ -474,6 +479,39 @@ class SuuntoCoreView extends WatchUi.WatchFace {
         return GREY_COLOR;
     }
 
+    // TEMPORARY debug overlay: raw property values + last menu write.
+    function drawDebug(dc as Dc, cx, s) as Void {
+        var keys = ["slot1", "slot2", "slot3", "slot4", "slot5", "stealth", "tzOffset"];
+        var l1 = "";
+        var l2 = "";
+        for (var i = 0; i < keys.size(); i++) {
+            var v = "?";
+            try {
+                var got = Application.Properties.getValue(keys[i]);
+                if (got == null) {
+                    v = "nil";
+                } else if (got instanceof Lang.String) {
+                    v = got as String;
+                } else {
+                    v = Lang.format("$1$", [got as Number]);
+                }
+            } catch (ex instanceof Lang.Exception) {
+                v = "ERR";
+            }
+            if (i < 4) {
+                l1 = l1 + keys[i] + "=" + v + " ";
+            } else {
+                l2 = l2 + keys[i] + "=" + v + " ";
+            }
+        }
+        l2 = l2 + "| " + Dbg.msg;
+        dc.setColor(GREY_COLOR, BG_COLOR);
+        dc.drawText(cx, s * 0.895, Graphics.FONT_TINY, l1,
+                    Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
+        dc.drawText(cx, s * 0.945, Graphics.FONT_TINY, l2,
+                    Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
+    }
+
     // Official Garmin wordmark near the bottom (small bitmap on Solar/MIP).
     function drawWordmark(dc as Dc, cx, s) as Void {
         var wm = _wmLarge;
@@ -488,4 +526,11 @@ class SuuntoCoreView extends WatchUi.WatchFace {
         }
     }
 
+}
+
+// TEMPORARY debug store: shows raw property reads/writes on the face
+// so on-device behaviour can be diagnosed. Remove before release.
+class Dbg {
+    static var msg = "";
+    static function set(m as String) { msg = m; }
 }

@@ -244,16 +244,29 @@ class SettingsMenu {
 
     // Apply a submenu choice and return to the top menu showing fresh values.
     static function choose(mode, slot, value) as Void {
+        var key = "stealth";
+        var vs = "null";
+        if (value != null) {
+            vs = value.toString();
+        }
         try {
             if (mode == "slot") {
-                Application.Properties.setValue("slot" + (slot + 1).toString(), value);
+                key = "slot" + (slot + 1).toString();
+                Application.Properties.setValue(key, value);
             } else if (mode == "tz") {
-                Application.Properties.setValue("tzOffset", value);
+                key = "tzOffset";
+                Application.Properties.setValue(key, value);
             } else {
-                Application.Properties.setValue("stealth", value);
+                Application.Properties.setValue(key, value);
             }
+            var back = Application.Properties.getValue(key);
+            var bs = "null";
+            if (back != null) {
+                bs = back.toString();
+            }
+            Dbg.set("set " + key + "=" + vs + " rb=" + bs);
         } catch (ex instanceof Lang.Exception) {
-            // property missing: ignore, menu still returns to top level
+            Dbg.set("ERR set " + key + "=" + vs);
         }
         WatchUi.switchToView(topMenu(), new SettingsTopDelegate(), WatchUi.SLIDE_RIGHT);
         WatchUi.requestUpdate();
