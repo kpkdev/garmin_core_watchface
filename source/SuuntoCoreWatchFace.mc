@@ -310,9 +310,21 @@ class SuuntoCoreView extends WatchUi.WatchFace {
         var whole = Math.floor(tenths / 10);
         var frac = tenths - whole * 10;
         if (frac == 0) {
-            return Lang.format("$1$", [whole]) + "k";
+            return numToStr(whole) + "k";
         }
-        return Lang.format("$1$", [whole]) + "." + Lang.format("$1$", [frac]) + "k";
+        return numToStr(whole) + "." + digitChar(frac) + "k";
+    }
+
+    // Integer to a decimal string without locale separators, any size.
+    function numToStr(n as Number) as String {
+        if (n < 0) {
+            return "-" + numToStr(-n);
+        }
+        if (n < 10) {
+            return digitChar(n);
+        }
+        var t = Math.floor(n / 10);
+        return numToStr(t) + digitChar(n - t * 10);
     }
 
     // ------------------------------------------------------------- glyph text
@@ -556,6 +568,9 @@ class SuuntoCoreView extends WatchUi.WatchFace {
     }
 
     // Parse a plain decimal string to Number, or null if not numeric.
+    // Grouping separators ("10,234", "10 234") are skipped, so locale-formatted
+    // counts still parse; a decimal comma is ambiguous and stays unparsed
+    // (the hasDot check in fmtCompVal only ever looks at ".").
     function numFromString(s as String) as Number or Null {
         if (s == null || s.length() == 0) {
             return null;
@@ -586,6 +601,8 @@ class SuuntoCoreView extends WatchUi.WatchFace {
                 } else {
                     n = n * 10 + d;
                 }
+            } else if (ch.equals(",") || ch.equals(" ") || ch.equals("'")) {
+                // grouping separator, ignore
             } else {
                 return null;
             }
@@ -595,6 +612,29 @@ class SuuntoCoreView extends WatchUi.WatchFace {
             return -r;
         }
         return r;
+    }
+
+    // Display value for a slot. Big numeric counts are abbreviated straight
+    // from the raw complication value: the string round-trip through
+    // Lang.format can insert locale grouping separators ("10,234"), which
+    // would slip past the k abbreviation. Everything else goes through
+    // fmtCompVal.
+    function slotValue(id as String, cid as Complications.Id) as String {
+        try {
+            var comp = Complications.getComplication(cid);
+            if (comp != null) {
+                var v = comp.value;
+                if (v instanceof Lang.Number) {
+                    var n = v as Number;
+                    if ((id.equals("stp") or id.equals("cal")) and n >= 1000) {
+                        return kFormat(n);
+                    }
+                }
+            }
+        } catch (ex instanceof Lang.Exception) {
+            // fall through to the string path
+        }
+        return fmtCompVal(id, compValue(cid));
     }
 
     function drawCompRow(dc as Dc, cx, s) as Void {
@@ -610,7 +650,7 @@ class SuuntoCoreView extends WatchUi.WatchFace {
                     if (id.equals("hr") and _hrCache != null and !_highPower) {
                         val = _hrCache;
                     } else {
-                        val = fmtCompVal(id, compValue(cid));
+                        val = slotValue(id, cid);
                         if (id.equals("hr")) {
                             _hrCache = val;
                         }
@@ -637,7 +677,7 @@ class SuuntoCoreView extends WatchUi.WatchFace {
             lab = slotLabel(id);
             var cid = slotCompId(id);
             if (cid != null) {
-                val = fmtCompVal(id, compValue(cid));
+                val = slotValue(id, cid);
             }
         }
         var labCell = s * 0.0080;
