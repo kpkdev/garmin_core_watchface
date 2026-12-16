@@ -60,16 +60,16 @@ function propNumRange(key as String, fallback as Number, lo as Number, hi as Num
 }
 
 function digitVal(ch as String) as Number {
-    if (ch == "0") { return 0; }
-    if (ch == "1") { return 1; }
-    if (ch == "2") { return 2; }
-    if (ch == "3") { return 3; }
-    if (ch == "4") { return 4; }
-    if (ch == "5") { return 5; }
-    if (ch == "6") { return 6; }
-    if (ch == "7") { return 7; }
-    if (ch == "8") { return 8; }
-    if (ch == "9") { return 9; }
+    if (ch.equals("0")) { return 0; }
+    if (ch.equals("1")) { return 1; }
+    if (ch.equals("2")) { return 2; }
+    if (ch.equals("3")) { return 3; }
+    if (ch.equals("4")) { return 4; }
+    if (ch.equals("5")) { return 5; }
+    if (ch.equals("6")) { return 6; }
+    if (ch.equals("7")) { return 7; }
+    if (ch.equals("8")) { return 8; }
+    if (ch.equals("9")) { return 9; }
     return 0;
 }
 
@@ -84,8 +84,8 @@ function strToNum(s as String) as Number or Null {
     var digits = 0;
     for (; i < s.length(); i++) {
         var ch = s.substring(i, i + 1);
-        if (ch == "0" || ch == "1" || ch == "2" || ch == "3" || ch == "4" ||
-            ch == "5" || ch == "6" || ch == "7" || ch == "8" || ch == "9") {
+        if (ch.equals("0") || ch.equals("1") || ch.equals("2") || ch.equals("3") || ch.equals("4") ||
+            ch.equals("5") || ch.equals("6") || ch.equals("7") || ch.equals("8") || ch.equals("9")) {
             n = n * 10 + digitVal(ch);
             digits++;
         }
@@ -255,10 +255,10 @@ class SettingsMenu {
             vs = value.toString();
         }
         try {
-            if (mode == "slot") {
+            if (mode.equals("slot")) {
                 key = "slot" + (slot + 1).toString();
                 Application.Properties.setValue(key, value);
-            } else if (mode == "tz") {
+            } else if (mode.equals("tz")) {
                 key = "tzOffset";
                 Application.Properties.setValue(key, value);
             } else {

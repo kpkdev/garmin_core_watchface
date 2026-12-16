@@ -23,7 +23,7 @@ import Toybox.Timer;
 import Toybox.Time;
 import Toybox.Lang;
 
-const DBG_ON = false;
+const DBG_ON = true;
 
 class SuuntoCoreApp extends Application.AppBase {
 
@@ -178,67 +178,67 @@ class SuuntoCoreView extends WatchUi.WatchFace {
 
     // Slot id -> complication type id, or null for "off" / "tz".
     function slotCompId(id as String) as Complications.Id or Null {
-        if (id == "hr") {
+        if (id.equals("hr")) {
             return new Complications.Id(Complications.COMPLICATION_TYPE_HEART_RATE);
-        } else if (id == "stp") {
+        } else if (id.equals("stp")) {
             return new Complications.Id(Complications.COMPLICATION_TYPE_STEPS);
-        } else if (id == "alt") {
+        } else if (id.equals("alt")) {
             return new Complications.Id(Complications.COMPLICATION_TYPE_ALTITUDE);
-        } else if (id == "bar") {
+        } else if (id.equals("bar")) {
             return new Complications.Id(Complications.COMPLICATION_TYPE_SEA_LEVEL_PRESSURE);
-        } else if (id == "tmp") {
+        } else if (id.equals("tmp")) {
             return new Complications.Id(Complications.COMPLICATION_TYPE_CURRENT_TEMPERATURE);
-        } else if (id == "wx") {
+        } else if (id.equals("wx")) {
             return new Complications.Id(Complications.COMPLICATION_TYPE_CURRENT_WEATHER);
-        } else if (id == "bat") {
+        } else if (id.equals("bat")) {
             return new Complications.Id(Complications.COMPLICATION_TYPE_BATTERY);
-        } else if (id == "cal") {
+        } else if (id.equals("cal")) {
             return new Complications.Id(Complications.COMPLICATION_TYPE_CALORIES);
-        } else if (id == "evt") {
+        } else if (id.equals("evt")) {
             return new Complications.Id(Complications.COMPLICATION_TYPE_CALENDAR_EVENTS);
-        } else if (id == "sun") {
+        } else if (id.equals("sun")) {
             return new Complications.Id(Complications.COMPLICATION_TYPE_SUNRISE);
-        } else if (id == "set") {
+        } else if (id.equals("set")) {
             return new Complications.Id(Complications.COMPLICATION_TYPE_SUNSET);
-        } else if (id == "str") {
+        } else if (id.equals("str")) {
             return new Complications.Id(Complications.COMPLICATION_TYPE_STRESS);
-        } else if (id == "bb") {
+        } else if (id.equals("bb")) {
             return new Complications.Id(Complications.COMPLICATION_TYPE_BODY_BATTERY);
-        } else if (id == "slp") {
+        } else if (id.equals("slp")) {
             return new Complications.Id(Complications.COMPLICATION_TYPE_SLEEP_SCORE);
-        } else if (id == "spo2") {
+        } else if (id.equals("spo2")) {
             return new Complications.Id(Complications.COMPLICATION_TYPE_PULSE_OX);
-        } else if (id == "int") {
+        } else if (id.equals("int")) {
             return new Complications.Id(Complications.COMPLICATION_TYPE_INTENSITY_MINUTES);
-        } else if (id == "flr") {
+        } else if (id.equals("flr")) {
             return new Complications.Id(Complications.COMPLICATION_TYPE_FLOORS_CLIMBED);
-        } else if (id == "ntf") {
+        } else if (id.equals("ntf")) {
             return new Complications.Id(Complications.COMPLICATION_TYPE_NOTIFICATION_COUNT);
         }
         return null;
     }
 
     function slotLabel(id as String) as String {
-        if (id == "hr")  { return "HR"; }
-        if (id == "stp") { return "STEPS"; }
-        if (id == "alt") { return "ALT"; }
-        if (id == "bar") { return "BARO"; }
-        if (id == "tmp") { return "TEMP"; }
-        if (id == "wx")  { return "WX"; }
-        if (id == "bat") { return "BAT"; }
-        if (id == "cal") { return "CAL"; }
-        if (id == "evt") { return "EVT"; }
-        if (id == "sun") { return "SUN"; }
-        if (id == "set") { return "SET"; }
-        if (id == "str") { return "STRS"; }
-        if (id == "bb")  { return "BBAT"; }
-        if (id == "slp") { return "SLP"; }
-        if (id == "spo2"){ return "SPO2"; }
-        if (id == "int") { return "INT"; }
-        if (id == "flr") { return "FLR"; }
-        if (id == "ntf") { return "NTF"; }
-        if (id == "tz")  { return "TZ"; }
-        if (id == "off") { return "OFF"; }
+        if (id.equals("hr"))  { return "HR"; }
+        if (id.equals("stp")) { return "STEPS"; }
+        if (id.equals("alt")) { return "ALT"; }
+        if (id.equals("bar")) { return "BARO"; }
+        if (id.equals("tmp")) { return "TEMP"; }
+        if (id.equals("wx"))  { return "WX"; }
+        if (id.equals("bat")) { return "BAT"; }
+        if (id.equals("cal")) { return "CAL"; }
+        if (id.equals("evt")) { return "EVT"; }
+        if (id.equals("sun")) { return "SUN"; }
+        if (id.equals("set")) { return "SET"; }
+        if (id.equals("str")) { return "STRS"; }
+        if (id.equals("bb"))  { return "BBAT"; }
+        if (id.equals("slp")) { return "SLP"; }
+        if (id.equals("spo2")){ return "SPO2"; }
+        if (id.equals("int")) { return "INT"; }
+        if (id.equals("flr")) { return "FLR"; }
+        if (id.equals("ntf")) { return "NTF"; }
+        if (id.equals("tz"))  { return "TZ"; }
+        if (id.equals("off")) { return "OFF"; }
         return "--";
     }
 
@@ -479,9 +479,9 @@ class SuuntoCoreView extends WatchUi.WatchFace {
         for (var i = 0; i < 4; i++) {
             var id = _slotIds[i];
             var val = "--";
-            if (id == "tz") {
+            if (id.equals("tz")) {
                 val = tzTimeString(propNumRange("tzOffset", 2, -12, 14));
-            } else if (id != "off") {
+            } else if (!id.equals("off")) {
                 var cid = slotCompId(id);
                 if (cid != null) {
                     val = compValue(cid);
@@ -500,10 +500,10 @@ class SuuntoCoreView extends WatchUi.WatchFace {
         var off = propNumRange("tzOffset", 2, -12, 14);
         var lab = "TZ";
         var val = "--";
-        if (id == "tz") {
+        if (id.equals("tz")) {
             lab = tzLabelStr(off);
             val = tzTimeString(off);
-        } else if (id != "off") {
+        } else if (!id.equals("off")) {
             lab = slotLabel(id);
             var cid = slotCompId(id);
             if (cid != null) {
@@ -564,16 +564,26 @@ class SuuntoCoreView extends WatchUi.WatchFace {
         if (l3.length() == 0) {
             l3 = "no write yet";
         }
+        var l4 = _slotIds[0] + "," + _slotIds[1] + "," + _slotIds[2] + "," + _slotIds[3] + "," + _slotIds[4];
+        var l5 = slotLabel(_slotIds[0]) + "," + slotLabel(_slotIds[1]) + "," + slotLabel(_slotIds[2]) + "," + slotLabel(_slotIds[3]);
+        var l6 = tzLabelStr(propNumRange("tzOffset", 2, -12, 14)) + " " + tzTimeString(propNumRange("tzOffset", 2, -12, 14));
         dc.setColor(DIGIT_COLOR, BG_COLOR);
-        dc.drawText(cx, s * 0.14, Graphics.FONT_SMALL, l1,
+        dc.drawText(cx, s * 0.075, Graphics.FONT_SMALL, l1,
                     Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
-        dc.drawText(cx, s * 0.18, Graphics.FONT_SMALL, l2,
+        dc.drawText(cx, s * 0.115, Graphics.FONT_SMALL, l2,
                     Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
-        dc.drawText(cx, s * 0.22, Graphics.FONT_SMALL, l3,
+        dc.drawText(cx, s * 0.155, Graphics.FONT_SMALL, l3,
+                    Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
+        dc.drawText(cx, s * 0.195, Graphics.FONT_SMALL, l4,
+                    Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
+        dc.drawText(cx, s * 0.235, Graphics.FONT_SMALL, l5,
                     Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
         System.println("DBG " + l1);
         System.println("DBG " + l2);
         System.println("DBG " + l3);
+        System.println("DBG ids " + l4);
+        System.println("DBG labs " + l5);
+        System.println("DBG tz " + l6);
     }
 
     // Official Garmin wordmark near the bottom (small bitmap on Solar/MIP).
