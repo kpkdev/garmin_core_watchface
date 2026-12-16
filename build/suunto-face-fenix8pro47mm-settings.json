@@ -2,7 +2,7 @@
   "settings" : [ {
     "key" : "slot1",
     "valueType" : "number",
-    "defaultValue" : 1,
+    "defaultValue" : 2,
     "configTitle" : "slot1Title",
     "configPrompt" : null,
     "configType" : "list",
@@ -12,7 +12,7 @@
     "configRequired" : false,
     "configOptions" : [ {
       "display" : "$literal0$",
-      "value" : 0
+      "value" : 20
     }, {
       "display" : "$literal1$",
       "value" : 1
@@ -87,7 +87,7 @@
     "configRequired" : false,
     "configOptions" : [ {
       "display" : "$literal0$",
-      "value" : 0
+      "value" : 20
     }, {
       "display" : "$literal1$",
       "value" : 1
@@ -162,7 +162,7 @@
     "configRequired" : false,
     "configOptions" : [ {
       "display" : "$literal0$",
-      "value" : 0
+      "value" : 20
     }, {
       "display" : "$literal1$",
       "value" : 1
@@ -237,7 +237,7 @@
     "configRequired" : false,
     "configOptions" : [ {
       "display" : "$literal0$",
-      "value" : 0
+      "value" : 20
     }, {
       "display" : "$literal1$",
       "value" : 1
@@ -315,7 +315,7 @@
       "value" : 19
     }, {
       "display" : "$literal0$",
-      "value" : 0
+      "value" : 20
     }, {
       "display" : "$literal1$",
       "value" : 1
