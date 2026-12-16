@@ -18,6 +18,7 @@ import Toybox.WatchUi;
 import Toybox.Graphics;
 import Toybox.System;
 import Toybox.Math;
+import Toybox.ActivityMonitor;
 import Toybox.Complications;
 import Toybox.Timer;
 import Toybox.Time;
@@ -563,7 +564,8 @@ class SuuntoCoreView extends WatchUi.WatchFace {
         if ((id.equals("sun") || id.equals("set")) && containsColon(s)) {
             return s;
         }
-        var n = numFromString(s);
+        var allowUnits = !(id.equals("wx") || id.equals("sun") || id.equals("set"));
+        var n = parseNumberText(s, allowUnits);
         if (n == null) {
             return s;
         }
@@ -606,37 +608,56 @@ class SuuntoCoreView extends WatchUi.WatchFace {
     // Parse a numeric string to Number, or null if not numeric. Handles locale
     // grouping ("10,329", "10.329", "10 329", "10'329"), decimal commas
     // ("21,5"), long decimal fractions ("4960.662598") and unicode spaces.
+    // Works on UTF-8 bytes so non-ASCII spaces can never break the parse.
     function numFromString(s as String) as Number or Null {
+        return parseNumberText(s, false);
+    }
+
+    // When allowUnits is true, text may carry a trailing unit ("10,329 steps")
+    // and parsing stops at the first letter/symbol after the number. Leading
+    // text is still rejected.
+    function parseNumberText(s as String, allowUnits as Lang.Boolean) as Number or Null {
         if (s == null || s.length() == 0) {
             return null;
         }
+        var bytes = s.toUtf8Array();
         var neg = false;
         var i = 0;
-        if (s.substring(0, 1).equals("-")) {
-            neg = true;
-            i = 1;
-        } else if (s.substring(0, 1).equals("+")) {
-            i = 1;
+        if (bytes.size() > 0) {
+            if (bytes[0] == 45) {
+                neg = true;
+                i = 1;
+            } else if (bytes[0] == 43) {
+                i = 1;
+            }
         }
         var clean = "";
         var digits = 0;
-        for (; i < s.length(); i++) {
-            var ch = s.substring(i, i + 1);
-            if (ch.equals("0") || ch.equals("1") || ch.equals("2") ||
-                       ch.equals("3") || ch.equals("4") || ch.equals("5") ||
-                       ch.equals("6") || ch.equals("7") || ch.equals("8") ||
-                       ch.equals("9")) {
-                clean = clean + ch;
+        for (; i < bytes.size(); i++) {
+            var b = bytes[i];
+            if (b >= 48 and b <= 57) {
+                clean = clean + digitChar(b - 48);
                 digits = digits + 1;
-            } else if (ch.equals(".") || ch.equals(",")) {
-                clean = clean + ch;
-            } else if (ch.equals(" ") || ch.equals("'")) {
-                // grouping separator, ignore
-            } else if (ch.equals("%") || ch.equals("°") || ch.equals(":")) {
+            } else if (b == 46) {
+                clean = clean + ".";
+            } else if (b == 44) {
+                clean = clean + ",";
+            } else if (b == 32 or b == 39) {
+                // space / apostrophe grouping separator, ignore
+            } else if (b == 37 or b == 58) {
+                // '%' or ':' -> not a plain numeric value
                 return null;
-            } else if (ch.toUpper().equals(ch.toLower())) {
-                // non-letter symbol (unicode space etc.), ignore
+            } else if (b >= 128) {
+                // non-ASCII byte (unicode spaces, degree sign, ...), ignore
+            } else if ((b >= 65 and b <= 90) or (b >= 97 and b <= 122)) {
+                if (allowUnits and digits > 0) {
+                    break;
+                }
+                return null;
             } else {
+                if (allowUnits and digits > 0) {
+                    break;
+                }
                 return null;
             }
         }
@@ -722,7 +743,68 @@ class SuuntoCoreView extends WatchUi.WatchFace {
     // shared formatter (which handles Number, String and custom value objects
     // identically and applies the k abbreviation to any value above 999).
     function slotValue(id as String, cid as Complications.Id) as String {
-        return fmtCompVal(id, compValue(cid));
+        if (id.equals("stp")) {
+            // Steps come from the ActivityMonitor directly when possible:
+            // it is always a clean Number, immune to locale-formatted
+            // complication strings.
+            var steps = activityCount(id);
+            if (steps != null and steps > 0) {
+                if (steps > 999) {
+                    return kFormat(steps);
+                }
+                return numToStr(steps);
+            }
+        }
+        var raw = compValue(cid);
+        var val = fmtCompVal(id, raw);
+        if (val.equals(raw)) {
+            // The raw text could not be turned into a number (or is an
+            // unformatted integer). Count-style slots can fall back to the
+            // ActivityMonitor, which always supplies a clean Number.
+            var n = activityCount(id);
+            if (n != null and n > 999) {
+                return kFormat(n);
+            }
+        }
+        return val;
+    }
+
+    // Numeric count values from ActivityMonitor for common large-value slots.
+    function activityCount(id as String) as Number or Null {
+        if (!(id.equals("stp") or id.equals("cal") or
+              id.equals("flr") or id.equals("int"))) {
+            return null;
+        }
+        try {
+            var info = ActivityMonitor.getInfo();
+            if (info == null) {
+                return null;
+            }
+            if (id.equals("stp")) {
+                var s = info.steps;
+                if (s != null) {
+                    return s as Number;
+                }
+            } else if (id.equals("cal")) {
+                var c = info.calories;
+                if (c != null) {
+                    return c as Number;
+                }
+            } else if (id.equals("flr")) {
+                var f = info.floorsClimbed;
+                if (f != null) {
+                    return f as Number;
+                }
+            } else if (id.equals("int")) {
+                var am = info.activeMinutesWeek;
+                if (am != null) {
+                    return am.total;
+                }
+            }
+        } catch (ex instanceof Lang.Exception) {
+            return null;
+        }
+        return null;
     }
 
     // ---------------------------------------------------------- sun events
