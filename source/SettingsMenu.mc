@@ -22,7 +22,7 @@ const SLOT_IDS = ["hr", "stp", "alt", "bar", "tmp", "wx", "bat",
 
 const SLOT_LABELS = ["Heart rate", "Steps", "Altitude", "Barometer",
                      "Temperature", "Weather", "Battery", "Calories", "Calendar",
-                     "Next sun", "Sunset", "Stress", "Body Battery", "Sleep score",
+                     "sunrise/sunset", "Sunset", "Stress", "Body Battery", "Sleep score",
                      "Pulse ox", "Intensity minutes", "Floors climbed", "Notifications",
                      "Second time zone"];
 

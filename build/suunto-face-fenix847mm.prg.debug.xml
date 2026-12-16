@@ -1215,19 +1215,19 @@
     </annotations>
     <dataEntryOffsetMappings>
         <dataEntry label="globals" offset="67" parentId="" symbolId="globals" type="module"/>
-        <dataEntry label="globals/SettingsMenuDelegate" offset="1047" parentId="globals" symbolId="SettingsMenuDelegate" type="class"/>
-        <dataEntry label="globals/FaceTapDelegate" offset="1118" parentId="globals" symbolId="FaceTapDelegate" type="class"/>
-        <dataEntry label="globals/Rez" offset="1180" parentId="globals" symbolId="Rez" type="module"/>
-        <dataEntry label="globals/SettingsTopDelegate" offset="1224" parentId="globals" symbolId="SettingsTopDelegate" type="class"/>
-        <dataEntry label="globals/Dbg" offset="1277" parentId="globals" symbolId="Dbg" type="class"/>
-        <dataEntry label="globals/Dbg/&lt;statics&gt;" offset="1325" parentId="Dbg" symbolId="&lt;statics&gt;" type="module"/>
-        <dataEntry label="globals/SuuntoCoreApp" offset="1365" parentId="globals" symbolId="SuuntoCoreApp" type="class"/>
-        <dataEntry label="globals/GlyphData" offset="1427" parentId="globals" symbolId="GlyphData" type="class"/>
-        <dataEntry label="globals/SettingsMenu" offset="1489" parentId="globals" symbolId="SettingsMenu" type="class"/>
-        <dataEntry label="globals/SettingsMenu/&lt;statics&gt;" offset="1537" parentId="SettingsMenu" symbolId="&lt;statics&gt;" type="module"/>
-        <dataEntry label="globals/SuuntoCoreView" offset="1622" parentId="globals" symbolId="SuuntoCoreView" type="class"/>
-        <dataEntry label="globals/Rez/Drawables" offset="2152" parentId="Rez" symbolId="Drawables" type="module"/>
-        <dataEntry label="globals/Rez/Strings" offset="2205" parentId="Rez" symbolId="Strings" type="module"/>
+        <dataEntry label="globals/SettingsMenuDelegate" offset="1053" parentId="globals" symbolId="SettingsMenuDelegate" type="class"/>
+        <dataEntry label="globals/FaceTapDelegate" offset="1124" parentId="globals" symbolId="FaceTapDelegate" type="class"/>
+        <dataEntry label="globals/Rez" offset="1186" parentId="globals" symbolId="Rez" type="module"/>
+        <dataEntry label="globals/SettingsTopDelegate" offset="1230" parentId="globals" symbolId="SettingsTopDelegate" type="class"/>
+        <dataEntry label="globals/Dbg" offset="1283" parentId="globals" symbolId="Dbg" type="class"/>
+        <dataEntry label="globals/Dbg/&lt;statics&gt;" offset="1331" parentId="Dbg" symbolId="&lt;statics&gt;" type="module"/>
+        <dataEntry label="globals/SuuntoCoreApp" offset="1371" parentId="globals" symbolId="SuuntoCoreApp" type="class"/>
+        <dataEntry label="globals/GlyphData" offset="1433" parentId="globals" symbolId="GlyphData" type="class"/>
+        <dataEntry label="globals/SettingsMenu" offset="1495" parentId="globals" symbolId="SettingsMenu" type="class"/>
+        <dataEntry label="globals/SettingsMenu/&lt;statics&gt;" offset="1543" parentId="SettingsMenu" symbolId="&lt;statics&gt;" type="module"/>
+        <dataEntry label="globals/SuuntoCoreView" offset="1628" parentId="globals" symbolId="SuuntoCoreView" type="class"/>
+        <dataEntry label="globals/Rez/Drawables" offset="2158" parentId="Rez" symbolId="Drawables" type="module"/>
+        <dataEntry label="globals/Rez/Strings" offset="2211" parentId="Rez" symbolId="Strings" type="module"/>
     </dataEntryOffsetMappings>
     <functions>
         <functionEntry accessMode="public" endPc="268435812" name="slotIdFromNum" startPc="268435460">
