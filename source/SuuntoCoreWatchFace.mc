@@ -300,8 +300,10 @@ class SuuntoCoreView extends WatchUi.WatchFace {
                 if (v instanceof Lang.String) {
                     return v;
                 }
-                // complication values can come back as Number
-                return Lang.format("$1$", [v]);
+                // Numbers and custom value objects (e.g. doubles) must reach
+                // the formatter as their plain string form, never locale
+                // formatted.
+                return v.toString();
             }
         } catch (ex instanceof Lang.Exception) {
             return "--";
@@ -327,14 +329,12 @@ class SuuntoCoreView extends WatchUi.WatchFace {
         return s;
     }
 
-    // Abbreviate a count of 1000 or more: 12345 -> "12.3k", 10000 -> "10k".
+    // Abbreviate a value above 999 with a "k" suffix, rounded to one decimal
+    // of k: 10329 -> "10.3k", 1000 -> "1.0k".
     function kFormat(n as Number) as String {
         var tenths = Math.round(n / 100);
         var whole = Math.floor(tenths / 10);
         var frac = tenths - whole * 10;
-        if (frac == 0) {
-            return numToStr(whole) + "k";
-        }
         return numToStr(whole) + "." + digitChar(frac) + "k";
     }
 
@@ -552,11 +552,17 @@ class SuuntoCoreView extends WatchUi.WatchFace {
     }
 
     // Four configurable complications: value over label.
-    // Pretty-print a complication value: whole numbers for counts/altitudes,
-    // HH:MM for sunrise/sunset seconds-since-midnight style values, and a
-    // "k" abbreviation for big counts (12345 -> "12.3k", 10000 -> "10k").
-    // Which slots get the k abbreviation: usesKFormat().
+    // Pretty-print a complication value: whole numbers for fractional values,
+    // HH:MM for sunrise/sunset seconds-since-midnight values, and the "k"
+    // abbreviation for every numeric value above 999 (10329 -> "10.3k").
     function fmtCompVal(id as String, s as String) as String {
+        if (s == null) {
+            return "--";
+        }
+        // Sun times that already arrive as "HH:MM" pass through untouched.
+        if ((id.equals("sun") || id.equals("set")) && containsColon(s)) {
+            return s;
+        }
         var n = numFromString(s);
         if (n == null) {
             return s;
@@ -573,9 +579,7 @@ class SuuntoCoreView extends WatchUi.WatchFace {
             }
             return s;
         }
-        // Big counts read better abbreviated than as 5-6 digits in the small
-        // value slot: 12345 -> "12.3k", 10000 -> "10k".
-        if (usesKFormat(id) and n >= 1000) {
+        if (n > 999) {
             return kFormat(n);
         }
         var hasDot = false;
@@ -585,26 +589,23 @@ class SuuntoCoreView extends WatchUi.WatchFace {
             }
         }
         if (hasDot) {
-            return intToStr(Math.round(n));
+            return numToStr(Math.round(n));
         }
         return s;
     }
 
-    // Counts/elevations that can reach four digits get the "k" abbreviation:
-    // steps, calories, altitude, intensity minutes, floors climbed. Barometric
-    // pressure is deliberately excluded: in hPa it always sits in the
-    // thousands and its exact value is the whole point ("1k" carries no
-    // information). Temperatures, heart rate and percentages never reach
-    // 1000, so they stay as-is.
-    function usesKFormat(id as String) as Lang.Boolean {
-        return id.equals("stp") or id.equals("cal") or id.equals("alt") or
-               id.equals("int") or id.equals("flr");
+    function containsColon(s as String) as Lang.Boolean {
+        for (var i = 0; i < s.length(); i++) {
+            if (s.substring(i, i + 1).equals(":")) {
+                return true;
+            }
+        }
+        return false;
     }
 
-    // Parse a plain decimal string to Number, or null if not numeric.
-    // Grouping separators ("10,234", "10 234") are skipped, so locale-formatted
-    // counts still parse; a decimal comma is ambiguous and stays unparsed
-    // (the hasDot check in fmtCompVal only ever looks at ".").
+    // Parse a numeric string to Number, or null if not numeric. Handles locale
+    // grouping ("10,329", "10.329", "10 329", "10'329"), decimal commas
+    // ("21,5"), long decimal fractions ("4960.662598") and unicode spaces.
     function numFromString(s as String) as Number or Null {
         if (s == null || s.length() == 0) {
             return null;
@@ -614,31 +615,83 @@ class SuuntoCoreView extends WatchUi.WatchFace {
         if (s.substring(0, 1).equals("-")) {
             neg = true;
             i = 1;
+        } else if (s.substring(0, 1).equals("+")) {
+            i = 1;
+        }
+        var clean = "";
+        var digits = 0;
+        for (; i < s.length(); i++) {
+            var ch = s.substring(i, i + 1);
+            if (ch.equals("0") || ch.equals("1") || ch.equals("2") ||
+                       ch.equals("3") || ch.equals("4") || ch.equals("5") ||
+                       ch.equals("6") || ch.equals("7") || ch.equals("8") ||
+                       ch.equals("9")) {
+                clean = clean + ch;
+                digits = digits + 1;
+            } else if (ch.equals(".") || ch.equals(",")) {
+                clean = clean + ch;
+            } else if (ch.equals(" ") || ch.equals("'")) {
+                // grouping separator, ignore
+            } else if (ch.equals("%") || ch.equals("°") || ch.equals(":")) {
+                return null;
+            } else if (ch.toUpper().equals(ch.toLower())) {
+                // non-letter symbol (unicode space etc.), ignore
+            } else {
+                return null;
+            }
+        }
+        if (digits == 0) {
+            return null;
+        }
+        var dotCount = 0;
+        var commaCount = 0;
+        var lastDot = -1;
+        var lastComma = -1;
+        for (var j = 0; j < clean.length(); j++) {
+            var c = clean.substring(j, j + 1);
+            if (c.equals(".")) {
+                dotCount = dotCount + 1;
+                lastDot = j;
+            } else if (c.equals(",")) {
+                commaCount = commaCount + 1;
+                lastComma = j;
+            }
+        }
+        var decChar = "";
+        if (dotCount > 0 and commaCount > 0) {
+            if (lastDot > lastComma) {
+                decChar = ".";
+            } else {
+                decChar = ",";
+            }
+        } else if (dotCount > 0) {
+            if (dotCount == 1) {
+                decChar = decimalOrGrouping(clean, lastDot);
+            }
+        } else if (commaCount > 0) {
+            if (commaCount == 1) {
+                decChar = decimalOrGrouping(clean, lastComma);
+            }
         }
         var n = 0;
         var frac = 0;
         var div = 0;
         var seenDot = false;
-        for (; i < s.length(); i++) {
-            var ch = s.substring(i, i + 1);
-            if (ch.equals(".")) {
-                seenDot = true;
-                div = 10;
-            } else if (ch.equals("0") || ch.equals("1") || ch.equals("2") ||
-                       ch.equals("3") || ch.equals("4") || ch.equals("5") ||
-                       ch.equals("6") || ch.equals("7") || ch.equals("8") ||
-                       ch.equals("9")) {
-                var d = digitVal(ch);
+        for (var k = 0; k < clean.length(); k++) {
+            var c2 = clean.substring(k, k + 1);
+            if (c2.equals(".") || c2.equals(",")) {
+                if (decChar.length() > 0 and c2.equals(decChar) and !seenDot) {
+                    seenDot = true;
+                    div = 10;
+                }
+            } else {
+                var d = digitVal(c2);
                 if (seenDot) {
                     frac = frac + d / div;
                     div = div * 10;
                 } else {
                     n = n * 10 + d;
                 }
-            } else if (ch.equals(",") || ch.equals(" ") || ch.equals("'")) {
-                // grouping separator, ignore
-            } else {
-                return null;
             }
         }
         var r = n + frac;
@@ -648,26 +701,27 @@ class SuuntoCoreView extends WatchUi.WatchFace {
         return r;
     }
 
-    // Display value for a slot. Big numeric counts are abbreviated straight
-    // from the raw complication value: the string round-trip through
-    // Lang.format can insert locale grouping separators ("10,234"), which
-    // would slip past the k abbreviation. Everything else goes through
-    // fmtCompVal.
-    function slotValue(id as String, cid as Complications.Id) as String {
-        try {
-            var comp = Complications.getComplication(cid);
-            if (comp != null) {
-                var v = comp.value;
-                if (v instanceof Lang.Number) {
-                    var n = v as Number;
-                    if (usesKFormat(id) and n >= 1000) {
-                        return kFormat(n);
-                    }
-                }
+    // One separator can mean a decimal point ("21,5") or a thousands
+    // separator ("10,329", "10.329"). Exactly three non-zero digits after
+    // the separator and nothing else means grouping.
+    function decimalOrGrouping(clean as String, sepPos as Number) as String {
+        var after = clean.length() - sepPos - 1;
+        var allZero = true;
+        for (var j = sepPos + 1; j < clean.length(); j++) {
+            if (!clean.substring(j, j + 1).equals("0")) {
+                allZero = false;
             }
-        } catch (ex instanceof Lang.Exception) {
-            // fall through to the string path
         }
+        if (after == 3 and !allZero) {
+            return "";
+        }
+        return clean.substring(sepPos, sepPos + 1);
+    }
+
+    // Display value for a slot: format the raw complication value through the
+    // shared formatter (which handles Number, String and custom value objects
+    // identically and applies the k abbreviation to any value above 999).
+    function slotValue(id as String, cid as Complications.Id) as String {
         return fmtCompVal(id, compValue(cid));
     }
 
