@@ -75,10 +75,10 @@ class SuuntoCoreView extends WatchUi.WatchFace {
     const DIGIT_COLOR = 0xD8DDD0;  // pale grey-green digits
     const MARK_COLOR  = 0xD6DAD2;  // near-white marker / ticks
     const GREY_COLOR  = 0x929890;  // muted grey (complication labels)
-    // Stealth palettes sampled from the Suunto Core red display; the green is
-    // matched to the same muted weight (similar luminance/saturation).
-    const RED_COLOR   = 0xDB0000;  // stealth red
-    const GREEN_COLOR = 0x66BF2F;  // stealth green
+    // Stealth palettes: pure saturated red/green so both themes read
+    // clearly on the MIP display.
+    const RED_COLOR   = 0xFF0000;  // bright red
+    const GREEN_COLOR = 0x00FF00;  // bright green
 
     // Layout fractions of screen width S
     const DATE_BAND_Y0 = 0.194;
