@@ -304,6 +304,17 @@ class SuuntoCoreView extends WatchUi.WatchFace {
         return s;
     }
 
+    // Abbreviate a count of 1000 or more: 12345 -> "12.3k", 10000 -> "10k".
+    function kFormat(n as Number) as String {
+        var tenths = Math.round(n / 100);
+        var whole = Math.floor(tenths / 10);
+        var frac = tenths - whole * 10;
+        if (frac == 0) {
+            return Lang.format("$1$", [whole]) + "k";
+        }
+        return Lang.format("$1$", [whole]) + "." + Lang.format("$1$", [frac]) + "k";
+    }
+
     // ------------------------------------------------------------- glyph text
 
     // Width of a string in cell units (glyph columns + 1 cell gap).
@@ -506,7 +517,8 @@ class SuuntoCoreView extends WatchUi.WatchFace {
 
     // Four configurable complications: value over label.
     // Pretty-print a complication value: whole numbers for counts/altitudes,
-    // HH:MM for sunrise/sunset seconds-since-midnight style values.
+    // HH:MM for sunrise/sunset seconds-since-midnight style values, and a
+    // "k" abbreviation for big counts (12345 -> "12.3k", 10000 -> "10k").
     function fmtCompVal(id as String, s as String) as String {
         var n = numFromString(s);
         if (n == null) {
@@ -523,6 +535,13 @@ class SuuntoCoreView extends WatchUi.WatchFace {
                 return pad2(hh) + ":" + pad2(mm);
             }
             return s;
+        }
+        // Big counts read better abbreviated than as 5-6 digits in the small
+        // value slot: 12345 -> "12.3k", 10000 -> "10k".
+        if (id.equals("stp") || id.equals("cal")) {
+            if (n >= 1000) {
+                return kFormat(n);
+            }
         }
         var hasDot = false;
         for (var i = 0; i < s.length(); i++) {
@@ -618,7 +637,7 @@ class SuuntoCoreView extends WatchUi.WatchFace {
             lab = slotLabel(id);
             var cid = slotCompId(id);
             if (cid != null) {
-                val = compValue(cid);
+                val = fmtCompVal(id, compValue(cid));
             }
         }
         var labCell = s * 0.0080;
