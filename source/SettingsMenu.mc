@@ -26,27 +26,35 @@ const SLOT_LABELS = ["Off", "Heart rate", "Steps", "Altitude", "Barometer",
 
 const THEME_LABELS = ["Normal (pale grey)", "Stealth red", "Stealth green"];
 
-const SLOT_DEFAULTS = [3, 4, 2, 1, 19];
+const SLOT_DEFAULTS = [1, 3, 10, 16, 19];
 
 // ---------------------------------------------------------------- helpers
 
 // Read a numeric property without type-coercion surprises.
 function propNum(key as String, fallback as Number) as Number {
+    return propNumRange(key, fallback, -1000000, 1000000);
+}
+
+// Range-validated property read: garbage/stale values fall back to the default.
+function propNumRange(key as String, fallback as Number, lo as Number, hi as Number) as Number {
     try {
         var v = Application.Properties.getValue(key);
         if (v == null) {
             return fallback;
         }
+        var n = null;
         if (v instanceof Lang.Number) {
-            return v as Number;
+            n = v as Number;
+        } else if (v instanceof Lang.String) {
+            n = strToNum(v as String);
         }
-        if (v instanceof Lang.String) {
-            return strToNum(v as String);
+        if (n == null || n < lo || n > hi) {
+            return fallback;
         }
+        return n;
     } catch (ex instanceof Lang.Exception) {
         return fallback;
     }
-    return fallback;
 }
 
 function digitVal(ch as String) as Number {
@@ -63,7 +71,7 @@ function digitVal(ch as String) as Number {
     return 0;
 }
 
-function strToNum(s as String) as Number {
+function strToNum(s as String) as Number or Null {
     var neg = false;
     var i = 0;
     if (s.length() > 0 && s.substring(0, 1) == "-") {
@@ -71,8 +79,17 @@ function strToNum(s as String) as Number {
         i = 1;
     }
     var n = 0;
+    var digits = 0;
     for (; i < s.length(); i++) {
-        n = n * 10 + digitVal(s.substring(i, i + 1));
+        var ch = s.substring(i, i + 1);
+        if (ch == "0" || ch == "1" || ch == "2" || ch == "3" || ch == "4" ||
+            ch == "5" || ch == "6" || ch == "7" || ch == "8" || ch == "9") {
+            n = n * 10 + digitVal(ch);
+            digits++;
+        }
+    }
+    if (digits == 0) {
+        return null;
     }
     if (neg) {
         n = -n;
@@ -168,14 +185,14 @@ class SettingsMenu {
         var menu = new WatchUi.Menu2({:title => Rez.Strings.appName});
         var titles = titles();
         for (var i = 0; i < 5; i++) {
-            var id = propNum("slot" + (i + 1).toString(), SLOT_DEFAULTS[i]);
+            var id = propNumRange("slot" + (i + 1).toString(), SLOT_DEFAULTS[i], 0, 19);
             menu.addItem(new WatchUi.MenuItem(titles[i],
                                               slotLabelForNum(id), i, null));
         }
         menu.addItem(new WatchUi.MenuItem(Rez.Strings.tzTitle,
-                                          tzLabelStr(propNum("tzOffset", 0)),
+                                          tzLabelStr(propNumRange("tzOffset", 2, -12, 14)),
                                           100, null));
-        var t = propNum("stealth", 0);
+        var t = propNumRange("stealth", 0, 0, 2);
         var themeLabel = THEME_LABELS[0];
         if (t == 1) {
             themeLabel = THEME_LABELS[1];

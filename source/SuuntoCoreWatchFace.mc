@@ -147,13 +147,13 @@ class SuuntoCoreView extends WatchUi.WatchFace {
 
     // Re-read the five slot settings; re-subscribe complications when changed.
     function syncSlots() as Void {
-        var a = slotIdFromNum(propNum("slot1", 3), "alt");
-        var b = slotIdFromNum(propNum("slot2", 4), "bar");
-        var c = slotIdFromNum(propNum("slot3", 2), "stp");
-        var d = slotIdFromNum(propNum("slot4", 1), "hr");
-        var e = slotIdFromNum(propNum("slot5", 19), "tz");
+        var a = slotIdFromNum(propNumRange("slot1", 1, 0, 19), "stp");
+        var b = slotIdFromNum(propNumRange("slot2", 3, 0, 19), "alt");
+        var c = slotIdFromNum(propNumRange("slot3", 10, 0, 19), "sun");
+        var d = slotIdFromNum(propNumRange("slot4", 16, 0, 19), "int");
+        var e = slotIdFromNum(propNumRange("slot5", 19, 0, 19), "tz");
         var key = a + "," + b + "," + c + "," + d + "," + e +
-                  "," + intToStr(propNum("tzOffset", 0));
+                  "," + intToStr(propNumRange("tzOffset", 2, -12, 14));
         if (key == _slotKey) {
             return;
         }
@@ -361,7 +361,7 @@ class SuuntoCoreView extends WatchUi.WatchFace {
         dc.clear();
 
         syncSlots();
-        _theme = propNum("stealth", 0);
+        _theme = propNumRange("stealth", 0, 0, 2);
 
         drawMarkers(dc, cx, s);
         drawDate(dc, cx, s);
@@ -421,7 +421,7 @@ class SuuntoCoreView extends WatchUi.WatchFace {
             var id = _slotIds[i];
             var val = "--";
             if (id == "tz") {
-                val = tzTimeString(propNum("tzOffset", 0));
+                val = tzTimeString(propNumRange("tzOffset", 2, -12, 14));
             } else if (id != "off") {
                 var cid = slotCompId(id);
                 if (cid != null) {
@@ -438,7 +438,7 @@ class SuuntoCoreView extends WatchUi.WatchFace {
     // by default, any other complication selectable in settings).
     function drawTzRow(dc as Dc, cx, s) as Void {
         var id = _slotIds[4];
-        var off = propNum("tzOffset", 0);
+        var off = propNumRange("tzOffset", 2, -12, 14);
         var lab = "TZ";
         var val = "--";
         if (id == "tz") {

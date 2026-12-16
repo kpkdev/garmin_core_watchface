@@ -7,13 +7,13 @@
          9 evt, 10 sun, 11 set, 12 str, 13 bb, 14 slp, 15 spo2, 16 int,
          17 flr, 18 ntf, 19 second time zone -->
     <properties>
-        <property id="slot1" type="number">3</property>
-        <property id="slot2" type="number">4</property>
-        <property id="slot3" type="number">2</property>
-        <property id="slot4" type="number">1</property>
+        <property id="slot1" type="number">1</property>
+        <property id="slot2" type="number">3</property>
+        <property id="slot3" type="number">10</property>
+        <property id="slot4" type="number">16</property>
         <property id="slot5" type="number">19</property>
         <!-- UTC offset (hours) used by the "second time zone" slot -->
-        <property id="tzOffset" type="number">0</property>
+        <property id="tzOffset" type="number">2</property>
         <!-- 0 = normal pale/grey palette, 1 = stealth red, 2 = stealth green -->
         <property id="stealth" type="number">0</property>
     </properties>

@@ -497,132 +497,144 @@ _Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SuuntoCoreWatchFace
         symbol [ slotIdFromNum %tmp.2 150 16 29 ];
         %tmp.2 = getv function %tmp.1 :slotIdFromNum;
         %tmp.3 = self;
-        symbol [ propNum %tmp.4 150 30 37 ];
-        %tmp.4 = getv function %tmp.3 :propNum;
+        symbol [ propNumRange %tmp.4 150 30 42 ];
+        %tmp.4 = getv function %tmp.3 :propNumRange;
         %tmp.5 = "slot1";
-        %tmp.6 = 3;
-        %tmp.7 = invoke %tmp.3 %tmp.4(%tmp.5, %tmp.6);
-        %tmp.8 = "alt";
-        %tmp.9 = invoke %tmp.1 %tmp.2(%tmp.7, %tmp.8);
-        lputv %a.1 %tmp.9;
+        %tmp.6 = 1;
+        %tmp.7 = 0;
+        %tmp.8 = 19;
+        %tmp.9 = invoke %tmp.3 %tmp.4(%tmp.5, %tmp.6, %tmp.7, %tmp.8);
+        %tmp.10 = "stp";
+        %tmp.11 = invoke %tmp.1 %tmp.2(%tmp.9, %tmp.10);
+        lputv %a.1 %tmp.11;
         symbol [ a %a.1 150 12 13 ];
 [ "/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" 151 8 ]
         [ "_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SuuntoCoreWatchFace_mc_149_33_174_4_start" "_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SuuntoCoreWatchFace_mc_149_33_174_4_stop" ]
         %b.2 = local;
         symbol [ b %b.2 151 12 13 ];
-        %tmp.10 = self;
-        symbol [ slotIdFromNum %tmp.11 151 16 29 ];
-        %tmp.11 = getv function %tmp.10 :slotIdFromNum;
         %tmp.12 = self;
-        symbol [ propNum %tmp.13 151 30 37 ];
-        %tmp.13 = getv function %tmp.12 :propNum;
-        %tmp.14 = "slot2";
-        %tmp.15 = 4;
-        %tmp.16 = invoke %tmp.12 %tmp.13(%tmp.14, %tmp.15);
-        %tmp.17 = "bar";
-        %tmp.18 = invoke %tmp.10 %tmp.11(%tmp.16, %tmp.17);
-        lputv %b.2 %tmp.18;
+        symbol [ slotIdFromNum %tmp.13 151 16 29 ];
+        %tmp.13 = getv function %tmp.12 :slotIdFromNum;
+        %tmp.14 = self;
+        symbol [ propNumRange %tmp.15 151 30 42 ];
+        %tmp.15 = getv function %tmp.14 :propNumRange;
+        %tmp.16 = "slot2";
+        %tmp.17 = 3;
+        %tmp.18 = 0;
+        %tmp.19 = 19;
+        %tmp.20 = invoke %tmp.14 %tmp.15(%tmp.16, %tmp.17, %tmp.18, %tmp.19);
+        %tmp.21 = "alt";
+        %tmp.22 = invoke %tmp.12 %tmp.13(%tmp.20, %tmp.21);
+        lputv %b.2 %tmp.22;
         symbol [ b %b.2 151 12 13 ];
 [ "/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" 152 8 ]
         [ "_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SuuntoCoreWatchFace_mc_149_33_174_4_start" "_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SuuntoCoreWatchFace_mc_149_33_174_4_stop" ]
         %c.3 = local;
         symbol [ c %c.3 152 12 13 ];
-        %tmp.19 = self;
-        symbol [ slotIdFromNum %tmp.20 152 16 29 ];
-        %tmp.20 = getv function %tmp.19 :slotIdFromNum;
-        %tmp.21 = self;
-        symbol [ propNum %tmp.22 152 30 37 ];
-        %tmp.22 = getv function %tmp.21 :propNum;
-        %tmp.23 = "slot3";
-        %tmp.24 = 2;
-        %tmp.25 = invoke %tmp.21 %tmp.22(%tmp.23, %tmp.24);
-        %tmp.26 = "stp";
-        %tmp.27 = invoke %tmp.19 %tmp.20(%tmp.25, %tmp.26);
-        lputv %c.3 %tmp.27;
+        %tmp.23 = self;
+        symbol [ slotIdFromNum %tmp.24 152 16 29 ];
+        %tmp.24 = getv function %tmp.23 :slotIdFromNum;
+        %tmp.25 = self;
+        symbol [ propNumRange %tmp.26 152 30 42 ];
+        %tmp.26 = getv function %tmp.25 :propNumRange;
+        %tmp.27 = "slot3";
+        %tmp.28 = 10;
+        %tmp.29 = 0;
+        %tmp.30 = 19;
+        %tmp.31 = invoke %tmp.25 %tmp.26(%tmp.27, %tmp.28, %tmp.29, %tmp.30);
+        %tmp.32 = "sun";
+        %tmp.33 = invoke %tmp.23 %tmp.24(%tmp.31, %tmp.32);
+        lputv %c.3 %tmp.33;
         symbol [ c %c.3 152 12 13 ];
 [ "/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" 153 8 ]
         [ "_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SuuntoCoreWatchFace_mc_149_33_174_4_start" "_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SuuntoCoreWatchFace_mc_149_33_174_4_stop" ]
         %d.4 = local;
         symbol [ d %d.4 153 12 13 ];
-        %tmp.28 = self;
-        symbol [ slotIdFromNum %tmp.29 153 16 29 ];
-        %tmp.29 = getv function %tmp.28 :slotIdFromNum;
-        %tmp.30 = self;
-        symbol [ propNum %tmp.31 153 30 37 ];
-        %tmp.31 = getv function %tmp.30 :propNum;
-        %tmp.32 = "slot4";
-        %tmp.33 = 1;
-        %tmp.34 = invoke %tmp.30 %tmp.31(%tmp.32, %tmp.33);
-        %tmp.35 = "hr";
-        %tmp.36 = invoke %tmp.28 %tmp.29(%tmp.34, %tmp.35);
-        lputv %d.4 %tmp.36;
+        %tmp.34 = self;
+        symbol [ slotIdFromNum %tmp.35 153 16 29 ];
+        %tmp.35 = getv function %tmp.34 :slotIdFromNum;
+        %tmp.36 = self;
+        symbol [ propNumRange %tmp.37 153 30 42 ];
+        %tmp.37 = getv function %tmp.36 :propNumRange;
+        %tmp.38 = "slot4";
+        %tmp.39 = 16;
+        %tmp.40 = 0;
+        %tmp.41 = 19;
+        %tmp.42 = invoke %tmp.36 %tmp.37(%tmp.38, %tmp.39, %tmp.40, %tmp.41);
+        %tmp.43 = "int";
+        %tmp.44 = invoke %tmp.34 %tmp.35(%tmp.42, %tmp.43);
+        lputv %d.4 %tmp.44;
         symbol [ d %d.4 153 12 13 ];
 [ "/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" 154 8 ]
         [ "_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SuuntoCoreWatchFace_mc_149_33_174_4_start" "_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SuuntoCoreWatchFace_mc_149_33_174_4_stop" ]
         %e.5 = local;
         symbol [ e %e.5 154 12 13 ];
-        %tmp.37 = self;
-        symbol [ slotIdFromNum %tmp.38 154 16 29 ];
-        %tmp.38 = getv function %tmp.37 :slotIdFromNum;
-        %tmp.39 = self;
-        symbol [ propNum %tmp.40 154 30 37 ];
-        %tmp.40 = getv function %tmp.39 :propNum;
-        %tmp.41 = "slot5";
-        %tmp.42 = 19;
-        %tmp.43 = invoke %tmp.39 %tmp.40(%tmp.41, %tmp.42);
-        %tmp.44 = "tz";
-        %tmp.45 = invoke %tmp.37 %tmp.38(%tmp.43, %tmp.44);
-        lputv %e.5 %tmp.45;
+        %tmp.45 = self;
+        symbol [ slotIdFromNum %tmp.46 154 16 29 ];
+        %tmp.46 = getv function %tmp.45 :slotIdFromNum;
+        %tmp.47 = self;
+        symbol [ propNumRange %tmp.48 154 30 42 ];
+        %tmp.48 = getv function %tmp.47 :propNumRange;
+        %tmp.49 = "slot5";
+        %tmp.50 = 19;
+        %tmp.51 = 0;
+        %tmp.52 = 19;
+        %tmp.53 = invoke %tmp.47 %tmp.48(%tmp.49, %tmp.50, %tmp.51, %tmp.52);
+        %tmp.54 = "tz";
+        %tmp.55 = invoke %tmp.45 %tmp.46(%tmp.53, %tmp.54);
+        lputv %e.5 %tmp.55;
         symbol [ e %e.5 154 12 13 ];
 [ "/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" 155 8 ]
         [ "_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SuuntoCoreWatchFace_mc_149_33_174_4_start" "_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SuuntoCoreWatchFace_mc_149_33_174_4_stop" ]
         %key.6 = local;
         symbol [ key %key.6 155 12 15 ];
-        %tmp.46 = lgetv %a.1;
-        symbol [ a %tmp.46 155 18 19 ];
-        %tmp.47 = ",";
-        %tmp.48 = add %tmp.46 %tmp.47;
-        %tmp.49 = lgetv %b.2;
-        symbol [ b %tmp.49 155 28 29 ];
-        %tmp.50 = add %tmp.48 %tmp.49;
-        %tmp.51 = ",";
-        %tmp.52 = add %tmp.50 %tmp.51;
-        %tmp.53 = lgetv %c.3;
-        symbol [ c %tmp.53 155 38 39 ];
-        %tmp.54 = add %tmp.52 %tmp.53;
-        %tmp.55 = ",";
-        %tmp.56 = add %tmp.54 %tmp.55;
-        %tmp.57 = lgetv %d.4;
-        symbol [ d %tmp.57 155 48 49 ];
+        %tmp.56 = lgetv %a.1;
+        symbol [ a %tmp.56 155 18 19 ];
+        %tmp.57 = ",";
         %tmp.58 = add %tmp.56 %tmp.57;
-        %tmp.59 = ",";
+        %tmp.59 = lgetv %b.2;
+        symbol [ b %tmp.59 155 28 29 ];
         %tmp.60 = add %tmp.58 %tmp.59;
-        %tmp.61 = lgetv %e.5;
-        symbol [ e %tmp.61 155 58 59 ];
+        %tmp.61 = ",";
         %tmp.62 = add %tmp.60 %tmp.61;
-        %tmp.63 = ",";
+        %tmp.63 = lgetv %c.3;
+        symbol [ c %tmp.63 155 38 39 ];
         %tmp.64 = add %tmp.62 %tmp.63;
-        %tmp.65 = self;
-        symbol [ intToStr %tmp.66 156 24 32 ];
-        %tmp.66 = getv function %tmp.65 :intToStr;
-        %tmp.67 = self;
-        symbol [ propNum %tmp.68 156 33 40 ];
-        %tmp.68 = getv function %tmp.67 :propNum;
-        %tmp.69 = "tzOffset";
-        %tmp.70 = 0;
-        %tmp.71 = invoke %tmp.67 %tmp.68(%tmp.69, %tmp.70);
-        %tmp.72 = invoke %tmp.65 %tmp.66(%tmp.71);
-        %tmp.73 = add %tmp.64 %tmp.72;
-        lputv %key.6 %tmp.73;
+        %tmp.65 = ",";
+        %tmp.66 = add %tmp.64 %tmp.65;
+        %tmp.67 = lgetv %d.4;
+        symbol [ d %tmp.67 155 48 49 ];
+        %tmp.68 = add %tmp.66 %tmp.67;
+        %tmp.69 = ",";
+        %tmp.70 = add %tmp.68 %tmp.69;
+        %tmp.71 = lgetv %e.5;
+        symbol [ e %tmp.71 155 58 59 ];
+        %tmp.72 = add %tmp.70 %tmp.71;
+        %tmp.73 = ",";
+        %tmp.74 = add %tmp.72 %tmp.73;
+        %tmp.75 = self;
+        symbol [ intToStr %tmp.76 156 24 32 ];
+        %tmp.76 = getv function %tmp.75 :intToStr;
+        %tmp.77 = self;
+        symbol [ propNumRange %tmp.78 156 33 45 ];
+        %tmp.78 = getv function %tmp.77 :propNumRange;
+        %tmp.79 = "tzOffset";
+        %tmp.80 = 2;
+        %tmp.81 = -12;
+        %tmp.82 = 14;
+        %tmp.83 = invoke %tmp.77 %tmp.78(%tmp.79, %tmp.80, %tmp.81, %tmp.82);
+        %tmp.84 = invoke %tmp.75 %tmp.76(%tmp.83);
+        %tmp.85 = add %tmp.74 %tmp.84;
+        lputv %key.6 %tmp.85;
         symbol [ key %key.6 155 12 15 ];
 [ "/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" 157 8 ]
 _Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SuuntoCoreWatchFace_mc_157_8_159_8_if_stmt:
-        %tmp.74 = lgetv %key.6;
-        symbol [ key %tmp.74 157 12 15 ];
-        symbol [ _slotKey %tmp.76 157 19 27 ];
-        %tmp.76 = getv ? :_slotKey;
-        %tmp.77 = eq %tmp.74 %tmp.76;
-        bf %tmp.77 @_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SuuntoCoreWatchFace_mc_157_8_159_8_if_end;
+        %tmp.86 = lgetv %key.6;
+        symbol [ key %tmp.86 157 12 15 ];
+        symbol [ _slotKey %tmp.88 157 19 27 ];
+        %tmp.88 = getv ? :_slotKey;
+        %tmp.89 = eq %tmp.86 %tmp.88;
+        bf %tmp.89 @_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SuuntoCoreWatchFace_mc_157_8_159_8_if_end;
 _Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SuuntoCoreWatchFace_mc_157_8_159_8_if_true:
 _Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SuuntoCoreWatchFace_mc_157_29_159_8_start:
 [ "/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" 158 12 ]
@@ -631,155 +643,155 @@ _Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SuuntoCoreWatchFace
         goto @_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SuuntoCoreWatchFace_mc_157_8_159_8_if_end;
 _Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SuuntoCoreWatchFace_mc_157_8_159_8_if_end:
 [ "/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" 160 8 ]
-        %tmp.78 = lgetv %key.6;
-        symbol [ key %tmp.78 160 19 22 ];
+        %tmp.90 = lgetv %key.6;
+        symbol [ key %tmp.90 160 19 22 ];
         symbol [ _slotKey ? 160 8 16 ];
-        putv self :_slotKey %tmp.78;
+        putv self :_slotKey %tmp.90;
 [ "/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" 161 8 ]
-        %tmp.79 = newa 5;
-        %tmp.80 = lgetv %a.1;
-        symbol [ a %tmp.80 161 20 21 ];
-        %tmp.81 = dup %tmp.79;
-        %tmp.82 = aputv %tmp.81 0 %tmp.80;
-        %tmp.83 = lgetv %b.2;
-        symbol [ b %tmp.83 161 23 24 ];
-        %tmp.84 = dup %tmp.82;
-        %tmp.85 = aputv %tmp.84 1 %tmp.83;
-        %tmp.86 = lgetv %c.3;
-        symbol [ c %tmp.86 161 26 27 ];
-        %tmp.87 = dup %tmp.85;
-        %tmp.88 = aputv %tmp.87 2 %tmp.86;
-        %tmp.89 = lgetv %d.4;
-        symbol [ d %tmp.89 161 29 30 ];
-        %tmp.90 = dup %tmp.88;
-        %tmp.91 = aputv %tmp.90 3 %tmp.89;
-        %tmp.92 = lgetv %e.5;
-        symbol [ e %tmp.92 161 32 33 ];
+        %tmp.91 = newa 5;
+        %tmp.92 = lgetv %a.1;
+        symbol [ a %tmp.92 161 20 21 ];
         %tmp.93 = dup %tmp.91;
-        %tmp.94 = aputv %tmp.93 4 %tmp.92;
+        %tmp.94 = aputv %tmp.93 0 %tmp.92;
+        %tmp.95 = lgetv %b.2;
+        symbol [ b %tmp.95 161 23 24 ];
+        %tmp.96 = dup %tmp.94;
+        %tmp.97 = aputv %tmp.96 1 %tmp.95;
+        %tmp.98 = lgetv %c.3;
+        symbol [ c %tmp.98 161 26 27 ];
+        %tmp.99 = dup %tmp.97;
+        %tmp.100 = aputv %tmp.99 2 %tmp.98;
+        %tmp.101 = lgetv %d.4;
+        symbol [ d %tmp.101 161 29 30 ];
+        %tmp.102 = dup %tmp.100;
+        %tmp.103 = aputv %tmp.102 3 %tmp.101;
+        %tmp.104 = lgetv %e.5;
+        symbol [ e %tmp.104 161 32 33 ];
+        %tmp.105 = dup %tmp.103;
+        %tmp.106 = aputv %tmp.105 4 %tmp.104;
         symbol [ _slotIds ? 161 8 16 ];
-        putv self :_slotIds %tmp.94;
+        putv self :_slotIds %tmp.106;
 [ "/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" 163 8 ]
         for @_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SuuntoCoreWatchFace_mc_163_8_165_8_for_test @_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SuuntoCoreWatchFace_mc_163_8_165_8_for_incr @_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SuuntoCoreWatchFace_mc_163_8_165_8_for_end;
 _Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SuuntoCoreWatchFace_mc_163_8_165_8_for_init:
         [ "_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SuuntoCoreWatchFace_mc_163_8_165_8_for_begin" "_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SuuntoCoreWatchFace_mc_163_8_165_8_for_end" ]
         %j.7 = local;
         symbol [ j %j.7 163 17 18 ];
-        %tmp.95 = 0;
-        lputv %j.7 %tmp.95;
+        %tmp.107 = 0;
+        lputv %j.7 %tmp.107;
         symbol [ j %j.7 163 17 18 ];
 _Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SuuntoCoreWatchFace_mc_163_8_165_8_for_test:
-        %tmp.96 = lgetv %j.7;
-        symbol [ j %tmp.96 163 24 25 ];
-        symbol [ _subbed %tmp.98 163 28 35 ];
-        %tmp.98 = getv ? :_subbed;
-        symbol [ size %tmp.99 163 36 40 ];
-        %tmp.99 = getv function %tmp.98 :size;
-        %tmp.100 = invoke %tmp.98 %tmp.99();
-        %tmp.101 = lt %tmp.96 %tmp.100;
-        bf %tmp.101 @_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SuuntoCoreWatchFace_mc_163_8_165_8_for_end;
+        %tmp.108 = lgetv %j.7;
+        symbol [ j %tmp.108 163 24 25 ];
+        symbol [ _subbed %tmp.110 163 28 35 ];
+        %tmp.110 = getv ? :_subbed;
+        symbol [ size %tmp.111 163 36 40 ];
+        %tmp.111 = getv function %tmp.110 :size;
+        %tmp.112 = invoke %tmp.110 %tmp.111();
+        %tmp.113 = lt %tmp.108 %tmp.112;
+        bf %tmp.113 @_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SuuntoCoreWatchFace_mc_163_8_165_8_for_end;
 _Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SuuntoCoreWatchFace_mc_163_8_165_8_for_begin:
 _Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SuuntoCoreWatchFace_mc_163_49_165_8_start:
 [ "/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" 164 12 ]
-        symbol [ Complications %tmp.102 164 12 25 ];
-        %tmp.102 = getm $.Toybox.Complications;
-        symbol [ unsubscribeFromUpdates %tmp.103 164 26 48 ];
-        %tmp.103 = getv function %tmp.102 :unsubscribeFromUpdates;
-        symbol [ _subbed %tmp.105 164 49 56 ];
-        %tmp.105 = getv ? :_subbed;
-        %tmp.106 = lgetv %j.7;
-        symbol [ j %tmp.106 164 57 58 ];
-        %tmp.107 = agetv %tmp.105 %tmp.106;
-        invoke %tmp.102 %tmp.103(%tmp.107);
+        symbol [ Complications %tmp.114 164 12 25 ];
+        %tmp.114 = getm $.Toybox.Complications;
+        symbol [ unsubscribeFromUpdates %tmp.115 164 26 48 ];
+        %tmp.115 = getv function %tmp.114 :unsubscribeFromUpdates;
+        symbol [ _subbed %tmp.117 164 49 56 ];
+        %tmp.117 = getv ? :_subbed;
+        %tmp.118 = lgetv %j.7;
+        symbol [ j %tmp.118 164 57 58 ];
+        %tmp.119 = agetv %tmp.117 %tmp.118;
+        invoke %tmp.114 %tmp.115(%tmp.119);
 _Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SuuntoCoreWatchFace_mc_163_49_165_8_stop:
 _Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SuuntoCoreWatchFace_mc_163_8_165_8_for_incr:
 [ "/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" 163 ]
-        %tmp.110 = lgetv %j.7;
-        symbol [ j %tmp.110 163 44 45 ];
-        %tmp.111 = add %tmp.110 1;
-        lputv %j.7 %tmp.111;
+        %tmp.122 = lgetv %j.7;
+        symbol [ j %tmp.122 163 44 45 ];
+        %tmp.123 = add %tmp.122 1;
+        lputv %j.7 %tmp.123;
         symbol [ j %j.7 163 44 45 ];
         goto @_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SuuntoCoreWatchFace_mc_163_8_165_8_for_test;
 _Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SuuntoCoreWatchFace_mc_163_8_165_8_for_end:
 [ "/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" 166 8 ]
-        %tmp.112 = newa 0;
+        %tmp.124 = newa 0;
         symbol [ _subbed ? 166 8 15 ];
-        putv self :_subbed %tmp.112;
+        putv self :_subbed %tmp.124;
 [ "/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" 167 8 ]
         for @_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SuuntoCoreWatchFace_mc_167_8_173_8_for_test @_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SuuntoCoreWatchFace_mc_167_8_173_8_for_incr @_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SuuntoCoreWatchFace_mc_167_8_173_8_for_end;
 _Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SuuntoCoreWatchFace_mc_167_8_173_8_for_init:
         [ "_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SuuntoCoreWatchFace_mc_167_8_173_8_for_begin" "_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SuuntoCoreWatchFace_mc_167_8_173_8_for_end" ]
         %k.8 = local;
         symbol [ k %k.8 167 17 18 ];
-        %tmp.113 = 0;
-        lputv %k.8 %tmp.113;
+        %tmp.125 = 0;
+        lputv %k.8 %tmp.125;
         symbol [ k %k.8 167 17 18 ];
 _Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SuuntoCoreWatchFace_mc_167_8_173_8_for_test:
-        %tmp.114 = lgetv %k.8;
-        symbol [ k %tmp.114 167 24 25 ];
-        %tmp.115 = 5;
-        %tmp.116 = lt %tmp.114 %tmp.115;
-        bf %tmp.116 @_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SuuntoCoreWatchFace_mc_167_8_173_8_for_end;
+        %tmp.126 = lgetv %k.8;
+        symbol [ k %tmp.126 167 24 25 ];
+        %tmp.127 = 5;
+        %tmp.128 = lt %tmp.126 %tmp.127;
+        bf %tmp.128 @_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SuuntoCoreWatchFace_mc_167_8_173_8_for_end;
 _Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SuuntoCoreWatchFace_mc_167_8_173_8_for_begin:
 _Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SuuntoCoreWatchFace_mc_167_36_173_8_start:
 [ "/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" 168 12 ]
         [ "_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SuuntoCoreWatchFace_mc_167_36_173_8_start" "_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SuuntoCoreWatchFace_mc_167_36_173_8_stop" ]
         %cid.9 = local;
         symbol [ cid %cid.9 168 16 19 ];
-        %tmp.117 = self;
-        symbol [ slotCompId %tmp.118 168 22 32 ];
-        %tmp.118 = getv function %tmp.117 :slotCompId;
-        symbol [ _slotIds %tmp.120 168 33 41 ];
-        %tmp.120 = getv ? :_slotIds;
-        %tmp.121 = lgetv %k.8;
-        symbol [ k %tmp.121 168 42 43 ];
-        %tmp.122 = agetv %tmp.120 %tmp.121;
-        %tmp.123 = invoke %tmp.117 %tmp.118(%tmp.122);
-        lputv %cid.9 %tmp.123;
+        %tmp.129 = self;
+        symbol [ slotCompId %tmp.130 168 22 32 ];
+        %tmp.130 = getv function %tmp.129 :slotCompId;
+        symbol [ _slotIds %tmp.132 168 33 41 ];
+        %tmp.132 = getv ? :_slotIds;
+        %tmp.133 = lgetv %k.8;
+        symbol [ k %tmp.133 168 42 43 ];
+        %tmp.134 = agetv %tmp.132 %tmp.133;
+        %tmp.135 = invoke %tmp.129 %tmp.130(%tmp.134);
+        lputv %cid.9 %tmp.135;
         symbol [ cid %cid.9 168 16 19 ];
 [ "/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" 169 12 ]
 _Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SuuntoCoreWatchFace_mc_169_12_172_12_if_stmt:
-        %tmp.124 = lgetv %cid.9;
-        symbol [ cid %tmp.124 169 16 19 ];
-        %tmp.125 = null;
-        %tmp.126 = ne %tmp.124 %tmp.125;
-        bf %tmp.126 @_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SuuntoCoreWatchFace_mc_169_12_172_12_if_end;
+        %tmp.136 = lgetv %cid.9;
+        symbol [ cid %tmp.136 169 16 19 ];
+        %tmp.137 = null;
+        %tmp.138 = ne %tmp.136 %tmp.137;
+        bf %tmp.138 @_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SuuntoCoreWatchFace_mc_169_12_172_12_if_end;
 _Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SuuntoCoreWatchFace_mc_169_12_172_12_if_true:
 _Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SuuntoCoreWatchFace_mc_169_29_172_12_start:
 [ "/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" 170 16 ]
-        symbol [ Complications %tmp.127 170 16 29 ];
-        %tmp.127 = getm $.Toybox.Complications;
-        symbol [ subscribeToUpdates %tmp.128 170 30 48 ];
-        %tmp.128 = getv function %tmp.127 :subscribeToUpdates;
-        %tmp.129 = lgetv %cid.9;
-        symbol [ cid %tmp.129 170 49 52 ];
-        %tmp.130 = as %tmp.129 { (!Null) };
-        %tmp.131 = as %tmp.130 Complications.Id;
-        symbol [ Complications %tmp.131 170 56 69 ];
-        symbol [ Id %tmp.131 170 70 72 ];
-        invoke %tmp.127 %tmp.128(%tmp.131);
+        symbol [ Complications %tmp.139 170 16 29 ];
+        %tmp.139 = getm $.Toybox.Complications;
+        symbol [ subscribeToUpdates %tmp.140 170 30 48 ];
+        %tmp.140 = getv function %tmp.139 :subscribeToUpdates;
+        %tmp.141 = lgetv %cid.9;
+        symbol [ cid %tmp.141 170 49 52 ];
+        %tmp.142 = as %tmp.141 { (!Null) };
+        %tmp.143 = as %tmp.142 Complications.Id;
+        symbol [ Complications %tmp.143 170 56 69 ];
+        symbol [ Id %tmp.143 170 70 72 ];
+        invoke %tmp.139 %tmp.140(%tmp.143);
 [ "/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" 171 16 ]
-        symbol [ _subbed %tmp.133 171 16 23 ];
-        %tmp.133 = getv ? :_subbed;
-        symbol [ add %tmp.134 171 24 27 ];
-        %tmp.134 = getv function %tmp.133 :add;
-        %tmp.135 = lgetv %cid.9;
-        symbol [ cid %tmp.135 171 28 31 ];
-        %tmp.136 = as %tmp.135 { (!Null) };
-        %tmp.137 = as %tmp.136 Complications.Id;
-        symbol [ Complications %tmp.137 171 35 48 ];
-        symbol [ Id %tmp.137 171 49 51 ];
-        invoke %tmp.133 %tmp.134(%tmp.137);
+        symbol [ _subbed %tmp.145 171 16 23 ];
+        %tmp.145 = getv ? :_subbed;
+        symbol [ add %tmp.146 171 24 27 ];
+        %tmp.146 = getv function %tmp.145 :add;
+        %tmp.147 = lgetv %cid.9;
+        symbol [ cid %tmp.147 171 28 31 ];
+        %tmp.148 = as %tmp.147 { (!Null) };
+        %tmp.149 = as %tmp.148 Complications.Id;
+        symbol [ Complications %tmp.149 171 35 48 ];
+        symbol [ Id %tmp.149 171 49 51 ];
+        invoke %tmp.145 %tmp.146(%tmp.149);
 _Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SuuntoCoreWatchFace_mc_169_29_172_12_stop:
         goto @_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SuuntoCoreWatchFace_mc_169_12_172_12_if_end;
 _Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SuuntoCoreWatchFace_mc_169_12_172_12_if_end:
 _Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SuuntoCoreWatchFace_mc_167_36_173_8_stop:
 _Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SuuntoCoreWatchFace_mc_167_8_173_8_for_incr:
 [ "/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" 167 ]
-        %tmp.140 = lgetv %k.8;
-        symbol [ k %tmp.140 167 31 32 ];
-        %tmp.141 = add %tmp.140 1;
-        lputv %k.8 %tmp.141;
+        %tmp.152 = lgetv %k.8;
+        symbol [ k %tmp.152 167 31 32 ];
+        %tmp.153 = add %tmp.152 1;
+        lputv %k.8 %tmp.153;
         symbol [ k %k.8 167 31 32 ];
         goto @_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SuuntoCoreWatchFace_mc_167_8_173_8_for_test;
 _Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SuuntoCoreWatchFace_mc_167_8_173_8_for_end:
@@ -2430,130 +2442,132 @@ _Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SuuntoCoreWatchFace
         invoke %tmp.22 %tmp.23();
 [ "/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" 364 8 ]
         %tmp.24 = self;
-        symbol [ propNum %tmp.25 364 17 24 ];
-        %tmp.25 = getv function %tmp.24 :propNum;
+        symbol [ propNumRange %tmp.25 364 17 29 ];
+        %tmp.25 = getv function %tmp.24 :propNumRange;
         %tmp.26 = "stealth";
         %tmp.27 = 0;
-        %tmp.28 = invoke %tmp.24 %tmp.25(%tmp.26, %tmp.27);
+        %tmp.28 = 0;
+        %tmp.29 = 2;
+        %tmp.30 = invoke %tmp.24 %tmp.25(%tmp.26, %tmp.27, %tmp.28, %tmp.29);
         symbol [ _theme ? 364 8 14 ];
-        putv self :_theme %tmp.28;
+        putv self :_theme %tmp.30;
 [ "/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" 366 8 ]
-        %tmp.29 = self;
-        symbol [ drawMarkers %tmp.30 366 8 19 ];
-        %tmp.30 = getv function %tmp.29 :drawMarkers;
-        %tmp.31 = lgetv %dc;
-        symbol [ dc %tmp.31 366 20 22 ];
-        %tmp.32 = lgetv %cx.4;
-        symbol [ cx %tmp.32 366 24 26 ];
-        %tmp.33 = lgetv %s.3;
-        symbol [ s %tmp.33 366 28 29 ];
-        invoke %tmp.29 %tmp.30(%tmp.31, %tmp.32, %tmp.33);
+        %tmp.31 = self;
+        symbol [ drawMarkers %tmp.32 366 8 19 ];
+        %tmp.32 = getv function %tmp.31 :drawMarkers;
+        %tmp.33 = lgetv %dc;
+        symbol [ dc %tmp.33 366 20 22 ];
+        %tmp.34 = lgetv %cx.4;
+        symbol [ cx %tmp.34 366 24 26 ];
+        %tmp.35 = lgetv %s.3;
+        symbol [ s %tmp.35 366 28 29 ];
+        invoke %tmp.31 %tmp.32(%tmp.33, %tmp.34, %tmp.35);
 [ "/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" 367 8 ]
-        %tmp.34 = self;
-        symbol [ drawDate %tmp.35 367 8 16 ];
-        %tmp.35 = getv function %tmp.34 :drawDate;
-        %tmp.36 = lgetv %dc;
-        symbol [ dc %tmp.36 367 17 19 ];
-        %tmp.37 = lgetv %cx.4;
-        symbol [ cx %tmp.37 367 21 23 ];
-        %tmp.38 = lgetv %s.3;
-        symbol [ s %tmp.38 367 25 26 ];
-        invoke %tmp.34 %tmp.35(%tmp.36, %tmp.37, %tmp.38);
+        %tmp.36 = self;
+        symbol [ drawDate %tmp.37 367 8 16 ];
+        %tmp.37 = getv function %tmp.36 :drawDate;
+        %tmp.38 = lgetv %dc;
+        symbol [ dc %tmp.38 367 17 19 ];
+        %tmp.39 = lgetv %cx.4;
+        symbol [ cx %tmp.39 367 21 23 ];
+        %tmp.40 = lgetv %s.3;
+        symbol [ s %tmp.40 367 25 26 ];
+        invoke %tmp.36 %tmp.37(%tmp.38, %tmp.39, %tmp.40);
 [ "/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" 368 8 ]
-        %tmp.39 = self;
-        symbol [ drawTime %tmp.40 368 8 16 ];
-        %tmp.40 = getv function %tmp.39 :drawTime;
-        %tmp.41 = lgetv %dc;
-        symbol [ dc %tmp.41 368 17 19 ];
-        %tmp.42 = lgetv %cx.4;
-        symbol [ cx %tmp.42 368 21 23 ];
-        %tmp.43 = lgetv %s.3;
-        symbol [ s %tmp.43 368 25 26 ];
-        invoke %tmp.39 %tmp.40(%tmp.41, %tmp.42, %tmp.43);
+        %tmp.41 = self;
+        symbol [ drawTime %tmp.42 368 8 16 ];
+        %tmp.42 = getv function %tmp.41 :drawTime;
+        %tmp.43 = lgetv %dc;
+        symbol [ dc %tmp.43 368 17 19 ];
+        %tmp.44 = lgetv %cx.4;
+        symbol [ cx %tmp.44 368 21 23 ];
+        %tmp.45 = lgetv %s.3;
+        symbol [ s %tmp.45 368 25 26 ];
+        invoke %tmp.41 %tmp.42(%tmp.43, %tmp.44, %tmp.45);
 [ "/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" 369 8 ]
-        %tmp.44 = self;
-        symbol [ drawCompRow %tmp.45 369 8 19 ];
-        %tmp.45 = getv function %tmp.44 :drawCompRow;
-        %tmp.46 = lgetv %dc;
-        symbol [ dc %tmp.46 369 20 22 ];
-        %tmp.47 = lgetv %cx.4;
-        symbol [ cx %tmp.47 369 24 26 ];
-        %tmp.48 = lgetv %s.3;
-        symbol [ s %tmp.48 369 28 29 ];
-        invoke %tmp.44 %tmp.45(%tmp.46, %tmp.47, %tmp.48);
+        %tmp.46 = self;
+        symbol [ drawCompRow %tmp.47 369 8 19 ];
+        %tmp.47 = getv function %tmp.46 :drawCompRow;
+        %tmp.48 = lgetv %dc;
+        symbol [ dc %tmp.48 369 20 22 ];
+        %tmp.49 = lgetv %cx.4;
+        symbol [ cx %tmp.49 369 24 26 ];
+        %tmp.50 = lgetv %s.3;
+        symbol [ s %tmp.50 369 28 29 ];
+        invoke %tmp.46 %tmp.47(%tmp.48, %tmp.49, %tmp.50);
 [ "/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" 370 8 ]
-        %tmp.49 = self;
-        symbol [ drawTzRow %tmp.50 370 8 17 ];
-        %tmp.50 = getv function %tmp.49 :drawTzRow;
-        %tmp.51 = lgetv %dc;
-        symbol [ dc %tmp.51 370 18 20 ];
-        %tmp.52 = lgetv %cx.4;
-        symbol [ cx %tmp.52 370 22 24 ];
-        %tmp.53 = lgetv %s.3;
-        symbol [ s %tmp.53 370 26 27 ];
-        invoke %tmp.49 %tmp.50(%tmp.51, %tmp.52, %tmp.53);
+        %tmp.51 = self;
+        symbol [ drawTzRow %tmp.52 370 8 17 ];
+        %tmp.52 = getv function %tmp.51 :drawTzRow;
+        %tmp.53 = lgetv %dc;
+        symbol [ dc %tmp.53 370 18 20 ];
+        %tmp.54 = lgetv %cx.4;
+        symbol [ cx %tmp.54 370 22 24 ];
+        %tmp.55 = lgetv %s.3;
+        symbol [ s %tmp.55 370 26 27 ];
+        invoke %tmp.51 %tmp.52(%tmp.53, %tmp.54, %tmp.55);
 [ "/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" 371 8 ]
 _Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SuuntoCoreWatchFace_mc_371_8_376_8_if_stmt:
-        symbol [ _theme %tmp.55 371 12 18 ];
-        %tmp.55 = getv ? :_theme;
-        %tmp.56 = 0;
-        %tmp.57 = eq %tmp.55 %tmp.56;
-        bf %tmp.57 @_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SuuntoCoreWatchFace_mc_371_8_376_8_if_else_false;
+        symbol [ _theme %tmp.57 371 12 18 ];
+        %tmp.57 = getv ? :_theme;
+        %tmp.58 = 0;
+        %tmp.59 = eq %tmp.57 %tmp.58;
+        bf %tmp.59 @_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SuuntoCoreWatchFace_mc_371_8_376_8_if_else_false;
 _Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SuuntoCoreWatchFace_mc_371_8_376_8_if_true:
 _Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SuuntoCoreWatchFace_mc_371_25_373_8_start:
 [ "/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" 372 12 ]
-        %tmp.58 = self;
-        symbol [ drawWordmark %tmp.59 372 12 24 ];
-        %tmp.59 = getv function %tmp.58 :drawWordmark;
-        %tmp.60 = lgetv %dc;
-        symbol [ dc %tmp.60 372 25 27 ];
-        %tmp.61 = lgetv %cx.4;
-        symbol [ cx %tmp.61 372 29 31 ];
-        %tmp.62 = lgetv %s.3;
-        symbol [ s %tmp.62 372 33 34 ];
-        invoke %tmp.58 %tmp.59(%tmp.60, %tmp.61, %tmp.62);
+        %tmp.60 = self;
+        symbol [ drawWordmark %tmp.61 372 12 24 ];
+        %tmp.61 = getv function %tmp.60 :drawWordmark;
+        %tmp.62 = lgetv %dc;
+        symbol [ dc %tmp.62 372 25 27 ];
+        %tmp.63 = lgetv %cx.4;
+        symbol [ cx %tmp.63 372 29 31 ];
+        %tmp.64 = lgetv %s.3;
+        symbol [ s %tmp.64 372 33 34 ];
+        invoke %tmp.60 %tmp.61(%tmp.62, %tmp.63, %tmp.64);
 _Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SuuntoCoreWatchFace_mc_371_25_373_8_stop:
         goto @_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SuuntoCoreWatchFace_mc_371_8_376_8_if_end;
 _Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SuuntoCoreWatchFace_mc_371_8_376_8_if_else_false:
 _Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SuuntoCoreWatchFace_mc_373_15_376_8_start:
 [ "/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" 375 12 ]
-        %tmp.63 = self;
-        symbol [ drawGlyphsCentered %tmp.64 375 12 30 ];
-        %tmp.64 = getv function %tmp.63 :drawGlyphsCentered;
-        %tmp.65 = lgetv %dc;
-        symbol [ dc %tmp.65 375 31 33 ];
-        %tmp.66 = lgetv %cx.4;
-        symbol [ cx %tmp.66 375 35 37 ];
-        %tmp.67 = lgetv %s.3;
-        symbol [ s %tmp.67 375 39 40 ];
-        symbol [ WORDMARK_Y %tmp.69 375 43 53 ];
-        %tmp.69 = getv ? :WORDMARK_Y;
-        %tmp.70 = mul %tmp.67 %tmp.69;
-        %tmp.71 = "GARMIN";
-        %tmp.72 = lgetv %s.3;
-        symbol [ s %tmp.72 375 65 66 ];
-        %tmp.73 = 0.0085;
-        %tmp.74 = mul %tmp.72 %tmp.73;
-        %tmp.75 = 0.40;
-        %tmp.76 = lgetv %s.3;
-        symbol [ s %tmp.76 375 83 84 ];
-        %tmp.77 = self;
-        symbol [ colPrimary %tmp.78 375 86 96 ];
-        %tmp.78 = getv function %tmp.77 :colPrimary;
-        %tmp.79 = invoke %tmp.77 %tmp.78();
-        invoke %tmp.63 %tmp.64(%tmp.65, %tmp.66, %tmp.70, %tmp.71, %tmp.74, %tmp.75, %tmp.76, %tmp.79);
+        %tmp.65 = self;
+        symbol [ drawGlyphsCentered %tmp.66 375 12 30 ];
+        %tmp.66 = getv function %tmp.65 :drawGlyphsCentered;
+        %tmp.67 = lgetv %dc;
+        symbol [ dc %tmp.67 375 31 33 ];
+        %tmp.68 = lgetv %cx.4;
+        symbol [ cx %tmp.68 375 35 37 ];
+        %tmp.69 = lgetv %s.3;
+        symbol [ s %tmp.69 375 39 40 ];
+        symbol [ WORDMARK_Y %tmp.71 375 43 53 ];
+        %tmp.71 = getv ? :WORDMARK_Y;
+        %tmp.72 = mul %tmp.69 %tmp.71;
+        %tmp.73 = "GARMIN";
+        %tmp.74 = lgetv %s.3;
+        symbol [ s %tmp.74 375 65 66 ];
+        %tmp.75 = 0.0085;
+        %tmp.76 = mul %tmp.74 %tmp.75;
+        %tmp.77 = 0.40;
+        %tmp.78 = lgetv %s.3;
+        symbol [ s %tmp.78 375 83 84 ];
+        %tmp.79 = self;
+        symbol [ colPrimary %tmp.80 375 86 96 ];
+        %tmp.80 = getv function %tmp.79 :colPrimary;
+        %tmp.81 = invoke %tmp.79 %tmp.80();
+        invoke %tmp.65 %tmp.66(%tmp.67, %tmp.68, %tmp.72, %tmp.73, %tmp.76, %tmp.77, %tmp.78, %tmp.81);
 _Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SuuntoCoreWatchFace_mc_373_15_376_8_stop:
 _Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SuuntoCoreWatchFace_mc_371_8_376_8_if_end:
 [ "/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" 378 8 ]
-        symbol [ System %tmp.80 378 22 28 ];
-        %tmp.80 = getm $.Toybox.System;
-        symbol [ getClockTime %tmp.81 378 29 41 ];
-        %tmp.81 = getv function %tmp.80 :getClockTime;
-        %tmp.82 = invoke %tmp.80 %tmp.81();
-        symbol [ min %tmp.83 378 44 47 ];
-        %tmp.83 = getv %tmp.82 :min;
+        symbol [ System %tmp.82 378 22 28 ];
+        %tmp.82 = getm $.Toybox.System;
+        symbol [ getClockTime %tmp.83 378 29 41 ];
+        %tmp.83 = getv function %tmp.82 :getClockTime;
+        %tmp.84 = invoke %tmp.82 %tmp.83();
+        symbol [ min %tmp.85 378 44 47 ];
+        %tmp.85 = getv %tmp.84 :min;
         symbol [ _lastMinute ? 378 8 19 ];
-        putv self :_lastMinute %tmp.83;
+        putv self :_lastMinute %tmp.85;
 _Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SuuntoCoreWatchFace_mc_353_40_379_4_stop:
     }
     [ @file = "/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc"; @line = 382; @symbol_functiondef = [drawMarkers,382,13,24]; @symbol_param<0> = [dc,382,25,27]; @symbol_param<0>_type<0> = [Dc,382,31,33]; @symbol_param<1> = [cx,382,35,37]; @symbol_param<2> = [s,382,39,40]; ]
@@ -3073,56 +3087,58 @@ _Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SuuntoCoreWatchFace
         symbol [ tzTimeString %tmp.43 424 22 34 ];
         %tmp.43 = getv function %tmp.42 :tzTimeString;
         %tmp.44 = self;
-        symbol [ propNum %tmp.45 424 35 42 ];
-        %tmp.45 = getv function %tmp.44 :propNum;
+        symbol [ propNumRange %tmp.45 424 35 47 ];
+        %tmp.45 = getv function %tmp.44 :propNumRange;
         %tmp.46 = "tzOffset";
-        %tmp.47 = 0;
-        %tmp.48 = invoke %tmp.44 %tmp.45(%tmp.46, %tmp.47);
-        %tmp.49 = invoke %tmp.42 %tmp.43(%tmp.48);
-        lputv %val.4 %tmp.49;
+        %tmp.47 = 2;
+        %tmp.48 = -12;
+        %tmp.49 = 14;
+        %tmp.50 = invoke %tmp.44 %tmp.45(%tmp.46, %tmp.47, %tmp.48, %tmp.49);
+        %tmp.51 = invoke %tmp.42 %tmp.43(%tmp.50);
+        lputv %val.4 %tmp.51;
         symbol [ val %val.4 424 16 19 ];
 _Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SuuntoCoreWatchFace_mc_423_28_425_12_stop:
         goto @_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SuuntoCoreWatchFace_mc_423_12_430_12_if_end;
 _Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SuuntoCoreWatchFace_mc_423_12_430_12_if_false:
 [ "/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" 425 19 ]
 _Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SuuntoCoreWatchFace_mc_425_19_430_12_if_stmt:
-        %tmp.50 = lgetv %id.3;
-        symbol [ id %tmp.50 425 23 25 ];
-        %tmp.51 = "off";
-        %tmp.52 = ne %tmp.50 %tmp.51;
-        bf %tmp.52 @_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SuuntoCoreWatchFace_mc_425_19_430_12_if_end;
+        %tmp.52 = lgetv %id.3;
+        symbol [ id %tmp.52 425 23 25 ];
+        %tmp.53 = "off";
+        %tmp.54 = ne %tmp.52 %tmp.53;
+        bf %tmp.54 @_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SuuntoCoreWatchFace_mc_425_19_430_12_if_end;
 _Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SuuntoCoreWatchFace_mc_425_19_430_12_if_true:
 _Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SuuntoCoreWatchFace_mc_425_36_430_12_start:
 [ "/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" 426 16 ]
         [ "_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SuuntoCoreWatchFace_mc_425_36_430_12_start" "_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SuuntoCoreWatchFace_mc_425_36_430_12_stop" ]
         %cid.5 = local;
         symbol [ cid %cid.5 426 20 23 ];
-        %tmp.53 = self;
-        symbol [ slotCompId %tmp.54 426 26 36 ];
-        %tmp.54 = getv function %tmp.53 :slotCompId;
-        %tmp.55 = lgetv %id.3;
-        symbol [ id %tmp.55 426 37 39 ];
-        %tmp.56 = invoke %tmp.53 %tmp.54(%tmp.55);
-        lputv %cid.5 %tmp.56;
+        %tmp.55 = self;
+        symbol [ slotCompId %tmp.56 426 26 36 ];
+        %tmp.56 = getv function %tmp.55 :slotCompId;
+        %tmp.57 = lgetv %id.3;
+        symbol [ id %tmp.57 426 37 39 ];
+        %tmp.58 = invoke %tmp.55 %tmp.56(%tmp.57);
+        lputv %cid.5 %tmp.58;
         symbol [ cid %cid.5 426 20 23 ];
 [ "/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" 427 16 ]
 _Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SuuntoCoreWatchFace_mc_427_16_429_16_if_stmt:
-        %tmp.57 = lgetv %cid.5;
-        symbol [ cid %tmp.57 427 20 23 ];
-        %tmp.58 = null;
-        %tmp.59 = ne %tmp.57 %tmp.58;
-        bf %tmp.59 @_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SuuntoCoreWatchFace_mc_427_16_429_16_if_end;
+        %tmp.59 = lgetv %cid.5;
+        symbol [ cid %tmp.59 427 20 23 ];
+        %tmp.60 = null;
+        %tmp.61 = ne %tmp.59 %tmp.60;
+        bf %tmp.61 @_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SuuntoCoreWatchFace_mc_427_16_429_16_if_end;
 _Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SuuntoCoreWatchFace_mc_427_16_429_16_if_true:
 _Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SuuntoCoreWatchFace_mc_427_33_429_16_start:
 [ "/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" 428 20 ]
-        %tmp.60 = self;
-        symbol [ compValue %tmp.61 428 26 35 ];
-        %tmp.61 = getv function %tmp.60 :compValue;
-        %tmp.62 = lgetv %cid.5;
-        symbol [ cid %tmp.62 428 36 39 ];
-        %tmp.63 = as %tmp.62 { (!Null) };
-        %tmp.64 = invoke %tmp.60 %tmp.61(%tmp.63);
-        lputv %val.4 %tmp.64;
+        %tmp.62 = self;
+        symbol [ compValue %tmp.63 428 26 35 ];
+        %tmp.63 = getv function %tmp.62 :compValue;
+        %tmp.64 = lgetv %cid.5;
+        symbol [ cid %tmp.64 428 36 39 ];
+        %tmp.65 = as %tmp.64 { (!Null) };
+        %tmp.66 = invoke %tmp.62 %tmp.63(%tmp.65);
+        lputv %val.4 %tmp.66;
         symbol [ val %val.4 428 20 23 ];
 _Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SuuntoCoreWatchFace_mc_427_33_429_16_stop:
         goto @_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SuuntoCoreWatchFace_mc_427_16_429_16_if_end;
@@ -3132,76 +3148,76 @@ _Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SuuntoCoreWatchFace
 _Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SuuntoCoreWatchFace_mc_425_19_430_12_if_end:
 _Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SuuntoCoreWatchFace_mc_423_12_430_12_if_end:
 [ "/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" 431 12 ]
-        %tmp.65 = self;
-        symbol [ drawGlyphsCentered %tmp.66 431 12 30 ];
-        %tmp.66 = getv function %tmp.65 :drawGlyphsCentered;
-        %tmp.67 = lgetv %dc;
-        symbol [ dc %tmp.67 431 31 33 ];
-        %tmp.68 = lgetv %xs.1;
-        symbol [ xs %tmp.68 431 35 37 ];
-        %tmp.69 = lgetv %i.2;
-        symbol [ i %tmp.69 431 38 39 ];
-        %tmp.70 = agetv %tmp.68 %tmp.69;
-        %tmp.71 = lgetv %s;
-        symbol [ s %tmp.71 431 42 43 ];
-        symbol [ COMP_VAL_Y %tmp.73 431 46 56 ];
-        %tmp.73 = getv ? :COMP_VAL_Y;
-        %tmp.74 = mul %tmp.71 %tmp.73;
-        %tmp.75 = lgetv %val.4;
-        symbol [ val %tmp.75 431 58 61 ];
-        %tmp.76 = lgetv %s;
-        symbol [ s %tmp.76 431 63 64 ];
-        %tmp.77 = 0.0085;
-        %tmp.78 = mul %tmp.76 %tmp.77;
-        %tmp.79 = 0.16;
-        %tmp.80 = lgetv %s;
-        symbol [ s %tmp.80 431 81 82 ];
-        %tmp.81 = self;
-        symbol [ colPrimary %tmp.82 431 84 94 ];
-        %tmp.82 = getv function %tmp.81 :colPrimary;
-        %tmp.83 = invoke %tmp.81 %tmp.82();
-        invoke %tmp.65 %tmp.66(%tmp.67, %tmp.70, %tmp.74, %tmp.75, %tmp.78, %tmp.79, %tmp.80, %tmp.83);
+        %tmp.67 = self;
+        symbol [ drawGlyphsCentered %tmp.68 431 12 30 ];
+        %tmp.68 = getv function %tmp.67 :drawGlyphsCentered;
+        %tmp.69 = lgetv %dc;
+        symbol [ dc %tmp.69 431 31 33 ];
+        %tmp.70 = lgetv %xs.1;
+        symbol [ xs %tmp.70 431 35 37 ];
+        %tmp.71 = lgetv %i.2;
+        symbol [ i %tmp.71 431 38 39 ];
+        %tmp.72 = agetv %tmp.70 %tmp.71;
+        %tmp.73 = lgetv %s;
+        symbol [ s %tmp.73 431 42 43 ];
+        symbol [ COMP_VAL_Y %tmp.75 431 46 56 ];
+        %tmp.75 = getv ? :COMP_VAL_Y;
+        %tmp.76 = mul %tmp.73 %tmp.75;
+        %tmp.77 = lgetv %val.4;
+        symbol [ val %tmp.77 431 58 61 ];
+        %tmp.78 = lgetv %s;
+        symbol [ s %tmp.78 431 63 64 ];
+        %tmp.79 = 0.0085;
+        %tmp.80 = mul %tmp.78 %tmp.79;
+        %tmp.81 = 0.16;
+        %tmp.82 = lgetv %s;
+        symbol [ s %tmp.82 431 81 82 ];
+        %tmp.83 = self;
+        symbol [ colPrimary %tmp.84 431 84 94 ];
+        %tmp.84 = getv function %tmp.83 :colPrimary;
+        %tmp.85 = invoke %tmp.83 %tmp.84();
+        invoke %tmp.67 %tmp.68(%tmp.69, %tmp.72, %tmp.76, %tmp.77, %tmp.80, %tmp.81, %tmp.82, %tmp.85);
 [ "/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" 432 12 ]
-        %tmp.84 = self;
-        symbol [ drawGlyphsCentered %tmp.85 432 12 30 ];
-        %tmp.85 = getv function %tmp.84 :drawGlyphsCentered;
-        %tmp.86 = lgetv %dc;
-        symbol [ dc %tmp.86 432 31 33 ];
-        %tmp.87 = lgetv %xs.1;
-        symbol [ xs %tmp.87 432 35 37 ];
-        %tmp.88 = lgetv %i.2;
-        symbol [ i %tmp.88 432 38 39 ];
-        %tmp.89 = agetv %tmp.87 %tmp.88;
-        %tmp.90 = lgetv %s;
-        symbol [ s %tmp.90 432 42 43 ];
-        symbol [ COMP_LAB_Y %tmp.92 432 46 56 ];
-        %tmp.92 = getv ? :COMP_LAB_Y;
-        %tmp.93 = mul %tmp.90 %tmp.92;
-        %tmp.94 = self;
-        symbol [ slotLabel %tmp.95 432 58 67 ];
-        %tmp.95 = getv function %tmp.94 :slotLabel;
-        %tmp.96 = lgetv %id.3;
-        symbol [ id %tmp.96 432 68 70 ];
-        %tmp.97 = invoke %tmp.94 %tmp.95(%tmp.96);
-        %tmp.98 = lgetv %s;
-        symbol [ s %tmp.98 433 31 32 ];
-        %tmp.99 = 0.0080;
-        %tmp.100 = mul %tmp.98 %tmp.99;
-        %tmp.101 = 0.15;
-        %tmp.102 = lgetv %s;
-        symbol [ s %tmp.102 433 49 50 ];
-        %tmp.103 = self;
-        symbol [ colSecondary %tmp.104 433 52 64 ];
-        %tmp.104 = getv function %tmp.103 :colSecondary;
-        %tmp.105 = invoke %tmp.103 %tmp.104();
-        invoke %tmp.84 %tmp.85(%tmp.86, %tmp.89, %tmp.93, %tmp.97, %tmp.100, %tmp.101, %tmp.102, %tmp.105);
+        %tmp.86 = self;
+        symbol [ drawGlyphsCentered %tmp.87 432 12 30 ];
+        %tmp.87 = getv function %tmp.86 :drawGlyphsCentered;
+        %tmp.88 = lgetv %dc;
+        symbol [ dc %tmp.88 432 31 33 ];
+        %tmp.89 = lgetv %xs.1;
+        symbol [ xs %tmp.89 432 35 37 ];
+        %tmp.90 = lgetv %i.2;
+        symbol [ i %tmp.90 432 38 39 ];
+        %tmp.91 = agetv %tmp.89 %tmp.90;
+        %tmp.92 = lgetv %s;
+        symbol [ s %tmp.92 432 42 43 ];
+        symbol [ COMP_LAB_Y %tmp.94 432 46 56 ];
+        %tmp.94 = getv ? :COMP_LAB_Y;
+        %tmp.95 = mul %tmp.92 %tmp.94;
+        %tmp.96 = self;
+        symbol [ slotLabel %tmp.97 432 58 67 ];
+        %tmp.97 = getv function %tmp.96 :slotLabel;
+        %tmp.98 = lgetv %id.3;
+        symbol [ id %tmp.98 432 68 70 ];
+        %tmp.99 = invoke %tmp.96 %tmp.97(%tmp.98);
+        %tmp.100 = lgetv %s;
+        symbol [ s %tmp.100 433 31 32 ];
+        %tmp.101 = 0.0080;
+        %tmp.102 = mul %tmp.100 %tmp.101;
+        %tmp.103 = 0.15;
+        %tmp.104 = lgetv %s;
+        symbol [ s %tmp.104 433 49 50 ];
+        %tmp.105 = self;
+        symbol [ colSecondary %tmp.106 433 52 64 ];
+        %tmp.106 = getv function %tmp.105 :colSecondary;
+        %tmp.107 = invoke %tmp.105 %tmp.106();
+        invoke %tmp.86 %tmp.87(%tmp.88, %tmp.91, %tmp.95, %tmp.99, %tmp.102, %tmp.103, %tmp.104, %tmp.107);
 _Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SuuntoCoreWatchFace_mc_420_36_434_8_stop:
 _Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SuuntoCoreWatchFace_mc_420_8_434_8_for_incr:
 [ "/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" 420 ]
-        %tmp.108 = lgetv %i.2;
-        symbol [ i %tmp.108 420 31 32 ];
-        %tmp.109 = add %tmp.108 1;
-        lputv %i.2 %tmp.109;
+        %tmp.110 = lgetv %i.2;
+        symbol [ i %tmp.110 420 31 32 ];
+        %tmp.111 = add %tmp.110 1;
+        lputv %i.2 %tmp.111;
         symbol [ i %i.2 420 31 32 ];
         goto @_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SuuntoCoreWatchFace_mc_420_8_434_8_for_test;
 _Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SuuntoCoreWatchFace_mc_420_8_434_8_for_end:
@@ -3225,105 +3241,107 @@ _Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SuuntoCoreWatchFace
         %off.2 = local;
         symbol [ off %off.2 441 12 15 ];
         %tmp.5 = self;
-        symbol [ propNum %tmp.6 441 18 25 ];
-        %tmp.6 = getv function %tmp.5 :propNum;
+        symbol [ propNumRange %tmp.6 441 18 30 ];
+        %tmp.6 = getv function %tmp.5 :propNumRange;
         %tmp.7 = "tzOffset";
-        %tmp.8 = 0;
-        %tmp.9 = invoke %tmp.5 %tmp.6(%tmp.7, %tmp.8);
-        lputv %off.2 %tmp.9;
+        %tmp.8 = 2;
+        %tmp.9 = -12;
+        %tmp.10 = 14;
+        %tmp.11 = invoke %tmp.5 %tmp.6(%tmp.7, %tmp.8, %tmp.9, %tmp.10);
+        lputv %off.2 %tmp.11;
         symbol [ off %off.2 441 12 15 ];
 [ "/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" 442 8 ]
         [ "_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SuuntoCoreWatchFace_mc_439_48_457_4_start" "_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SuuntoCoreWatchFace_mc_439_48_457_4_stop" ]
         %lab.3 = local;
         symbol [ lab %lab.3 442 12 15 ];
-        %tmp.10 = "TZ";
-        lputv %lab.3 %tmp.10;
+        %tmp.12 = "TZ";
+        lputv %lab.3 %tmp.12;
         symbol [ lab %lab.3 442 12 15 ];
 [ "/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" 443 8 ]
         [ "_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SuuntoCoreWatchFace_mc_439_48_457_4_start" "_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SuuntoCoreWatchFace_mc_439_48_457_4_stop" ]
         %val.4 = local;
         symbol [ val %val.4 443 12 15 ];
-        %tmp.11 = "--";
-        lputv %val.4 %tmp.11;
+        %tmp.13 = "--";
+        lputv %val.4 %tmp.13;
         symbol [ val %val.4 443 12 15 ];
 [ "/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" 444 8 ]
 _Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SuuntoCoreWatchFace_mc_444_8_453_8_if_stmt:
-        %tmp.12 = lgetv %id.1;
-        symbol [ id %tmp.12 444 12 14 ];
-        %tmp.13 = "tz";
-        %tmp.14 = eq %tmp.12 %tmp.13;
-        bf %tmp.14 @_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SuuntoCoreWatchFace_mc_444_8_453_8_if_false;
+        %tmp.14 = lgetv %id.1;
+        symbol [ id %tmp.14 444 12 14 ];
+        %tmp.15 = "tz";
+        %tmp.16 = eq %tmp.14 %tmp.15;
+        bf %tmp.16 @_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SuuntoCoreWatchFace_mc_444_8_453_8_if_false;
 _Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SuuntoCoreWatchFace_mc_444_8_453_8_if_true:
 _Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SuuntoCoreWatchFace_mc_444_24_447_8_start:
 [ "/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" 445 12 ]
-        %tmp.15 = self;
-        symbol [ tzLabelStr %tmp.16 445 18 28 ];
-        %tmp.16 = getv function %tmp.15 :tzLabelStr;
-        %tmp.17 = lgetv %off.2;
-        symbol [ off %tmp.17 445 29 32 ];
-        %tmp.18 = invoke %tmp.15 %tmp.16(%tmp.17);
-        lputv %lab.3 %tmp.18;
+        %tmp.17 = self;
+        symbol [ tzLabelStr %tmp.18 445 18 28 ];
+        %tmp.18 = getv function %tmp.17 :tzLabelStr;
+        %tmp.19 = lgetv %off.2;
+        symbol [ off %tmp.19 445 29 32 ];
+        %tmp.20 = invoke %tmp.17 %tmp.18(%tmp.19);
+        lputv %lab.3 %tmp.20;
         symbol [ lab %lab.3 445 12 15 ];
 [ "/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" 446 12 ]
-        %tmp.19 = self;
-        symbol [ tzTimeString %tmp.20 446 18 30 ];
-        %tmp.20 = getv function %tmp.19 :tzTimeString;
-        %tmp.21 = lgetv %off.2;
-        symbol [ off %tmp.21 446 31 34 ];
-        %tmp.22 = invoke %tmp.19 %tmp.20(%tmp.21);
-        lputv %val.4 %tmp.22;
+        %tmp.21 = self;
+        symbol [ tzTimeString %tmp.22 446 18 30 ];
+        %tmp.22 = getv function %tmp.21 :tzTimeString;
+        %tmp.23 = lgetv %off.2;
+        symbol [ off %tmp.23 446 31 34 ];
+        %tmp.24 = invoke %tmp.21 %tmp.22(%tmp.23);
+        lputv %val.4 %tmp.24;
         symbol [ val %val.4 446 12 15 ];
 _Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SuuntoCoreWatchFace_mc_444_24_447_8_stop:
         goto @_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SuuntoCoreWatchFace_mc_444_8_453_8_if_end;
 _Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SuuntoCoreWatchFace_mc_444_8_453_8_if_false:
 [ "/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" 447 15 ]
 _Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SuuntoCoreWatchFace_mc_447_15_453_8_if_stmt:
-        %tmp.23 = lgetv %id.1;
-        symbol [ id %tmp.23 447 19 21 ];
-        %tmp.24 = "off";
-        %tmp.25 = ne %tmp.23 %tmp.24;
-        bf %tmp.25 @_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SuuntoCoreWatchFace_mc_447_15_453_8_if_end;
+        %tmp.25 = lgetv %id.1;
+        symbol [ id %tmp.25 447 19 21 ];
+        %tmp.26 = "off";
+        %tmp.27 = ne %tmp.25 %tmp.26;
+        bf %tmp.27 @_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SuuntoCoreWatchFace_mc_447_15_453_8_if_end;
 _Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SuuntoCoreWatchFace_mc_447_15_453_8_if_true:
 _Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SuuntoCoreWatchFace_mc_447_32_453_8_start:
 [ "/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" 448 12 ]
-        %tmp.26 = self;
-        symbol [ slotLabel %tmp.27 448 18 27 ];
-        %tmp.27 = getv function %tmp.26 :slotLabel;
-        %tmp.28 = lgetv %id.1;
-        symbol [ id %tmp.28 448 28 30 ];
-        %tmp.29 = invoke %tmp.26 %tmp.27(%tmp.28);
-        lputv %lab.3 %tmp.29;
+        %tmp.28 = self;
+        symbol [ slotLabel %tmp.29 448 18 27 ];
+        %tmp.29 = getv function %tmp.28 :slotLabel;
+        %tmp.30 = lgetv %id.1;
+        symbol [ id %tmp.30 448 28 30 ];
+        %tmp.31 = invoke %tmp.28 %tmp.29(%tmp.30);
+        lputv %lab.3 %tmp.31;
         symbol [ lab %lab.3 448 12 15 ];
 [ "/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" 449 12 ]
         [ "_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SuuntoCoreWatchFace_mc_447_32_453_8_start" "_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SuuntoCoreWatchFace_mc_447_32_453_8_stop" ]
         %cid.5 = local;
         symbol [ cid %cid.5 449 16 19 ];
-        %tmp.30 = self;
-        symbol [ slotCompId %tmp.31 449 22 32 ];
-        %tmp.31 = getv function %tmp.30 :slotCompId;
-        %tmp.32 = lgetv %id.1;
-        symbol [ id %tmp.32 449 33 35 ];
-        %tmp.33 = invoke %tmp.30 %tmp.31(%tmp.32);
-        lputv %cid.5 %tmp.33;
+        %tmp.32 = self;
+        symbol [ slotCompId %tmp.33 449 22 32 ];
+        %tmp.33 = getv function %tmp.32 :slotCompId;
+        %tmp.34 = lgetv %id.1;
+        symbol [ id %tmp.34 449 33 35 ];
+        %tmp.35 = invoke %tmp.32 %tmp.33(%tmp.34);
+        lputv %cid.5 %tmp.35;
         symbol [ cid %cid.5 449 16 19 ];
 [ "/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" 450 12 ]
 _Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SuuntoCoreWatchFace_mc_450_12_452_12_if_stmt:
-        %tmp.34 = lgetv %cid.5;
-        symbol [ cid %tmp.34 450 16 19 ];
-        %tmp.35 = null;
-        %tmp.36 = ne %tmp.34 %tmp.35;
-        bf %tmp.36 @_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SuuntoCoreWatchFace_mc_450_12_452_12_if_end;
+        %tmp.36 = lgetv %cid.5;
+        symbol [ cid %tmp.36 450 16 19 ];
+        %tmp.37 = null;
+        %tmp.38 = ne %tmp.36 %tmp.37;
+        bf %tmp.38 @_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SuuntoCoreWatchFace_mc_450_12_452_12_if_end;
 _Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SuuntoCoreWatchFace_mc_450_12_452_12_if_true:
 _Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SuuntoCoreWatchFace_mc_450_29_452_12_start:
 [ "/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" 451 16 ]
-        %tmp.37 = self;
-        symbol [ compValue %tmp.38 451 22 31 ];
-        %tmp.38 = getv function %tmp.37 :compValue;
-        %tmp.39 = lgetv %cid.5;
-        symbol [ cid %tmp.39 451 32 35 ];
-        %tmp.40 = as %tmp.39 { (!Null) };
-        %tmp.41 = invoke %tmp.37 %tmp.38(%tmp.40);
-        lputv %val.4 %tmp.41;
+        %tmp.39 = self;
+        symbol [ compValue %tmp.40 451 22 31 ];
+        %tmp.40 = getv function %tmp.39 :compValue;
+        %tmp.41 = lgetv %cid.5;
+        symbol [ cid %tmp.41 451 32 35 ];
+        %tmp.42 = as %tmp.41 { (!Null) };
+        %tmp.43 = invoke %tmp.39 %tmp.40(%tmp.42);
+        lputv %val.4 %tmp.43;
         symbol [ val %val.4 451 16 19 ];
 _Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SuuntoCoreWatchFace_mc_450_29_452_12_stop:
         goto @_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SuuntoCoreWatchFace_mc_450_12_452_12_if_end;
@@ -3336,76 +3354,76 @@ _Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SuuntoCoreWatchFace
         [ "_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SuuntoCoreWatchFace_mc_439_48_457_4_start" "_Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SuuntoCoreWatchFace_mc_439_48_457_4_stop" ]
         %labCell.6 = local;
         symbol [ labCell %labCell.6 454 12 19 ];
-        %tmp.42 = lgetv %s;
-        symbol [ s %tmp.42 454 22 23 ];
-        %tmp.43 = 0.0075;
-        %tmp.44 = mul %tmp.42 %tmp.43;
-        lputv %labCell.6 %tmp.44;
+        %tmp.44 = lgetv %s;
+        symbol [ s %tmp.44 454 22 23 ];
+        %tmp.45 = 0.0075;
+        %tmp.46 = mul %tmp.44 %tmp.45;
+        lputv %labCell.6 %tmp.46;
         symbol [ labCell %labCell.6 454 12 19 ];
 [ "/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" 455 8 ]
-        %tmp.45 = self;
-        symbol [ drawGlyphsLeft %tmp.46 455 8 22 ];
-        %tmp.46 = getv function %tmp.45 :drawGlyphsLeft;
-        %tmp.47 = lgetv %dc;
-        symbol [ dc %tmp.47 455 23 25 ];
-        %tmp.48 = lgetv %cx;
-        symbol [ cx %tmp.48 455 27 29 ];
-        %tmp.49 = lgetv %s;
-        symbol [ s %tmp.49 455 32 33 ];
-        %tmp.50 = 0.30;
-        %tmp.51 = mul %tmp.49 %tmp.50;
-        %tmp.52 = sub %tmp.48 %tmp.51;
-        %tmp.53 = lgetv %s;
-        symbol [ s %tmp.53 455 42 43 ];
-        symbol [ TZ_VAL_Y %tmp.55 455 46 54 ];
-        %tmp.55 = getv ? :TZ_VAL_Y;
-        %tmp.56 = mul %tmp.53 %tmp.55;
-        %tmp.57 = 4.5;
-        %tmp.58 = lgetv %labCell.6;
-        symbol [ labCell %tmp.58 455 63 70 ];
-        %tmp.59 = mul %tmp.57 %tmp.58;
-        %tmp.60 = sub %tmp.56 %tmp.59;
-        %tmp.61 = lgetv %lab.3;
-        symbol [ lab %tmp.61 455 72 75 ];
-        %tmp.62 = lgetv %labCell.6;
-        symbol [ labCell %tmp.62 455 77 84 ];
-        %tmp.63 = self;
-        symbol [ colSecondary %tmp.64 455 86 98 ];
-        %tmp.64 = getv function %tmp.63 :colSecondary;
-        %tmp.65 = invoke %tmp.63 %tmp.64();
-        invoke %tmp.45 %tmp.46(%tmp.47, %tmp.52, %tmp.60, %tmp.61, %tmp.62, %tmp.65);
+        %tmp.47 = self;
+        symbol [ drawGlyphsLeft %tmp.48 455 8 22 ];
+        %tmp.48 = getv function %tmp.47 :drawGlyphsLeft;
+        %tmp.49 = lgetv %dc;
+        symbol [ dc %tmp.49 455 23 25 ];
+        %tmp.50 = lgetv %cx;
+        symbol [ cx %tmp.50 455 27 29 ];
+        %tmp.51 = lgetv %s;
+        symbol [ s %tmp.51 455 32 33 ];
+        %tmp.52 = 0.30;
+        %tmp.53 = mul %tmp.51 %tmp.52;
+        %tmp.54 = sub %tmp.50 %tmp.53;
+        %tmp.55 = lgetv %s;
+        symbol [ s %tmp.55 455 42 43 ];
+        symbol [ TZ_VAL_Y %tmp.57 455 46 54 ];
+        %tmp.57 = getv ? :TZ_VAL_Y;
+        %tmp.58 = mul %tmp.55 %tmp.57;
+        %tmp.59 = 4.5;
+        %tmp.60 = lgetv %labCell.6;
+        symbol [ labCell %tmp.60 455 63 70 ];
+        %tmp.61 = mul %tmp.59 %tmp.60;
+        %tmp.62 = sub %tmp.58 %tmp.61;
+        %tmp.63 = lgetv %lab.3;
+        symbol [ lab %tmp.63 455 72 75 ];
+        %tmp.64 = lgetv %labCell.6;
+        symbol [ labCell %tmp.64 455 77 84 ];
+        %tmp.65 = self;
+        symbol [ colSecondary %tmp.66 455 86 98 ];
+        %tmp.66 = getv function %tmp.65 :colSecondary;
+        %tmp.67 = invoke %tmp.65 %tmp.66();
+        invoke %tmp.47 %tmp.48(%tmp.49, %tmp.54, %tmp.62, %tmp.63, %tmp.64, %tmp.67);
 [ "/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc" 456 8 ]
-        %tmp.66 = self;
-        symbol [ drawGlyphsCentered %tmp.67 456 8 26 ];
-        %tmp.67 = getv function %tmp.66 :drawGlyphsCentered;
-        %tmp.68 = lgetv %dc;
-        symbol [ dc %tmp.68 456 27 29 ];
-        %tmp.69 = lgetv %cx;
-        symbol [ cx %tmp.69 456 31 33 ];
-        %tmp.70 = lgetv %s;
-        symbol [ s %tmp.70 456 36 37 ];
-        %tmp.71 = 0.05;
-        %tmp.72 = mul %tmp.70 %tmp.71;
-        %tmp.73 = add %tmp.69 %tmp.72;
-        %tmp.74 = lgetv %s;
-        symbol [ s %tmp.74 456 46 47 ];
-        symbol [ TZ_VAL_Y %tmp.76 456 50 58 ];
-        %tmp.76 = getv ? :TZ_VAL_Y;
-        %tmp.77 = mul %tmp.74 %tmp.76;
-        %tmp.78 = lgetv %val.4;
-        symbol [ val %tmp.78 456 60 63 ];
-        %tmp.79 = lgetv %s;
-        symbol [ s %tmp.79 456 65 66 ];
-        %tmp.80 = 0.013;
-        %tmp.81 = mul %tmp.79 %tmp.80;
-        %tmp.82 = 0.55;
-        %tmp.83 = lgetv %s;
-        symbol [ s %tmp.83 456 82 83 ];
-        %tmp.84 = self;
-        symbol [ colPrimary %tmp.85 456 85 95 ];
-        %tmp.85 = getv function %tmp.84 :colPrimary;
-        %tmp.86 = invoke %tmp.84 %tmp.85();
-        invoke %tmp.66 %tmp.67(%tmp.68, %tmp.73, %tmp.77, %tmp.78, %tmp.81, %tmp.82, %tmp.83, %tmp.86);
+        %tmp.68 = self;
+        symbol [ drawGlyphsCentered %tmp.69 456 8 26 ];
+        %tmp.69 = getv function %tmp.68 :drawGlyphsCentered;
+        %tmp.70 = lgetv %dc;
+        symbol [ dc %tmp.70 456 27 29 ];
+        %tmp.71 = lgetv %cx;
+        symbol [ cx %tmp.71 456 31 33 ];
+        %tmp.72 = lgetv %s;
+        symbol [ s %tmp.72 456 36 37 ];
+        %tmp.73 = 0.05;
+        %tmp.74 = mul %tmp.72 %tmp.73;
+        %tmp.75 = add %tmp.71 %tmp.74;
+        %tmp.76 = lgetv %s;
+        symbol [ s %tmp.76 456 46 47 ];
+        symbol [ TZ_VAL_Y %tmp.78 456 50 58 ];
+        %tmp.78 = getv ? :TZ_VAL_Y;
+        %tmp.79 = mul %tmp.76 %tmp.78;
+        %tmp.80 = lgetv %val.4;
+        symbol [ val %tmp.80 456 60 63 ];
+        %tmp.81 = lgetv %s;
+        symbol [ s %tmp.81 456 65 66 ];
+        %tmp.82 = 0.013;
+        %tmp.83 = mul %tmp.81 %tmp.82;
+        %tmp.84 = 0.55;
+        %tmp.85 = lgetv %s;
+        symbol [ s %tmp.85 456 82 83 ];
+        %tmp.86 = self;
+        symbol [ colPrimary %tmp.87 456 85 95 ];
+        %tmp.87 = getv function %tmp.86 :colPrimary;
+        %tmp.88 = invoke %tmp.86 %tmp.87();
+        invoke %tmp.68 %tmp.69(%tmp.70, %tmp.75, %tmp.79, %tmp.80, %tmp.83, %tmp.84, %tmp.85, %tmp.88);
 _Users_krasimirkaramazov_Downloads_garmin_suunto_face_source_SuuntoCoreWatchFace_mc_439_48_457_4_stop:
     }
     [ @file = "/Users/krasimirkaramazov/Downloads/garmin/suunto-face/source/SuuntoCoreWatchFace.mc"; @line = 460; @symbol_functiondef = [colPrimary,460,13,23]; ]
