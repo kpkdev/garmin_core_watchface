@@ -1121,8 +1121,8 @@ class SuuntoCoreView extends WatchUi.WatchFace {
         var labCell = s * COMP_LAB_CELL;
         drawGlyphsLeft(dc, cx - s * 0.30, s * TZ_VAL_Y - 4.5 * labCell, lab,
                        labCell, colSecondary(), COMP_LAB_GROW);
-        drawGlyphsCentered(dc, cx + s * 0.05, s * TZ_VAL_Y, val, s * 0.013,
-                           0.55, s, colPrimary(), 0);
+        drawGlyphsCentered(dc, cx + s * 0.05, s * TZ_VAL_Y, val,
+                           s * COMP_LAB_CELL, 0.55, s, colPrimary(), 0);
     }
 
     // Stealth palette helpers: theme 1 = all-red, theme 2 = all-green.

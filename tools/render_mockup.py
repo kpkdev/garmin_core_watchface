@@ -110,7 +110,7 @@ def main():
         draw_text_centered(d, x, s * 0.740, s, s * 0.0085, DIGIT, 0.16, val)
 
     # second-time-zone band
-    draw_text_centered(d, cx + s * 0.050, s * 0.8375, s, s * 0.0130, DIGIT, 0.55, "14:24")
+    draw_text_centered(d, cx + s * 0.050, s * 0.8375, s, s * 0.0100, DIGIT, 0.55, "14:24")
     draw_text_left(d, cx - s * 0.300, s * 0.8375, s, s * 0.0100, GREY, "UTC+2", 0.10)
 
     # Garmin wordmark: bitmap in normal mode, glyph-font wordmark in stealth
