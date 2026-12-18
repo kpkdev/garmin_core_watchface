@@ -76,7 +76,7 @@ function digitVal(ch as String) as Number {
 function strToNum(s as String) as Number or Null {
     var neg = false;
     var i = 0;
-    if (s.length() > 0 && s.substring(0, 1) == "-") {
+    if (s.length() > 0 && s.substring(0, 1).equals("-")) {
         neg = true;
         i = 1;
     }
@@ -250,28 +250,14 @@ class SettingsMenu {
     // Apply a submenu choice and return to the top menu showing fresh values.
     static function choose(mode, slot, value) as Void {
         var key = "stealth";
-        var vs = "null";
-        if (value != null) {
-            vs = value.toString();
+        if (mode.equals("slot")) {
+            key = "slot" + (slot + 1).toString();
+        } else if (mode.equals("tz")) {
+            key = "tzOffset";
         }
         try {
-            if (mode.equals("slot")) {
-                key = "slot" + (slot + 1).toString();
-                Application.Properties.setValue(key, value);
-            } else if (mode.equals("tz")) {
-                key = "tzOffset";
-                Application.Properties.setValue(key, value);
-            } else {
-                Application.Properties.setValue(key, value);
-            }
-            var back = Application.Properties.getValue(key);
-            var bs = "null";
-            if (back != null) {
-                bs = back.toString();
-            }
-            Dbg.set("set " + key + "=" + vs + " rb=" + bs);
+            Application.Properties.setValue(key, value);
         } catch (ex instanceof Lang.Exception) {
-            Dbg.set("ERR set " + key + "=" + vs);
         }
         WatchUi.switchToView(topMenu(), new SettingsTopDelegate(), WatchUi.SLIDE_RIGHT);
         WatchUi.requestUpdate();

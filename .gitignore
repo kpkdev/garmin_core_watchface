@@ -1,0 +1,8 @@
+build/
+bin/
+*.prg
+*.iq
+*.iqt
+*.debug.xml
+*-settings.json
+.DS_Store
