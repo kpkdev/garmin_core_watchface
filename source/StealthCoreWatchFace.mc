@@ -1,10 +1,10 @@
-// Suunto Core style watch face for fenix 8 (AMOLED + Solar/MIP).
+// Stealth Core watch face for fenix 8 (AMOLED + Solar/MIP).
 //
-// Layout (fractions of screen width S, matching the Suunto Core look):
+// Layout (fractions of screen width S):
 //   - lime/white 12-o'clock triangle + 3/9 o'clock ticks
 //   - date complication in a subtle band at the top
 //   - big hand-drawn dot-matrix HH:MM in a band in the middle
-//     (glyphs extracted from the Suunto LCD font, see tools/gen_glyphs.py)
+//     (glyph table in tools/glyphs.json, see tools/gen_glyphs.py)
 //   - a row of four user-configurable complications (value + label)
 //   - a second band below with a fifth slot, defaulted to a second
 //     time zone (UTC offset configurable in settings)
@@ -22,13 +22,13 @@ import Toybox.Complications;
 import Toybox.Time;
 import Toybox.Lang;
 
-class SuuntoCoreApp extends Application.AppBase {
+class StealthCoreApp extends Application.AppBase {
 
     private var _view = null;
 
     function initialize() {
         AppBase.initialize();
-        _view = new SuuntoCoreView();
+        _view = new StealthCoreView();
     }
 
     function onStart(state as Dictionary?) as Void {
@@ -48,7 +48,7 @@ class SuuntoCoreApp extends Application.AppBase {
     function getInitialView() as [Views] or [Views, InputDelegates] {
         // Tap on the face opens the on-watch settings menu.
         if (_view == null) {
-            _view = new SuuntoCoreView();
+            _view = new StealthCoreView();
         }
         return [_view, new FaceTapDelegate()];
     }
@@ -81,13 +81,13 @@ class FaceTapDelegate extends WatchUi.WatchFaceDelegate {
 
 }
 
-function getApp() as SuuntoCoreApp {
-    return Application.getApp() as SuuntoCoreApp;
+function getApp() as StealthCoreApp {
+    return Application.getApp() as StealthCoreApp;
 }
 
-class SuuntoCoreView extends WatchUi.WatchFace {
+class StealthCoreView extends WatchUi.WatchFace {
 
-    // Suunto Core inspired palette (flat colours only - safe on 64-colour MIP)
+    // Palette (flat colours only - safe on 64-colour MIP)
     const BG_COLOR    = 0x0D0F0D;  // near-black background
     const DIGIT_COLOR = 0xD8DDD0;  // pale grey-green digits
     const MARK_COLOR  = 0xD6DAD2;  // near-white marker / ticks
