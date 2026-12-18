@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Render a preview of the Suunto-style watch face using the glyph table
-extracted from Suunto.ttf (tools/glyphs.json), so the preview matches what
+"""Render a preview of the Stealth Core watch face using the glyph table
+in tools/glyphs.json, so the preview matches what
 the Monkey C face draws.
 
 Usage: render_mockup.py [size_px] [out.png]
@@ -23,8 +23,7 @@ WORDMARK = (226, 229, 222)
 MARK = (214, 218, 210)
 
 THEME = sys.argv[3] if len(sys.argv) > 3 else "normal"
-# stealth palettes: all text in one muted colour (red sampled from the
-# Suunto Core reference photo; green matched to the same muted weight)
+# stealth palettes: all text in one colour
 STEALTH_COLORS = {"stealth": (232, 67, 60), "stealthgreen": (58, 208, 94)}
 STEALTH = THEME in STEALTH_COLORS
 if STEALTH:

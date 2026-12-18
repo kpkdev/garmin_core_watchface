@@ -36,10 +36,10 @@ mkdir -p build
 for d in fenix843mm fenix847mm fenix8pro47mm fenix8solar47mm fenix8solar51mm; do
     echo "== $d"
     "$SDK_ROOT/bin/monkeyc" -f monkey.jungle \
-        -o "build/dot-matrix-$d.prg" \
+        -o "build/stealth-core-$d.prg" \
         -y "$KEY" -d "$d"
 done
 
 echo "== build ok"
 echo "Run one variant in the simulator with:"
-echo "  \"$SDK_ROOT/bin/monkeydo\" build/dot-matrix-fenix847mm.prg fenix847mm"
+echo "  \"$SDK_ROOT/bin/monkeydo\" build/stealth-core-fenix847mm.prg fenix847mm"

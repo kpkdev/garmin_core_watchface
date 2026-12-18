@@ -1,5 +1,5 @@
 import Toybox.Lang;
-// Auto-generated from Suunto.ttf by tools/gen_glyphs.py - do not edit.
+// Generated from tools/glyphs.json by tools/gen_glyphs.py - do not edit.
 // Each glyph: [width, row0..row9]; rows are 10-row grid bitmasks,
 // cap height occupies rows 1..7, bit 0 = leftmost column.
 class GlyphData {
