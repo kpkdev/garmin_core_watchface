@@ -45,7 +45,7 @@ const SLOT_IDS = [SLOT_HR, SLOT_STP, SLOT_ALT, SLOT_BAR, SLOT_TMP, SLOT_WX,
 
 const SLOT_LABELS = ["Heart rate", "Steps", "Altitude", "Barometer",
                      "Temperature", "Weather", "Battery", "Calories", "Calendar",
-                     "sunrise/sunset", "Sunset", "Stress", "Body Battery", "Sleep score",
+                     "Sunrise/sunset", "Sunset", "Stress", "Body Battery", "Sleep score",
                      "Pulse ox", "Intensity minutes", "Floors climbed", "Notifications",
                      "Second time zone"];
 

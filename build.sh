@@ -1,5 +1,6 @@
 #!/bin/sh
-# Build all supported fenix 8 variants with the Connect IQ SDK.
+# Build every supported device (fenix 8, fenix 9, Enduro 3) with the
+# Connect IQ SDK, or package a signed store .iq with: ./build.sh --iq
 # Override the SDK with CONNECTIQ_SDK=/path/to/sdk and the signing key with
 # CONNECTIQ_DEVELOPER_KEY=/path/to/key.der.
 set -eu
@@ -32,8 +33,23 @@ if [ ! -f "$KEY" ]; then
     exit 1
 fi
 
+# Store package: one signed release .iq holding every manifest product.
+if [ "${1:-}" = "--iq" ]; then
+    VERSION="$(sed -n 's/.*iq:application.* version="\([^"]*\)".*/\1/p' manifest.xml)"
+    mkdir -p build
+    "$SDK_ROOT/bin/monkeyc" -e -r -w -f monkey.jungle \
+        -o "build/stealth-core-$VERSION.iq" -y "$KEY"
+    echo "== wrote build/stealth-core-$VERSION.iq"
+    exit 0
+fi
+
+# Every product in manifest.xml.
+DEVICES="enduro3 fenix843mm fenix847mm fenix8pro47mm fenix8solar47mm fenix8solar51mm
+fenix943mm fenix947mm fenix9pro43mm fenix9pro47mm fenix9pro51mm
+fenix9prosolar47mm fenix9prosolar51mm"
+
 mkdir -p build
-for d in fenix843mm fenix847mm fenix8pro47mm fenix8solar47mm fenix8solar51mm; do
+for d in $DEVICES; do
     echo "== $d"
     "$SDK_ROOT/bin/monkeyc" -f monkey.jungle \
         -o "build/stealth-core-$d.prg" \

@@ -19,7 +19,6 @@ BG = (13, 15, 13)
 DIGIT = (216, 221, 208)
 GREY = (168, 174, 165)
 LIME = (190, 202, 86)
-WORDMARK = (226, 229, 222)
 MARK = (214, 218, 210)
 
 THEME = sys.argv[3] if len(sys.argv) > 3 else "normal"
@@ -111,21 +110,6 @@ def main():
     # second-time-zone band
     draw_text_centered(d, cx + s * 0.050, s * 0.8375, s, s * 0.0100, DIGIT, 0.55, "14:24")
     draw_text_left(d, cx - s * 0.300, s * 0.8375, s, s * 0.0100, GREY, "UTC+2", 0.10)
-
-    # Garmin wordmark: bitmap in normal mode, glyph-font wordmark in stealth
-    wm_path = None if STEALTH else os.path.join(HERE, "..", "..", "garmin_wordmark_pale.png")
-    wm = None
-    if wm_path and os.path.exists(wm_path):
-        wm = Image.open(wm_path).convert("RGBA")
-        tw = int(s * 0.24)
-        wm = wm.resize((tw, max(1, int(tw * wm.height / wm.width))), Image.LANCZOS)
-    if STEALTH:
-        draw_text_centered(d, cx, s * 0.931, s, s * 0.0085, MARK, 0.40, "GARMIN")
-    elif wm is not None:
-        img.paste(wm, (int(cx - wm.width / 2), int(s * 0.931 - wm.height / 2)), wm)
-    else:
-        d.rectangle([cx - s * 0.09, s * 0.885, cx + s * 0.09, s * 0.885 + s * 0.018],
-                    fill=WORDMARK)
 
     # circular mask
     mask = Image.new("L", (s, s), 0)
