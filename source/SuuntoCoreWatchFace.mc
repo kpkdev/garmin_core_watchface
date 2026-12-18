@@ -103,14 +103,14 @@ class SuuntoCoreView extends WatchUi.WatchFace {
     // Layout fractions of screen width S
     const DATE_BAND_Y0 = 0.194;
     const DATE_BAND_Y1 = 0.294;
-    const COMP_VAL_Y   = 0.704;   // optical centre of comp values (below labels)
-    const COMP_LAB_Y   = 0.614;   // optical centre of comp labels (above values)
+    const COMP_VAL_Y   = 0.740;   // optical centre of comp values (below labels)
+    const COMP_LAB_Y   = 0.650;   // optical centre of comp labels (above values)
     // Labels use a larger, slightly over-painted glyph cell so they hold
     // their own next to the big time; grow = extra cell fraction per edge.
     const COMP_LAB_CELL = 0.0100;
     const COMP_LAB_GROW = 0.10;
-    const TZ_VAL_Y     = 0.8015;
-    const WORDMARK_Y   = 0.895;
+    const TZ_VAL_Y     = 0.8375;
+    const WORDMARK_Y   = 0.931;
 
     private var _glyphs as GlyphData;
     private var _wmSmall as WatchUi.BitmapResource or Null;

@@ -106,12 +106,12 @@ def main():
     comps = [("432", "ALT"), ("1013", "BAR"), ("8642", "STP"), ("72", "HR")]
     xs = [cx - s * 0.28, cx - s * 0.095, cx + s * 0.095, cx + s * 0.28]
     for (val, lab), x in zip(comps, xs):
-        draw_text_centered(d, x, s * 0.614, s, s * 0.0100, GREY, 0.16, lab, 0.10)
-        draw_text_centered(d, x, s * 0.704, s, s * 0.0085, DIGIT, 0.16, val)
+        draw_text_centered(d, x, s * 0.650, s, s * 0.0100, GREY, 0.16, lab, 0.10)
+        draw_text_centered(d, x, s * 0.740, s, s * 0.0085, DIGIT, 0.16, val)
 
     # second-time-zone band
-    draw_text_centered(d, cx + s * 0.050, s * 0.8015, s, s * 0.0130, DIGIT, 0.55, "14:24")
-    draw_text_left(d, cx - s * 0.300, s * 0.8015, s, s * 0.0100, GREY, "UTC+2", 0.10)
+    draw_text_centered(d, cx + s * 0.050, s * 0.8375, s, s * 0.0130, DIGIT, 0.55, "14:24")
+    draw_text_left(d, cx - s * 0.300, s * 0.8375, s, s * 0.0100, GREY, "UTC+2", 0.10)
 
     # Garmin wordmark: bitmap in normal mode, glyph-font wordmark in stealth
     wm_path = None if STEALTH else os.path.join(HERE, "..", "..", "garmin_wordmark_pale.png")
@@ -121,9 +121,9 @@ def main():
         tw = int(s * 0.24)
         wm = wm.resize((tw, max(1, int(tw * wm.height / wm.width))), Image.LANCZOS)
     if STEALTH:
-        draw_text_centered(d, cx, s * 0.895, s, s * 0.0085, MARK, 0.40, "GARMIN")
+        draw_text_centered(d, cx, s * 0.931, s, s * 0.0085, MARK, 0.40, "GARMIN")
     elif wm is not None:
-        img.paste(wm, (int(cx - wm.width / 2), int(s * 0.895 - wm.height / 2)), wm)
+        img.paste(wm, (int(cx - wm.width / 2), int(s * 0.931 - wm.height / 2)), wm)
     else:
         d.rectangle([cx - s * 0.09, s * 0.885, cx + s * 0.09, s * 0.885 + s * 0.018],
                     fill=WORDMARK)
