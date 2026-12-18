@@ -1,6 +1,6 @@
 # Privacy Policy — Stealth Core
 
-**Last updated:** 2025-01-01
+**Last updated:** 2026-12-18
 
 ## Overview
 
@@ -20,12 +20,10 @@ sunrise/sunset times) on the watch screen.
 
 ## Permissions
 
-The app requests the following Connect IQ permissions:
+The app requests the following Connect IQ permission:
 
 - **ComplicationSubscriber** — to read complication data (heart rate, steps,
-  battery, sunrise/sunset, etc.) for display on the watch face.
-- **Positioning** — to display altitude as an optional complication. Position data
-  is read locally and never transmitted.
+  battery, sunrise/sunset, altitude, etc.) for display on the watch face.
 
 ## Settings
 
