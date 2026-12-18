@@ -1,10 +1,13 @@
 # Stealth Core
 
-A Garmin Connect IQ (Monkey C) digital watch face for the fēnix 8 family with
-a dot-matrix LCD look. AMOLED (416/454 px) and Solar MIP
-(260/280 px, 64 colours) builds use the same layout; `manifest.xml` targets
-`fenix843mm`, `fenix847mm`, `fenix8pro47mm`, `fenix8solar47mm` and
-`fenix8solar51mm` with `minApiLevel 5.1.0`.
+A Garmin Connect IQ (Monkey C) digital watch face for the fēnix 8, fēnix 9
+and Enduro 3 families with a dot-matrix LCD look. AMOLED (416/454/466 px) and
+Solar MIP (260/280 px, 64 colours) builds use the same layout, scaled from the
+screen width; `manifest.xml` targets `enduro3`, `fenix843mm`, `fenix847mm`,
+`fenix8pro47mm`, `fenix8solar47mm`, `fenix8solar51mm`, `fenix943mm`,
+`fenix947mm`, `fenix9pro43mm`, `fenix9pro47mm`, `fenix9pro51mm`,
+`fenix9prosolar47mm` and `fenix9prosolar51mm` with `minApiLevel 5.1.0`.
+The app version is set by `version` in `manifest.xml`.
 
 ![454 px mockup](mockups/mockup_fenix8_454.png)
 ![260 px Solar mockup](mockups/mockup_solar_260.png)
@@ -70,6 +73,19 @@ pale grey, stealth red and stealth green.
 ```sh
 monkeydo build/stealth-core-fenix847mm.prg fenix847mm
 ```
+
+Package the signed store upload (one release `.iq` with every manifest
+product, named after the manifest version) with:
+
+```sh
+./build.sh --iq
+```
+
+Keep the same developer key for every release: an app signed with another key
+cannot be published as an update.
+
+Regenerate the launcher icon (dot-matrix time only, no wordmark) with
+`python tools/render_icon.py`.
 
 Regenerate the offline mockups after editing `tools/render_mockup.py`:
 
