@@ -19,19 +19,38 @@ import Toybox.System;
 import Toybox.Math;
 import Toybox.ActivityMonitor;
 import Toybox.Complications;
-import Toybox.Timer;
 import Toybox.Time;
 import Toybox.Lang;
 
 class SuuntoCoreApp extends Application.AppBase {
 
+    private var _view = null;
+
     function initialize() {
         AppBase.initialize();
+        _view = new SuuntoCoreView();
+    }
+
+    function onStart(state as Dictionary?) as Void {
+        if (_view != null) {
+            _view.onSettingsChanged();
+        }
+    }
+
+    // Phone-side settings changed: forward to the face so it re-reads the
+    // properties once and marks its cache dirty.
+    function onSettingsChanged() as Void {
+        if (_view != null) {
+            _view.onSettingsChanged();
+        }
     }
 
     function getInitialView() as [Views] or [Views, InputDelegates] {
         // Tap on the face opens the on-watch settings menu.
-        return [new SuuntoCoreView(), new FaceTapDelegate()];
+        if (_view == null) {
+            _view = new SuuntoCoreView();
+        }
+        return [_view, new FaceTapDelegate()];
     }
 
     // On-watch settings UI (Menu2-based); also used by the system
@@ -72,7 +91,7 @@ class SuuntoCoreView extends WatchUi.WatchFace {
     const BG_COLOR    = 0x0D0F0D;  // near-black background
     const DIGIT_COLOR = 0xD8DDD0;  // pale grey-green digits
     const MARK_COLOR  = 0xD6DAD2;  // near-white marker / ticks
-    const GREY_COLOR  = 0x929890;  // muted grey (complication labels)
+    const GREY_COLOR  = 0xA8AEA5;  // lighter grey (complication labels)
     // Stealth palettes: pure saturated red/green so both themes read
     // clearly on the MIP display.
     const RED_COLOR   = 0xFF0000;  // bright red
@@ -81,19 +100,34 @@ class SuuntoCoreView extends WatchUi.WatchFace {
     // Layout fractions of screen width S
     const DATE_BAND_Y0 = 0.194;
     const DATE_BAND_Y1 = 0.294;
-    const COMP_VAL_Y   = 0.700;   // optical centre of comp values (below labels)
-    const COMP_LAB_Y   = 0.632;   // optical centre of comp labels (above values)
-    const TZ_VAL_Y     = 0.8015;
+    const COMP_VAL_Y   = 0.740;   // optical centre of comp values (below labels)
+    const COMP_LAB_Y   = 0.650;   // optical centre of comp labels (above values)
+    // Labels use a larger, slightly over-painted glyph cell so they hold
+    // their own next to the big time; grow = extra cell fraction per edge.
+    const COMP_LAB_CELL = 0.0100;
+    const COMP_LAB_GROW = 0.10;
+    const TZ_VAL_Y     = 0.8375;
 
     private var _glyphs as GlyphData;
-    private var _timer as Timer.Timer;
     private var _dateId as Complications.Id;
-    private var _slotIds as Array<String>;
+    private var _slotIds as Array<Number>;
+    private var _compIds as Array = [];
     private var _subbed as Array<Complications.Id>;
     private var _slotKey as String = "";
     private var _lastMinute as Number = -1;
-    private var _theme;
+    private var _theme = 0;
+    private var _tzOffset as Number = 2;
     private var _lastCompUpdate as Number = 0;
+    // Full-screen cache of the latest minute.  onUpdate() only blits this
+    // instead of rebuilding the face from scratch.
+    private var _cache as Graphics.BufferedBitmapReference or Null;
+    private var _cacheDirty = true;
+    private var _cacheMinute as Number = -1;
+    private var _cacheTheme = -1;
+    private var _cacheUsingPalette = false;
+    // Large-time glyph bitmaps, keyed by glyph, cell size, colour and
+    // sub-pixel origin.  Built on first use and reused every minute.
+    private var _timeGlyphs as Dictionary = {};
     // High power mode = screen at full brightness after a gesture / returning
     // to the face. HR is only refreshed while this is true (saves power).
     private var _highPower = true;
@@ -108,15 +142,15 @@ class SuuntoCoreView extends WatchUi.WatchFace {
         WatchFace.initialize();
         _glyphs = new GlyphData();
         _dateId = new Complications.Id(Complications.COMPLICATION_TYPE_WEEKDAY_MONTHDAY);
-        _slotIds = ["alt", "bar", "stp", "hr", "tz"];
+        _slotIds = [SLOT_ALT, SLOT_BAR, SLOT_STP, SLOT_HR, SLOT_TZ];
         _subbed = [];
-        _timer = new Timer.Timer();
     }
 
     function onLayout(dc as Dc) as Void {
         Complications.subscribeToUpdates(_dateId);
         Complications.registerComplicationChangeCallback(method(:onComplicationChange));
         syncSlots();
+        buildCache(dc.getWidth(), dc.getHeight());
     }
 
     function onShow() as Void {
@@ -124,34 +158,26 @@ class SuuntoCoreView extends WatchUi.WatchFace {
         if (_hrId == null) {
             _hrId = new Complications.Id(Complications.COMPLICATION_TYPE_HEART_RATE);
         }
-        _timer.start(method(:onTimer), 1000, true);
         WatchUi.requestUpdate();
     }
 
     function onHide() as Void {
-        _timer.stop();
     }
 
     // System drops to low power after ~10s without a gesture: stop live HR
     // refreshes; the last value stays on screen until the next gesture.
+    // The system's once-a-second / once-a-minute onUpdate calls drive the
+    // face, so no app-level Timer is needed.
     function onEnterSleep() as Void {
         _highPower = false;
-        _timer.stop();
+        _cacheDirty = true;
     }
 
     // Gesture / wake: back to full brightness, refresh HR immediately.
     function onExitSleep() as Void {
         _highPower = true;
-        _timer.start(method(:onTimer), 1000, true);
+        _cacheDirty = true;
         WatchUi.requestUpdate();
-    }
-
-    // 1 Hz tick: repaint only when the minute actually changes.
-    function onTimer() as Void {
-        var ct = System.getClockTime();
-        if (ct.min != _lastMinute) {
-            WatchUi.requestUpdate();
-        }
     }
 
     // Complication changed - throttle redraws so a live heart-rate feed can't
@@ -165,26 +191,48 @@ class SuuntoCoreView extends WatchUi.WatchFace {
         var now = ct.hour * 3600 + ct.min * 60 + ct.sec;
         if ((now - _lastCompUpdate >= 10) || (now < _lastCompUpdate)) {
             _lastCompUpdate = now;
+            _cacheDirty = true;
             WatchUi.requestUpdate();
         }
     }
 
     // ---------------------------------------------------------------- settings
 
-    // Re-read the five slot settings; re-subscribe complications when changed.
+    // Settings are read once here (at start, on phone changes and after an
+    // on-watch menu choice) - never from onUpdate.
+    function onSettingsChanged() as Void {
+        var a = slotIdFromNum(propNumRange("slot1", 2, 1, 20), SLOT_STP);
+        var b = slotIdFromNum(propNumRange("slot2", 3, 1, 20), SLOT_ALT);
+        var c = slotIdFromNum(propNumRange("slot3", 10, 1, 20), SLOT_SUN);
+        var d = slotIdFromNum(propNumRange("slot4", 16, 1, 20), SLOT_INT);
+        var e = slotIdFromNum(propNumRange("slot5", 19, 1, 20), SLOT_TZ);
+        _slotIds = [a, b, c, d, e];
+        _tzOffset = propNumRange("tzOffset", 2, -12, 14);
+        _theme = propNumRange("stealth", 0, 0, 2);
+        _slotKey = "";
+        _cacheDirty = true;
+        syncSlots();
+        WatchUi.requestUpdate();
+    }
+
+    // Re-subscribe complications when the (already cached) slot settings change.
     function syncSlots() as Void {
-        var a = slotIdFromNum(propNumRange("slot1", 2, 1, 20), "stp");
-        var b = slotIdFromNum(propNumRange("slot2", 3, 1, 20), "alt");
-        var c = slotIdFromNum(propNumRange("slot3", 10, 1, 20), "sun");
-        var d = slotIdFromNum(propNumRange("slot4", 16, 1, 20), "int");
-        var e = slotIdFromNum(propNumRange("slot5", 19, 1, 20), "tz");
-        var key = a + "," + b + "," + c + "," + d + "," + e +
-                  "," + intToStr(propNumRange("tzOffset", 2, -12, 14));
+        if (_compIds.size() == 0) {
+            _compIds = buildCompIds();
+        }
+        var a = _slotIds[0];
+        var b = _slotIds[1];
+        var c = _slotIds[2];
+        var d = _slotIds[3];
+        var e = _slotIds[4];
+        var key = a.toString() + "," + b.toString() + "," + c.toString() +
+                  "," + d.toString() + "," + e.toString() +
+                  "," + intToStr(_tzOffset);
         if (key == _slotKey) {
             return;
         }
         _slotKey = key;
-        _slotIds = [a, b, c, d, e];
+        _cacheDirty = true;
 
         for (var j = 0; j < _subbed.size(); j++) {
             Complications.unsubscribeFromUpdates(_subbed[j]);
@@ -202,15 +250,15 @@ class SuuntoCoreView extends WatchUi.WatchFace {
         var hasSun = false;
         var hasSet = false;
         for (var k = 0; k < 5; k++) {
-            if (_slotIds[k].equals("sun")) {
+            if (_slotIds[k] == SLOT_SUN) {
                 hasSun = true;
             }
-            if (_slotIds[k].equals("set")) {
+            if (_slotIds[k] == SLOT_SET) {
                 hasSet = true;
             }
         }
         if (hasSun and !hasSet) {
-            var cid2 = slotCompId("set");
+            var cid2 = slotCompId(SLOT_SET);
             if (cid2 != null) {
                 Complications.subscribeToUpdates(cid2 as Complications.Id);
                 _subbed.add(cid2 as Complications.Id);
@@ -218,70 +266,34 @@ class SuuntoCoreView extends WatchUi.WatchFace {
         }
     }
 
-    // Slot id -> complication type id, or null for "off" / "tz".
-    function slotCompId(id as String) as Complications.Id or Null {
-        if (id.equals("hr")) {
-            return new Complications.Id(Complications.COMPLICATION_TYPE_HEART_RATE);
-        } else if (id.equals("stp")) {
-            return new Complications.Id(Complications.COMPLICATION_TYPE_STEPS);
-        } else if (id.equals("alt")) {
-            return new Complications.Id(Complications.COMPLICATION_TYPE_ALTITUDE);
-        } else if (id.equals("bar")) {
-            return new Complications.Id(Complications.COMPLICATION_TYPE_SEA_LEVEL_PRESSURE);
-        } else if (id.equals("tmp")) {
-            return new Complications.Id(Complications.COMPLICATION_TYPE_CURRENT_TEMPERATURE);
-        } else if (id.equals("wx")) {
-            return new Complications.Id(Complications.COMPLICATION_TYPE_CURRENT_WEATHER);
-        } else if (id.equals("bat")) {
-            return new Complications.Id(Complications.COMPLICATION_TYPE_BATTERY);
-        } else if (id.equals("cal")) {
-            return new Complications.Id(Complications.COMPLICATION_TYPE_CALORIES);
-        } else if (id.equals("evt")) {
-            return new Complications.Id(Complications.COMPLICATION_TYPE_CALENDAR_EVENTS);
-        } else if (id.equals("sun")) {
-            return new Complications.Id(Complications.COMPLICATION_TYPE_SUNRISE);
-        } else if (id.equals("set")) {
-            return new Complications.Id(Complications.COMPLICATION_TYPE_SUNSET);
-        } else if (id.equals("str")) {
-            return new Complications.Id(Complications.COMPLICATION_TYPE_STRESS);
-        } else if (id.equals("bb")) {
-            return new Complications.Id(Complications.COMPLICATION_TYPE_BODY_BATTERY);
-        } else if (id.equals("slp")) {
-            return new Complications.Id(Complications.COMPLICATION_TYPE_SLEEP_SCORE);
-        } else if (id.equals("spo2")) {
-            return new Complications.Id(Complications.COMPLICATION_TYPE_PULSE_OX);
-        } else if (id.equals("int")) {
-            return new Complications.Id(Complications.COMPLICATION_TYPE_INTENSITY_MINUTES);
-        } else if (id.equals("flr")) {
-            return new Complications.Id(Complications.COMPLICATION_TYPE_FLOORS_CLIMBED);
-        } else if (id.equals("ntf")) {
-            return new Complications.Id(Complications.COMPLICATION_TYPE_NOTIFICATION_COUNT);
+    // Slot number -> cached complication id, or null for off/tz.
+    function slotCompId(id as Number) as Complications.Id or Null {
+        if (id < 1 or id >= _compIds.size()) {
+            return null;
         }
-        return null;
+        return _compIds[id];
     }
 
-    function slotLabel(id as String) as String {
-        if (id.equals("hr"))  { return "HR"; }
-        if (id.equals("stp")) { return "STEPS"; }
-        if (id.equals("alt")) { return "ALT"; }
-        if (id.equals("bar")) { return "BARO"; }
-        if (id.equals("tmp")) { return "TEMP"; }
-        if (id.equals("wx"))  { return "WX"; }
-        if (id.equals("bat")) { return "BAT"; }
-        if (id.equals("cal")) { return "CAL"; }
-        if (id.equals("evt")) { return "EVT"; }
-        if (id.equals("sun")) { return "SUN"; }
-        if (id.equals("set")) { return "SET"; }
-        if (id.equals("str")) { return "STRS"; }
-        if (id.equals("bb"))  { return "BBAT"; }
-        if (id.equals("slp")) { return "SLP"; }
-        if (id.equals("spo2")){ return "SPO2"; }
-        if (id.equals("int")) { return "INT"; }
-        if (id.equals("flr")) { return "FLR"; }
-        if (id.equals("ntf")) { return "NTF"; }
-        if (id.equals("tz"))  { return "TZ"; }
-        if (id.equals("off")) { return "OFF"; }
-        return "--";
+    // Build every complication id once; the array is indexed by slot number.
+    function buildCompIds() as Array {
+        var ids = [];
+        for (var i = 0; i < SLOT_COMP_TYPES.size(); i++) {
+            ids.add(null);
+        }
+        for (var i = 1; i < SLOT_COMP_TYPES.size(); i++) {
+            var t = SLOT_COMP_TYPES[i];
+            if (t != null) {
+                ids[i] = new Complications.Id(t);
+            }
+        }
+        return ids;
+    }
+
+    function slotLabel(id as Number) as String {
+        if (id < 1 or id > SLOT_OFF) {
+            return "--";
+        }
+        return SLOT_SHORT_LABELS[id];
     }
 
     // ------------------------------------------------------------- complication
@@ -388,21 +400,24 @@ class SuuntoCoreView extends WatchUi.WatchFace {
     // Draw str centred on xc, cap-height block vertically centred on cy.
     function drawGlyphsCentered(dc as Dc, xc, cy, str as String,
                                 baseCell, maxFrac, s,
-                                color) as Void {
+                                color, grow) as Void {
         var cell = cellFor(str, baseCell, maxFrac, s);
         var total = glyphCells(str) * cell;
         var x = xc - total / 2;
         var ytop = cy - 4.5 * cell;   // cap rows are grid rows 1..7
-        drawGlyphsLeft(dc, x, ytop, str, cell, color);
+        drawGlyphsLeft(dc, x, ytop, str, cell, color, grow);
     }
 
-    // Draw str starting at left x with the window top at ytop.
+    // Draw str starting at left x with the window top at ytop.  `grow` (a
+    // fraction of the cell) makes every lit cell larger than the pitch so
+    // the glyph strokes become heavier.
     function drawGlyphsLeft(dc as Dc, x, ytop, str as String,
-                            cell, color) as Void {
+                            cell, color, grow) as Void {
         if (str == null) {
             return;
         }
         dc.setColor(color, BG_COLOR);
+        var e = cell * grow;
         var cx = x;
         for (var i = 0; i < str.length(); i++) {
             var ch = str.substring(i, i + 1);
@@ -419,12 +434,77 @@ class SuuntoCoreView extends WatchUi.WatchFace {
                 }
                 for (var c = 0; c < w; c++) {
                     if ((mask & (1 << c)) != 0) {
-                        dc.fillRectangle(cx + c * cell, ytop + r * cell, cell, cell);
+                        dc.fillRectangle(cx + c * cell - e, ytop + r * cell - e,
+                                         cell + 2 * e, cell + 2 * e);
                     }
                 }
             }
             cx = cx + (w + 1) * cell;
         }
+    }
+
+    // ------------------------------------------------------------------ cache
+
+    function buildCache(w as Number, h as Number) as Void {
+        // MIP: the face only ever uses these six flat colours, so one small
+        // palette covers every theme.  AMOLED: a full-colour cache is within
+        // the device's memory budget, so use it and keep the exact artwork
+        // colours; if it does not fit, fall back to the smaller palette cache.
+        var palette = [BG_COLOR, DIGIT_COLOR, MARK_COLOR, GREY_COLOR,
+                       RED_COLOR, GREEN_COLOR];
+        _cache = null;
+        _cacheUsingPalette = false;
+        if (w > 280) {
+            try {
+                _cache = Graphics.createBufferedBitmap({
+                    :width => w,
+                    :height => h
+                });
+            } catch (ex instanceof Lang.Exception) {
+                _cache = null;
+            }
+        }
+        if (_cache == null) {
+            _cacheUsingPalette = true;
+            try {
+                _cache = Graphics.createBufferedBitmap({
+                    :width => w,
+                    :height => h,
+                    :palette => palette
+                });
+            } catch (ex instanceof Lang.Exception) {
+                _cache = null;
+            }
+        } else {
+        }
+        _cacheDirty = true;
+        _cacheMinute = -1;
+        _cacheTheme = -1;
+    }
+
+    function rebuildCache(ct) as Void {
+        _cacheDirty = false;
+        _cacheMinute = ct.min;
+        _cacheTheme = _theme;
+        if (_cache == null) {
+            return;
+        }
+        var bmp = _cache.get() as Graphics.BufferedBitmap;
+        if (bmp == null) {
+            return;
+        }
+        var dc = bmp.getDc();
+        var w = dc.getWidth();
+        var s = w;
+        var cx = w / 2;
+        dc.setColor(BG_COLOR, BG_COLOR);
+        dc.clear();
+        refreshSunNext();
+        drawMarkers(dc, cx, s);
+        drawDate(dc, cx, s);
+        drawTime(dc, cx, s);
+        drawCompRow(dc, cx, s);
+        drawTzRow(dc, cx, s);
     }
 
     // ------------------------------------------------------------------- draw
@@ -434,22 +514,34 @@ class SuuntoCoreView extends WatchUi.WatchFace {
         var h = dc.getHeight();
         var s = w;          // square face: width drives the layout
         var cx = w / 2;
-        var cy = h / 2;
 
-        dc.setColor(BG_COLOR, BG_COLOR);
-        dc.clear();
-
-        syncSlots();
-        _theme = propNumRange("stealth", 0, 0, 2);
-        refreshSunNext();
-
-        drawMarkers(dc, cx, s);
-        drawDate(dc, cx, s);
-        drawTime(dc, cx, s);
-        drawCompRow(dc, cx, s);
-        drawTzRow(dc, cx, s);
-
-        _lastMinute = System.getClockTime().min;
+        if (_cache == null) {
+            buildCache(w, h);
+        }
+        var ct = System.getClockTime();
+        if (ct.min != _cacheMinute) {
+            _cacheDirty = true;
+        }
+        if (_cache != null) {
+            if (_cacheDirty) {
+                rebuildCache(ct);
+            }
+            dc.drawBitmap(0, 0, _cache);
+        } else {
+            // No cache memory available: fall back to the old full redraw.
+            dc.setColor(BG_COLOR, BG_COLOR);
+            dc.clear();
+            refreshSunNext();
+            drawMarkers(dc, cx, s);
+            drawDate(dc, cx, s);
+            drawTime(dc, cx, s);
+            drawCompRow(dc, cx, s);
+            drawTzRow(dc, cx, s);
+            _cacheDirty = false;
+            _cacheMinute = ct.min;
+            _cacheTheme = _theme;
+        }
+        _lastMinute = ct.min;
     }
 
     // Light triangle at 12 o'clock + ticks at 3 and 9 o'clock.
@@ -475,37 +567,131 @@ class SuuntoCoreView extends WatchUi.WatchFace {
     function drawDate(dc as Dc, cx, s) as Void {
         var txt = compValue(_dateId);
         drawGlyphsCentered(dc, cx, s * (DATE_BAND_Y0 + DATE_BAND_Y1) / 2, txt,
-                           s * 0.0145, 0.84, s, colPrimary());
+                           s * 0.0145, 0.84, s, colPrimary(), 0);
     }
 
-    // Big dot-matrix HH:MM in the middle band.
+    // Big dot-matrix HH:MM in the middle band.  Each glyph is pre-rendered
+    // once into a small bitmap and then blitted, instead of issuing hundreds
+    // of fillRectangle calls every time the cache is rebuilt.
     function drawTime(dc as Dc, cx, s) as Void {
         var ct = System.getClockTime();
         var txt = pad2(ct.hour) + ":" + pad2(ct.min);
         var cell = s * 0.033;
         var maxc = 0.90 * s / glyphCells(txt);
         if (maxc < cell) { cell = maxc; }
-        drawGlyphsCentered(dc, cx, s * 0.456, txt, cell, 1.0, s, colPrimary());
+        drawTimeGlyphs(dc, cx, s * 0.456, txt, cell, 1.0, s, colPrimary());
+    }
+
+    function drawTimeGlyphs(dc as Dc, xc, cy, str as String,
+                            baseCell, maxFrac, s, color) as Void {
+        if (str == null) {
+            return;
+        }
+        var cell = cellFor(str, baseCell, maxFrac, s);
+        var total = glyphCells(str) * cell;
+        var x = xc - total / 2;
+        var ytop = cy - 4.5 * cell;
+        var cx = x;
+        for (var i = 0; i < str.length(); i++) {
+            var ch = str.substring(i, i + 1);
+            var g = _glyphs.glyph(ch);
+            if (g == null) {
+                cx = cx + 3 * cell;
+                continue;
+            }
+            var w = g[0] as Number;
+            drawTimeGlyph(dc, ch, g, cx, ytop, cell, color);
+            cx = cx + (w + 1) * cell;
+        }
+    }
+
+    // Blit the cached glyph bitmap for one character.  The bitmap is created
+    // the first time this (glyph, cell size, colour, sub-pixel origin) is
+    // needed; the bitmaps are tiny (2-colour palette) so all of them stay
+    // well inside the device budget.
+    function drawTimeGlyph(dc as Dc, ch as String, g, x, ytop, cell, color) as Void {
+        var fx = x - Math.floor(x);
+        var fy = ytop - Math.floor(ytop);
+        var key = ch + ":" + color.toString() + ":" + cell.toString() +
+                  ":" + fx.toString() + ":" + fy.toString();
+        var entry = _timeGlyphs[key];
+        if (entry == null) {
+            entry = makeTimeGlyph(g, cell, color, fx, fy);
+            if (entry != null) {
+                _timeGlyphs[key] = entry;
+            }
+        }
+        if (entry != null) {
+            dc.drawBitmap(Math.floor(x), Math.floor(ytop), entry);
+        }
+    }
+
+    function makeTimeGlyph(g, cell, color, fx, fy) {
+        var w = g[0] as Number;
+        var bw = Math.ceil(w * cell + fx) + 1;
+        var bh = Math.ceil(10 * cell + fy) + 1;
+        if (bw < 1) { bw = 1; }
+        if (bh < 1) { bh = 1; }
+        var bmp = null;
+        try {
+            if (_cacheUsingPalette) {
+                bmp = Graphics.createBufferedBitmap({
+                    :width => bw,
+                    :height => bh,
+                    :palette => [BG_COLOR, color]
+                });
+            } else {
+                bmp = Graphics.createBufferedBitmap({
+                    :width => bw,
+                    :height => bh
+                });
+            }
+        } catch (ex instanceof Lang.Exception) {
+            return null;
+        }
+        if (bmp == null) {
+            return null;
+        }
+        var gd = bmp.get() as Graphics.BufferedBitmap;
+        if (gd == null) {
+            return null;
+        }
+        var d = gd.getDc();
+        d.setColor(BG_COLOR, BG_COLOR);
+        d.clear();
+        d.setColor(color, BG_COLOR);
+        for (var r = 0; r < 10; r++) {
+            var mask = g[1 + r] as Number;
+            if (mask == 0) {
+                continue;
+            }
+            for (var c = 0; c < w; c++) {
+                if ((mask & (1 << c)) != 0) {
+                    d.fillRectangle(fx + c * cell, fy + r * cell, cell, cell);
+                }
+            }
+        }
+        return bmp;
     }
 
     // Four configurable complications: value over label.
     // Pretty-print a complication value: whole numbers for fractional values,
     // HH:MM for sunrise/sunset seconds-since-midnight values, and the "k"
     // abbreviation for every numeric value above 999 (10329 -> "10.3k").
-    function fmtCompVal(id as String, s as String) as String {
+    function fmtCompVal(id as Number, s as String) as String {
         if (s == null) {
             return "--";
         }
         // Sun times that already arrive as "HH:MM" pass through untouched.
-        if ((id.equals("sun") || id.equals("set")) && containsColon(s)) {
+        if ((id == SLOT_SUN or id == SLOT_SET) and containsColon(s)) {
             return s;
         }
-        var allowUnits = !(id.equals("wx") || id.equals("sun") || id.equals("set"));
+        var allowUnits = !(id == SLOT_WX or id == SLOT_SUN or id == SLOT_SET);
         var n = parseNumberText(s, allowUnits);
         if (n == null) {
             return s;
         }
-        if (id.equals("sun") || id.equals("set")) {
+        if (id == SLOT_SUN or id == SLOT_SET) {
             if (n >= 1000) {
                 var secs = n % 86400;
                 if (secs < 0) {
@@ -678,8 +864,8 @@ class SuuntoCoreView extends WatchUi.WatchFace {
     // Display value for a slot: format the raw complication value through the
     // shared formatter (which handles Number, String and custom value objects
     // identically and applies the k abbreviation to any value above 999).
-    function slotValue(id as String, cid as Complications.Id) as String {
-        if (id.equals("stp")) {
+    function slotValue(id as Number, cid as Complications.Id) as String {
+        if (id == SLOT_STP) {
             // Steps come from the ActivityMonitor directly when possible:
             // it is always a clean Number, immune to locale-formatted
             // complication strings.
@@ -706,9 +892,9 @@ class SuuntoCoreView extends WatchUi.WatchFace {
     }
 
     // Numeric count values from ActivityMonitor for common large-value slots.
-    function activityCount(id as String) as Number or Null {
-        if (!(id.equals("stp") or id.equals("cal") or
-              id.equals("flr") or id.equals("int"))) {
+    function activityCount(id as Number) as Number or Null {
+        if (!(id == SLOT_STP or id == SLOT_CAL or
+              id == SLOT_FLR or id == SLOT_INT)) {
             return null;
         }
         try {
@@ -716,22 +902,22 @@ class SuuntoCoreView extends WatchUi.WatchFace {
             if (info == null) {
                 return null;
             }
-            if (id.equals("stp")) {
+            if (id == SLOT_STP) {
                 var s = info.steps;
                 if (s != null) {
                     return s as Number;
                 }
-            } else if (id.equals("cal")) {
+            } else if (id == SLOT_CAL) {
                 var c = info.calories;
                 if (c != null) {
                     return c as Number;
                 }
-            } else if (id.equals("flr")) {
+            } else if (id == SLOT_FLR) {
                 var f = info.floorsClimbed;
                 if (f != null) {
                     return f as Number;
                 }
-            } else if (id.equals("int")) {
+            } else if (id == SLOT_INT) {
                 var am = info.activeMinutesWeek;
                 if (am != null) {
                     return am.total;
@@ -748,7 +934,7 @@ class SuuntoCoreView extends WatchUi.WatchFace {
     // Seconds since midnight for a sun complication value, or null when the
     // value is missing/unparsable. Accepts the numeric seconds-since-midnight
     // the complication reports as well as a plain "HH:MM" string.
-    function sunSecs(id as String) as Number or Null {
+    function sunSecs(id as Number) as Number or Null {
         var cid = slotCompId(id);
         if (cid == null) {
             return null;
@@ -787,8 +973,8 @@ class SuuntoCoreView extends WatchUi.WatchFace {
     function refreshSunNext() as Void {
         _sunNextLab = "SUN";
         _sunNextVal = "--";
-        var sunS = sunSecs("sun");
-        var setS = sunSecs("set");
+        var sunS = sunSecs(SLOT_SUN);
+        var setS = sunSecs(SLOT_SET);
         if (sunS == null and setS == null) {
             return;
         }
@@ -820,27 +1006,29 @@ class SuuntoCoreView extends WatchUi.WatchFace {
             var id = _slotIds[i];
             var val = "--";
             var lab = slotLabel(id);
-            if (id.equals("tz")) {
-                val = tzTimeString(propNumRange("tzOffset", 2, -12, 14));
-            } else if (id.equals("sun")) {
+            if (id == SLOT_TZ) {
+                val = tzTimeString(_tzOffset);
+            } else if (id == SLOT_SUN) {
                 lab = _sunNextLab;
                 val = _sunNextVal;
-            } else if (!id.equals("off")) {
+            } else if (id != SLOT_OFF) {
                 var cid = slotCompId(id);
                 if (cid != null) {
-                    if (id.equals("hr") and _hrCache != null and !_highPower) {
+                    if (id == SLOT_HR and _hrCache != null and !_highPower) {
                         val = _hrCache;
                     } else {
                         val = slotValue(id, cid);
-                        if (id.equals("hr")) {
+                        if (id == SLOT_HR) {
                             _hrCache = val;
                         }
                     }
                 }
             }
-            drawGlyphsCentered(dc, xs[i], s * COMP_VAL_Y, val, s * 0.0085, 0.16, s, colPrimary());
+            drawGlyphsCentered(dc, xs[i], s * COMP_VAL_Y, val, s * 0.0085,
+                               0.16, s, colPrimary(), 0);
             drawGlyphsCentered(dc, xs[i], s * COMP_LAB_Y, lab,
-                               s * 0.0080, 0.15, s, colSecondary());
+                               s * COMP_LAB_CELL, 0.16, s, colSecondary(),
+                               COMP_LAB_GROW);
         }
     }
 
@@ -848,25 +1036,27 @@ class SuuntoCoreView extends WatchUi.WatchFace {
     // by default, any other complication selectable in settings).
     function drawTzRow(dc as Dc, cx, s) as Void {
         var id = _slotIds[4];
-        var off = propNumRange("tzOffset", 2, -12, 14);
+        var off = _tzOffset;
         var lab = "TZ";
         var val = "--";
-        if (id.equals("tz")) {
+        if (id == SLOT_TZ) {
             lab = tzLabelStr(off);
             val = tzTimeString(off);
-        } else if (id.equals("sun")) {
+        } else if (id == SLOT_SUN) {
             lab = _sunNextLab;
             val = _sunNextVal;
-        } else if (!id.equals("off")) {
+        } else if (id != SLOT_OFF) {
             lab = slotLabel(id);
             var cid = slotCompId(id);
             if (cid != null) {
                 val = slotValue(id, cid);
             }
         }
-        var labCell = s * 0.0080;
-        drawGlyphsLeft(dc, cx - s * 0.30, s * TZ_VAL_Y - 4.5 * labCell, lab, labCell, colSecondary());
-        drawGlyphsCentered(dc, cx + s * 0.05, s * TZ_VAL_Y, val, s * 0.013, 0.55, s, colPrimary());
+        var labCell = s * COMP_LAB_CELL;
+        drawGlyphsLeft(dc, cx - s * 0.30, s * TZ_VAL_Y - 4.5 * labCell, lab,
+                       labCell, colSecondary(), COMP_LAB_GROW);
+        drawGlyphsCentered(dc, cx + s * 0.05, s * TZ_VAL_Y, val,
+                           s * COMP_LAB_CELL, 0.55, s, colPrimary(), 0);
     }
 
     // Stealth palette helpers: theme 1 = all-red, theme 2 = all-green.

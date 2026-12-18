@@ -12,19 +12,72 @@ import Toybox.Application;
 import Toybox.WatchUi;
 import Toybox.Lang;
 import Toybox.Math;
+import Toybox.Complications;
 
-// Slot ids in menu order; matches the list entries in properties.xml.
-// ids 1..19 map to SLOT_IDS[n-1]; 20 = off. 0 is reserved as "never set"
-// so values written by older buggy builds are treated as unset.
-const SLOT_IDS = ["hr", "stp", "alt", "bar", "tmp", "wx", "bat",
-                  "cal", "evt", "sun", "set", "str", "bb", "slp", "spo2",
-                  "int", "flr", "ntf", "tz"];
+// Slot ids are numbers and match the stored property values exactly:
+// 1..19 in menu order, 20 = off. 0 is reserved as "never set".
+const SLOT_HR = 1;
+const SLOT_STP = 2;
+const SLOT_ALT = 3;
+const SLOT_BAR = 4;
+const SLOT_TMP = 5;
+const SLOT_WX = 6;
+const SLOT_BAT = 7;
+const SLOT_CAL = 8;
+const SLOT_EVT = 9;
+const SLOT_SUN = 10;
+const SLOT_SET = 11;
+const SLOT_STR = 12;
+const SLOT_BB = 13;
+const SLOT_SLP = 14;
+const SLOT_SPO2 = 15;
+const SLOT_INT = 16;
+const SLOT_FLR = 17;
+const SLOT_NTF = 18;
+const SLOT_TZ = 19;
+const SLOT_OFF = 20;
+
+// Stored slot numbers in menu order (index = value - 1).
+const SLOT_IDS = [SLOT_HR, SLOT_STP, SLOT_ALT, SLOT_BAR, SLOT_TMP, SLOT_WX,
+                  SLOT_BAT, SLOT_CAL, SLOT_EVT, SLOT_SUN, SLOT_SET, SLOT_STR,
+                  SLOT_BB, SLOT_SLP, SLOT_SPO2, SLOT_INT, SLOT_FLR, SLOT_NTF,
+                  SLOT_TZ, SLOT_OFF];
 
 const SLOT_LABELS = ["Heart rate", "Steps", "Altitude", "Barometer",
                      "Temperature", "Weather", "Battery", "Calories", "Calendar",
                      "sunrise/sunset", "Sunset", "Stress", "Body Battery", "Sleep score",
                      "Pulse ox", "Intensity minutes", "Floors climbed", "Notifications",
                      "Second time zone"];
+
+// Short label shown on the face for each slot number (0 unused, 20 = off).
+const SLOT_SHORT_LABELS = ["--", "HR", "STEPS", "ALT", "BARO", "TEMP", "WX",
+                           "BAT", "CAL", "EVT", "SUN", "SET", "STRS", "BBAT",
+                           "SLP", "SPO2", "INT", "FLR", "NTF", "TZ", "OFF"];
+
+// Complication type for each slot number; null for tz/off.
+const SLOT_COMP_TYPES = [
+    null,
+    Complications.COMPLICATION_TYPE_HEART_RATE,
+    Complications.COMPLICATION_TYPE_STEPS,
+    Complications.COMPLICATION_TYPE_ALTITUDE,
+    Complications.COMPLICATION_TYPE_SEA_LEVEL_PRESSURE,
+    Complications.COMPLICATION_TYPE_CURRENT_TEMPERATURE,
+    Complications.COMPLICATION_TYPE_CURRENT_WEATHER,
+    Complications.COMPLICATION_TYPE_BATTERY,
+    Complications.COMPLICATION_TYPE_CALORIES,
+    Complications.COMPLICATION_TYPE_CALENDAR_EVENTS,
+    Complications.COMPLICATION_TYPE_SUNRISE,
+    Complications.COMPLICATION_TYPE_SUNSET,
+    Complications.COMPLICATION_TYPE_STRESS,
+    Complications.COMPLICATION_TYPE_BODY_BATTERY,
+    Complications.COMPLICATION_TYPE_SLEEP_SCORE,
+    Complications.COMPLICATION_TYPE_PULSE_OX,
+    Complications.COMPLICATION_TYPE_INTENSITY_MINUTES,
+    Complications.COMPLICATION_TYPE_FLOORS_CLIMBED,
+    Complications.COMPLICATION_TYPE_NOTIFICATION_COUNT,
+    null,
+    null
+];
 
 const THEME_LABELS = ["Normal (pale grey)", "Stealth red", "Stealth green"];
 
@@ -125,40 +178,22 @@ function intToStr(n as Number) as String {
     return digitChar(ones);
 }
 
-// Map a stored numeric slot id back to its string id.
-function slotIdFromNum(n as Number, fallback as String) as String {
-    // Explicit chain: indexing an array by a runtime Number can throw at
-    // runtime (float index), and stale stored values must never crash the face.
-    if (n == 20) { return "off"; }
-    if (n == 1) { return "hr"; }
-    if (n == 2) { return "stp"; }
-    if (n == 3) { return "alt"; }
-    if (n == 4) { return "bar"; }
-    if (n == 5) { return "tmp"; }
-    if (n == 6) { return "wx"; }
-    if (n == 7) { return "bat"; }
-    if (n == 8) { return "cal"; }
-    if (n == 9) { return "evt"; }
-    if (n == 10) { return "sun"; }
-    if (n == 11) { return "set"; }
-    if (n == 12) { return "str"; }
-    if (n == 13) { return "bb"; }
-    if (n == 14) { return "slp"; }
-    if (n == 15) { return "spo2"; }
-    if (n == 16) { return "int"; }
-    if (n == 17) { return "flr"; }
-    if (n == 18) { return "ntf"; }
-    if (n == 19) { return "tz"; }
-    return fallback;
+// Map a stored numeric slot id to its slot kind (array lookup, stale
+// values fall back safely).
+function slotIdFromNum(n as Number, fallback as Number) as Number {
+    if (n < 1 or n > SLOT_IDS.size()) {
+        return fallback;
+    }
+    return SLOT_IDS[n - 1];
 }
 
 function slotLabelForNum(n as Number) as String {
-    return slotLabelForId(slotIdFromNum(n, "off"));
+    return slotLabelForId(slotIdFromNum(n, SLOT_OFF));
 }
 
-function slotLabelForId(id as String) as String {
+function slotLabelForId(id as Number) as String {
     var idx = SLOT_IDS.indexOf(id);
-    if (idx < 0) {
+    if (idx < 0 or idx >= SLOT_LABELS.size()) {
         return "--";
     }
     return SLOT_LABELS[idx];
@@ -212,7 +247,7 @@ class SettingsMenu {
         var titles = titles();
         var menu = new WatchUi.Menu2({:title => titles[slot]});
         menu.addItem(new WatchUi.MenuItem("Off", null, 20, null));
-        for (var i = 0; i < SLOT_IDS.size(); i++) {
+        for (var i = 0; i < SLOT_LABELS.size(); i++) {
             menu.addItem(new WatchUi.MenuItem(SLOT_LABELS[i], null, i + 1, null));
         }
         return menu;
@@ -259,6 +294,8 @@ class SettingsMenu {
             Application.Properties.setValue(key, value);
         } catch (ex instanceof Lang.Exception) {
         }
+        // Let the face re-read the properties once and mark its cache dirty.
+        getApp().onSettingsChanged();
         WatchUi.switchToView(topMenu(), new SettingsTopDelegate(), WatchUi.SLIDE_RIGHT);
         WatchUi.requestUpdate();
     }
