@@ -8,7 +8,6 @@
 //   - a row of four user-configurable complications (value + label)
 //   - a second band below with a fifth slot, defaulted to a second
 //     time zone (UTC offset configurable in settings)
-//   - Garmin wordmark near the bottom
 //
 // All five slots are user configurable in the Connect IQ app settings;
 // the bottom slot doubles as the second time zone ("UTC+n" via settings).
@@ -23,8 +22,6 @@ import Toybox.Complications;
 import Toybox.Timer;
 import Toybox.Time;
 import Toybox.Lang;
-
-const DBG_ON = false;
 
 class SuuntoCoreApp extends Application.AppBase {
 
@@ -87,11 +84,8 @@ class SuuntoCoreView extends WatchUi.WatchFace {
     const COMP_VAL_Y   = 0.700;   // optical centre of comp values (below labels)
     const COMP_LAB_Y   = 0.632;   // optical centre of comp labels (above values)
     const TZ_VAL_Y     = 0.8015;
-    const WORDMARK_Y   = 0.895;
 
     private var _glyphs as GlyphData;
-    private var _wmSmall as WatchUi.BitmapResource or Null;
-    private var _wmLarge as WatchUi.BitmapResource or Null;
     private var _timer as Timer.Timer;
     private var _dateId as Complications.Id;
     private var _slotIds as Array<String>;
@@ -99,7 +93,6 @@ class SuuntoCoreView extends WatchUi.WatchFace {
     private var _slotKey as String = "";
     private var _lastMinute as Number = -1;
     private var _theme;
-    private var _dbgDone = false;
     private var _lastCompUpdate as Number = 0;
     // High power mode = screen at full brightness after a gesture / returning
     // to the face. HR is only refreshed while this is true (saves power).
@@ -436,60 +429,7 @@ class SuuntoCoreView extends WatchUi.WatchFace {
 
     // ------------------------------------------------------------------- draw
 
-    // TEMPORARY self-test: round-trip property writes/reads on first update,
-    // then restore the originals, and show the result in the debug overlay.
-    function selfTest() as Void {
-        var msg = "";
-        var orig = null;
-        try {
-            orig = Application.Properties.getValue("slot1");
-        } catch (ex instanceof Lang.Exception) {
-            msg = msg + "r1=ERR ";
-        }
-        var os = "nil";
-        if (orig != null) {
-            os = orig.toString();
-        }
-        var ok = "ok";
-        try {
-            Application.Properties.setValue("slot1", 7);
-            var rb = Application.Properties.getValue("slot1");
-            if (rb != 7) {
-                ok = "rb=" + rb.toString();
-            }
-        } catch (ex instanceof Lang.Exception) {
-            ok = "ERR";
-        }
-        var ok2 = "ok";
-        try {
-            Application.Properties.setValue("stealth", 2);
-            var rb2 = Application.Properties.getValue("stealth");
-            if (rb2 != 2) {
-                ok2 = "rb=" + rb2.toString();
-            }
-        } catch (ex instanceof Lang.Exception) {
-            ok2 = "ERR";
-        }
-        msg = msg + "s1=" + os + " w1=" + ok + " w2=" + ok2;
-        try {
-            if (orig != null) {
-                Application.Properties.setValue("slot1", orig);
-            }
-            Application.Properties.setValue("stealth", 0);
-            var rb3 = Application.Properties.getValue("slot1");
-            var rb4 = Application.Properties.getValue("stealth");
-            msg = msg + " res=" + rb3.toString() + "," + rb4.toString();
-        } catch (ex instanceof Lang.Exception) {
-            msg = msg + " res=ERR";
-        }
-        Dbg.set(msg);
-    }
-
     function onUpdate(dc as Dc) as Void {
-        if (DBG_ON && !_dbgDone) {
-            _dbgDone = true;
-            selfTest();
-        }
         var w = dc.getWidth();
         var h = dc.getHeight();
         var s = w;          // square face: width drives the layout
@@ -508,10 +448,6 @@ class SuuntoCoreView extends WatchUi.WatchFace {
         drawTime(dc, cx, s);
         drawCompRow(dc, cx, s);
         drawTzRow(dc, cx, s);
-        if (DBG_ON) {
-            drawDebug(dc, cx, s);
-        }
-
 
         _lastMinute = System.getClockTime().min;
     }
@@ -951,65 +887,4 @@ class SuuntoCoreView extends WatchUi.WatchFace {
         return GREY_COLOR;
     }
 
-    // TEMPORARY debug overlay: raw property values + last menu write.
-    function drawDebug(dc as Dc, cx, s) as Void {
-        var keys = ["slot1", "slot2", "slot3", "slot4", "slot5", "stealth", "tzOffset"];
-        var l1 = "";
-        var l2 = "";
-        for (var i = 0; i < keys.size(); i++) {
-            var v = "?";
-            try {
-                var got = Application.Properties.getValue(keys[i]);
-                if (got == null) {
-                    v = "nil";
-                } else if (got instanceof Lang.String) {
-                    v = got as String;
-                } else {
-                    v = Lang.format("$1$", [got as Number]);
-                }
-            } catch (ex instanceof Lang.Exception) {
-                v = "ERR";
-            }
-            if (i < 3) {
-                l1 = l1 + "s" + (i + 1).toString() + "=" + v + " ";
-            } else if (i < 5) {
-                l2 = l2 + "s" + (i + 1).toString() + "=" + v + " ";
-            } else {
-                l2 = l2 + "s" + (i + 1).toString() + "=" + v + " ";
-            }
-        }
-        var l3 = Dbg.msg;
-        if (l3.length() == 0) {
-            l3 = "no write yet";
-        }
-        var l4 = _slotIds[0] + "," + _slotIds[1] + "," + _slotIds[2] + "," + _slotIds[3] + "," + _slotIds[4];
-        var l5 = slotLabel(_slotIds[0]) + "," + slotLabel(_slotIds[1]) + "," + slotLabel(_slotIds[2]) + "," + slotLabel(_slotIds[3]);
-        var l6 = tzLabelStr(propNumRange("tzOffset", 2, -12, 14)) + " " + tzTimeString(propNumRange("tzOffset", 2, -12, 14));
-        dc.setColor(DIGIT_COLOR, BG_COLOR);
-        dc.drawText(cx, s * 0.075, Graphics.FONT_SMALL, l1,
-                    Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
-        dc.drawText(cx, s * 0.115, Graphics.FONT_SMALL, l2,
-                    Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
-        dc.drawText(cx, s * 0.155, Graphics.FONT_SMALL, l3,
-                    Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
-        dc.drawText(cx, s * 0.195, Graphics.FONT_SMALL, l4,
-                    Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
-        dc.drawText(cx, s * 0.235, Graphics.FONT_SMALL, l5,
-                    Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
-        System.println("DBG " + l1);
-        System.println("DBG " + l2);
-        System.println("DBG " + l3);
-        System.println("DBG ids " + l4);
-        System.println("DBG labs " + l5);
-        System.println("DBG tz " + l6);
-    }
-
-
-}
-
-// TEMPORARY debug store: shows raw property reads/writes on the face
-// so on-device behaviour can be diagnosed. Remove before release.
-class Dbg {
-    static var msg = "";
-    static function set(m as String) { msg = m; }
 }
