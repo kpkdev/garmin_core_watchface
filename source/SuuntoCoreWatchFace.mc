@@ -98,9 +98,15 @@ class SuuntoCoreView extends WatchUi.WatchFace {
     private var _subbed as Array<Complications.Id>;
     private var _slotKey as String = "";
     private var _lastMinute as Number = -1;
-    private var _theme;
+    private var _theme = 0;
     private var _dbgDone = false;
     private var _lastCompUpdate as Number = 0;
+    // Full-screen cache of the latest minute.  onUpdate() only blits this
+    // instead of rebuilding the face from scratch.
+    private var _cache as Graphics.BufferedBitmapReference or Null;
+    private var _cacheDirty = true;
+    private var _cacheMinute as Number = -1;
+    private var _cacheTheme = -1;
     // High power mode = screen at full brightness after a gesture / returning
     // to the face. HR is only refreshed while this is true (saves power).
     private var _highPower = true;
@@ -124,6 +130,7 @@ class SuuntoCoreView extends WatchUi.WatchFace {
         Complications.subscribeToUpdates(_dateId);
         Complications.registerComplicationChangeCallback(method(:onComplicationChange));
         syncSlots();
+        buildCache(dc.getWidth(), dc.getHeight());
     }
 
     function onShow() as Void {
@@ -144,12 +151,14 @@ class SuuntoCoreView extends WatchUi.WatchFace {
     function onEnterSleep() as Void {
         _highPower = false;
         _timer.stop();
+        _cacheDirty = true;
     }
 
     // Gesture / wake: back to full brightness, refresh HR immediately.
     function onExitSleep() as Void {
         _highPower = true;
         _timer.start(method(:onTimer), 1000, true);
+        _cacheDirty = true;
         WatchUi.requestUpdate();
     }
 
@@ -172,6 +181,7 @@ class SuuntoCoreView extends WatchUi.WatchFace {
         var now = ct.hour * 3600 + ct.min * 60 + ct.sec;
         if ((now - _lastCompUpdate >= 10) || (now < _lastCompUpdate)) {
             _lastCompUpdate = now;
+            _cacheDirty = true;
             WatchUi.requestUpdate();
         }
     }
@@ -192,6 +202,7 @@ class SuuntoCoreView extends WatchUi.WatchFace {
         }
         _slotKey = key;
         _slotIds = [a, b, c, d, e];
+        _cacheDirty = true;
 
         for (var j = 0; j < _subbed.size(); j++) {
             Complications.unsubscribeFromUpdates(_subbed[j]);
@@ -434,6 +445,71 @@ class SuuntoCoreView extends WatchUi.WatchFace {
         }
     }
 
+    // ------------------------------------------------------------------ cache
+
+    function buildCache(w as Number, h as Number) as Void {
+        // MIP: the face only ever uses these six flat colours, so one small
+        // palette covers every theme.  AMOLED: a full-colour cache is within
+        // the device's memory budget, so use it and keep the exact artwork
+        // colours; if it does not fit, fall back to the smaller palette cache.
+        var palette = [BG_COLOR, DIGIT_COLOR, MARK_COLOR, GREY_COLOR,
+                       RED_COLOR, GREEN_COLOR];
+        _cache = null;
+        if (w > 280) {
+            try {
+                _cache = Graphics.createBufferedBitmap({
+                    :width => w,
+                    :height => h
+                });
+            } catch (ex instanceof Lang.Exception) {
+                _cache = null;
+            }
+        }
+        if (_cache == null) {
+            try {
+                _cache = Graphics.createBufferedBitmap({
+                    :width => w,
+                    :height => h,
+                    :palette => palette
+                });
+            } catch (ex instanceof Lang.Exception) {
+                _cache = null;
+            }
+        } else {
+        }
+        _cacheDirty = true;
+        _cacheMinute = -1;
+        _cacheTheme = -1;
+    }
+
+    function rebuildCache(ct) as Void {
+        _cacheDirty = false;
+        _cacheMinute = ct.min;
+        _cacheTheme = _theme;
+        if (_cache == null) {
+            return;
+        }
+        var bmp = _cache.get() as Graphics.BufferedBitmap;
+        if (bmp == null) {
+            return;
+        }
+        var dc = bmp.getDc();
+        var w = dc.getWidth();
+        var s = w;
+        var cx = w / 2;
+        dc.setColor(BG_COLOR, BG_COLOR);
+        dc.clear();
+        refreshSunNext();
+        drawMarkers(dc, cx, s);
+        drawDate(dc, cx, s);
+        drawTime(dc, cx, s);
+        drawCompRow(dc, cx, s);
+        drawTzRow(dc, cx, s);
+        if (DBG_ON) {
+            drawDebug(dc, cx, s);
+        }
+    }
+
     // ------------------------------------------------------------------- draw
 
     // TEMPORARY self-test: round-trip property writes/reads on first update,
@@ -494,26 +570,43 @@ class SuuntoCoreView extends WatchUi.WatchFace {
         var h = dc.getHeight();
         var s = w;          // square face: width drives the layout
         var cx = w / 2;
-        var cy = h / 2;
-
-        dc.setColor(BG_COLOR, BG_COLOR);
-        dc.clear();
 
         syncSlots();
-        _theme = propNumRange("stealth", 0, 0, 2);
-        refreshSunNext();
-
-        drawMarkers(dc, cx, s);
-        drawDate(dc, cx, s);
-        drawTime(dc, cx, s);
-        drawCompRow(dc, cx, s);
-        drawTzRow(dc, cx, s);
-        if (DBG_ON) {
-            drawDebug(dc, cx, s);
+        var theme = propNumRange("stealth", 0, 0, 2);
+        if (theme != _theme) {
+            _theme = theme;
+            _cacheDirty = true;
         }
-
-
-        _lastMinute = System.getClockTime().min;
+        if (_cache == null) {
+            buildCache(w, h);
+        }
+        var ct = System.getClockTime();
+        if (ct.min != _cacheMinute) {
+            _cacheDirty = true;
+        }
+        if (_cache != null) {
+            if (_cacheDirty) {
+                rebuildCache(ct);
+            }
+            dc.drawBitmap(0, 0, _cache);
+        } else {
+            // No cache memory available: fall back to the old full redraw.
+            dc.setColor(BG_COLOR, BG_COLOR);
+            dc.clear();
+            refreshSunNext();
+            drawMarkers(dc, cx, s);
+            drawDate(dc, cx, s);
+            drawTime(dc, cx, s);
+            drawCompRow(dc, cx, s);
+            drawTzRow(dc, cx, s);
+            if (DBG_ON) {
+                drawDebug(dc, cx, s);
+            }
+            _cacheDirty = false;
+            _cacheMinute = ct.min;
+            _cacheTheme = _theme;
+        }
+        _lastMinute = ct.min;
     }
 
     // Light triangle at 12 o'clock + ticks at 3 and 9 o'clock.
