@@ -94,7 +94,7 @@ class SuuntoCoreView extends WatchUi.WatchFace {
     const BG_COLOR    = 0x0D0F0D;  // near-black background
     const DIGIT_COLOR = 0xD8DDD0;  // pale grey-green digits
     const MARK_COLOR  = 0xD6DAD2;  // near-white marker / ticks
-    const GREY_COLOR  = 0x929890;  // muted grey (complication labels)
+    const GREY_COLOR  = 0xA8AEA5;  // lighter grey (complication labels)
     // Stealth palettes: pure saturated red/green so both themes read
     // clearly on the MIP display.
     const RED_COLOR   = 0xFF0000;  // bright red
@@ -103,8 +103,12 @@ class SuuntoCoreView extends WatchUi.WatchFace {
     // Layout fractions of screen width S
     const DATE_BAND_Y0 = 0.194;
     const DATE_BAND_Y1 = 0.294;
-    const COMP_VAL_Y   = 0.700;   // optical centre of comp values (below labels)
-    const COMP_LAB_Y   = 0.632;   // optical centre of comp labels (above values)
+    const COMP_VAL_Y   = 0.704;   // optical centre of comp values (below labels)
+    const COMP_LAB_Y   = 0.614;   // optical centre of comp labels (above values)
+    // Labels use a larger, slightly over-painted glyph cell so they hold
+    // their own next to the big time; grow = extra cell fraction per edge.
+    const COMP_LAB_CELL = 0.0100;
+    const COMP_LAB_GROW = 0.10;
     const TZ_VAL_Y     = 0.8015;
     const WORDMARK_Y   = 0.895;
 
@@ -403,21 +407,24 @@ class SuuntoCoreView extends WatchUi.WatchFace {
     // Draw str centred on xc, cap-height block vertically centred on cy.
     function drawGlyphsCentered(dc as Dc, xc, cy, str as String,
                                 baseCell, maxFrac, s,
-                                color) as Void {
+                                color, grow) as Void {
         var cell = cellFor(str, baseCell, maxFrac, s);
         var total = glyphCells(str) * cell;
         var x = xc - total / 2;
         var ytop = cy - 4.5 * cell;   // cap rows are grid rows 1..7
-        drawGlyphsLeft(dc, x, ytop, str, cell, color);
+        drawGlyphsLeft(dc, x, ytop, str, cell, color, grow);
     }
 
-    // Draw str starting at left x with the window top at ytop.
+    // Draw str starting at left x with the window top at ytop.  `grow` (a
+    // fraction of the cell) makes every lit cell larger than the pitch so
+    // the glyph strokes become heavier.
     function drawGlyphsLeft(dc as Dc, x, ytop, str as String,
-                            cell, color) as Void {
+                            cell, color, grow) as Void {
         if (str == null) {
             return;
         }
         dc.setColor(color, BG_COLOR);
+        var e = cell * grow;
         var cx = x;
         for (var i = 0; i < str.length(); i++) {
             var ch = str.substring(i, i + 1);
@@ -434,7 +441,8 @@ class SuuntoCoreView extends WatchUi.WatchFace {
                 }
                 for (var c = 0; c < w; c++) {
                     if ((mask & (1 << c)) != 0) {
-                        dc.fillRectangle(cx + c * cell, ytop + r * cell, cell, cell);
+                        dc.fillRectangle(cx + c * cell - e, ytop + r * cell - e,
+                                         cell + 2 * e, cell + 2 * e);
                     }
                 }
             }
@@ -625,7 +633,7 @@ class SuuntoCoreView extends WatchUi.WatchFace {
     function drawDate(dc as Dc, cx, s) as Void {
         var txt = compValue(_dateId);
         drawGlyphsCentered(dc, cx, s * (DATE_BAND_Y0 + DATE_BAND_Y1) / 2, txt,
-                           s * 0.0145, 0.84, s, colPrimary());
+                           s * 0.0145, 0.84, s, colPrimary(), 0);
     }
 
     // Big dot-matrix HH:MM in the middle band.  Each glyph is pre-rendered
@@ -1082,9 +1090,11 @@ class SuuntoCoreView extends WatchUi.WatchFace {
                     }
                 }
             }
-            drawGlyphsCentered(dc, xs[i], s * COMP_VAL_Y, val, s * 0.0085, 0.16, s, colPrimary());
+            drawGlyphsCentered(dc, xs[i], s * COMP_VAL_Y, val, s * 0.0085,
+                               0.16, s, colPrimary(), 0);
             drawGlyphsCentered(dc, xs[i], s * COMP_LAB_Y, lab,
-                               s * 0.0080, 0.15, s, colSecondary());
+                               s * COMP_LAB_CELL, 0.16, s, colSecondary(),
+                               COMP_LAB_GROW);
         }
     }
 
@@ -1108,9 +1118,11 @@ class SuuntoCoreView extends WatchUi.WatchFace {
                 val = slotValue(id, cid);
             }
         }
-        var labCell = s * 0.0080;
-        drawGlyphsLeft(dc, cx - s * 0.30, s * TZ_VAL_Y - 4.5 * labCell, lab, labCell, colSecondary());
-        drawGlyphsCentered(dc, cx + s * 0.05, s * TZ_VAL_Y, val, s * 0.013, 0.55, s, colPrimary());
+        var labCell = s * COMP_LAB_CELL;
+        drawGlyphsLeft(dc, cx - s * 0.30, s * TZ_VAL_Y - 4.5 * labCell, lab,
+                       labCell, colSecondary(), COMP_LAB_GROW);
+        drawGlyphsCentered(dc, cx + s * 0.05, s * TZ_VAL_Y, val, s * 0.013,
+                           0.55, s, colPrimary(), 0);
     }
 
     // Stealth palette helpers: theme 1 = all-red, theme 2 = all-green.
