@@ -20,7 +20,6 @@ import Toybox.System;
 import Toybox.Math;
 import Toybox.ActivityMonitor;
 import Toybox.Complications;
-import Toybox.Timer;
 import Toybox.Time;
 import Toybox.Lang;
 
@@ -92,7 +91,6 @@ class SuuntoCoreView extends WatchUi.WatchFace {
     private var _glyphs as GlyphData;
     private var _wmSmall as WatchUi.BitmapResource or Null;
     private var _wmLarge as WatchUi.BitmapResource or Null;
-    private var _timer as Timer.Timer;
     private var _dateId as Complications.Id;
     private var _slotIds as Array<String>;
     private var _subbed as Array<Complications.Id>;
@@ -123,7 +121,6 @@ class SuuntoCoreView extends WatchUi.WatchFace {
         _dateId = new Complications.Id(Complications.COMPLICATION_TYPE_WEEKDAY_MONTHDAY);
         _slotIds = ["alt", "bar", "stp", "hr", "tz"];
         _subbed = [];
-        _timer = new Timer.Timer();
     }
 
     function onLayout(dc as Dc) as Void {
@@ -138,36 +135,26 @@ class SuuntoCoreView extends WatchUi.WatchFace {
         if (_hrId == null) {
             _hrId = new Complications.Id(Complications.COMPLICATION_TYPE_HEART_RATE);
         }
-        _timer.start(method(:onTimer), 1000, true);
         WatchUi.requestUpdate();
     }
 
     function onHide() as Void {
-        _timer.stop();
     }
 
     // System drops to low power after ~10s without a gesture: stop live HR
     // refreshes; the last value stays on screen until the next gesture.
+    // The system's once-a-second / once-a-minute onUpdate calls drive the
+    // face, so no app-level Timer is needed.
     function onEnterSleep() as Void {
         _highPower = false;
-        _timer.stop();
         _cacheDirty = true;
     }
 
     // Gesture / wake: back to full brightness, refresh HR immediately.
     function onExitSleep() as Void {
         _highPower = true;
-        _timer.start(method(:onTimer), 1000, true);
         _cacheDirty = true;
         WatchUi.requestUpdate();
-    }
-
-    // 1 Hz tick: repaint only when the minute actually changes.
-    function onTimer() as Void {
-        var ct = System.getClockTime();
-        if (ct.min != _lastMinute) {
-            WatchUi.requestUpdate();
-        }
     }
 
     // Complication changed - throttle redraws so a live heart-rate feed can't
