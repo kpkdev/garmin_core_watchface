@@ -38,3 +38,9 @@ unchanged.
 
 Diagnostics: `before/diag_digital_solar47.png` and
 `after/diag_digital_solar47.png`.
+
+## Final design revision
+
+`after/d847_theme0.png` and `after/d47_theme0.png` were refreshed after the
+final layout tweak: the lower block now sits below a blank gap matching the
+date-to-time gap. `after_perf/` is unchanged (it predates the design work).
