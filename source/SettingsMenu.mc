@@ -81,7 +81,7 @@ const SLOT_COMP_TYPES = [
 
 const THEME_LABELS = ["Normal (pale grey)", "Stealth red", "Stealth green"];
 
-const SLOT_DEFAULTS = [2, 3, 10, 16, 19];
+const SLOT_DEFAULTS = [2, 3, 10, 16, 19] as Array<Number>;
 
 // ---------------------------------------------------------------- helpers
 
@@ -93,7 +93,7 @@ function propNum(key as String, fallback as Number) as Number {
 // Range-validated property read: garbage/stale values fall back to the default.
 function propNumRange(key as String, fallback as Number, lo as Number, hi as Number) as Number {
     try {
-        var v = Application.Properties.getValue(key);
+        var v = Application.Properties.getValue(key) as Lang.Object or Null;
         if (v == null) {
             return fallback;
         }
@@ -213,10 +213,10 @@ function tzLabelStr(n as Number) as String {
 
 class SettingsMenu {
 
-    static function titles() {
+    static function titles() as Array<String> {
         return [Rez.Strings.slot1Title, Rez.Strings.slot2Title,
                 Rez.Strings.slot3Title, Rez.Strings.slot4Title,
-                Rez.Strings.slot5Title];
+                Rez.Strings.slot5Title] as Array<String>;
     }
 
     // Top-level menu: one entry per slot + TZ offset + theme.

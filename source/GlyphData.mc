@@ -3,7 +3,7 @@ import Toybox.Lang;
 // Each glyph: [width, row0..row9]; rows are 10-row grid bitmasks,
 // cap height occupies rows 1..7, bit 0 = leftmost column.
 class GlyphData {
-    hidden var _g;
+    hidden var _g as Dictionary<String, Array<Number>>;
 
     function initialize() {
         _g = {
@@ -83,10 +83,6 @@ class GlyphData {
     }
 
     function glyph(ch as String) as Array<Number> or Null {
-        var v = _g[ch];
-        if (v == null) {
-            return null;
-        }
-        return v as Array<Number>;
+        return _g[ch];
     }
 }

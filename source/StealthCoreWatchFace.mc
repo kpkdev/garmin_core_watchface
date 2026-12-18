@@ -114,7 +114,6 @@ class StealthCoreView extends WatchUi.WatchFace {
     private var _compIds as Array = [];
     private var _subbed as Array<Complications.Id>;
     private var _slotKey as String = "";
-    private var _lastMinute as Number = -1;
     private var _theme = 0;
     private var _tzOffset as Number = 2;
     private var _lastCompUpdate as Number = 0;
@@ -123,7 +122,6 @@ class StealthCoreView extends WatchUi.WatchFace {
     private var _cache as Graphics.BufferedBitmapReference or Null;
     private var _cacheDirty = true;
     private var _cacheMinute as Number = -1;
-    private var _cacheTheme = -1;
     private var _cacheUsingPalette = false;
     // Large-time glyph bitmaps, keyed by glyph, cell size, colour and
     // sub-pixel origin.  Built on first use and reused every minute.
@@ -217,7 +215,12 @@ class StealthCoreView extends WatchUi.WatchFace {
         var e = slotIdFromNum(propNumRange("slot5", 19, 1, 20), SLOT_TZ);
         _slotIds = [a, b, c, d, e];
         _tzOffset = propNumRange("tzOffset", 2, -12, 14);
-        _theme = propNumRange("stealth", 0, 0, 2);
+        var newTheme = propNumRange("stealth", 0, 0, 2);
+        if (newTheme != _theme) {
+            // Theme change alters glyph colours; drop stale cached bitmaps.
+            _timeGlyphs = {};
+        }
+        _theme = newTheme;
         _slotKey = "";
         _cacheDirty = true;
         syncSlots();
@@ -368,7 +371,7 @@ class StealthCoreView extends WatchUi.WatchFace {
     // ------------------------------------------------------------- glyph text
 
     // Width of a string in cell units (glyph columns + 1 cell gap).
-    function glyphCells(str as String) {
+    function glyphCells(str as String or Null) {
         if (str == null) {
             return 0;
         }
@@ -391,7 +394,7 @@ class StealthCoreView extends WatchUi.WatchFace {
     }
 
     // Cell size that fits maxFrac of screen width; never above baseCell.
-    function cellFor(str as String, baseCell, maxFrac, s) {
+    function cellFor(str as String or Null, baseCell, maxFrac, s) {
         var cells = glyphCells(str);
         if (cells <= 0) {
             return baseCell;
@@ -407,7 +410,7 @@ class StealthCoreView extends WatchUi.WatchFace {
     }
 
     // Draw str centred on xc, cap-height block vertically centred on cy.
-    function drawGlyphsCentered(dc as Dc, xc, cy, str as String,
+    function drawGlyphsCentered(dc as Dc, xc, cy, str as String or Null,
                                 baseCell, maxFrac, s,
                                 color, grow) as Void {
         var cell = cellFor(str, baseCell, maxFrac, s);
@@ -420,7 +423,7 @@ class StealthCoreView extends WatchUi.WatchFace {
     // Draw str starting at left x with the window top at ytop.  `grow` (a
     // fraction of the cell) makes every lit cell larger than the pitch so
     // the glyph strokes become heavier.
-    function drawGlyphsLeft(dc as Dc, x, ytop, str as String,
+    function drawGlyphsLeft(dc as Dc, x, ytop, str as String or Null,
                             cell, color, grow) as Void {
         if (str == null) {
             return;
@@ -484,21 +487,18 @@ class StealthCoreView extends WatchUi.WatchFace {
             } catch (ex instanceof Lang.Exception) {
                 _cache = null;
             }
-        } else {
         }
         _cacheDirty = true;
         _cacheMinute = -1;
-        _cacheTheme = -1;
     }
 
     function rebuildCache(ct) as Void {
         _cacheDirty = false;
         _cacheMinute = ct.min;
-        _cacheTheme = _theme;
         if (_cache == null) {
             return;
         }
-        var bmp = _cache.get() as Graphics.BufferedBitmap;
+        var bmp = _cache.get();
         if (bmp == null) {
             return;
         }
@@ -527,7 +527,6 @@ class StealthCoreView extends WatchUi.WatchFace {
         var ct = System.getClockTime();
         if (!_highPower and _burnInProtection) {
             drawSleepFace(dc, ct, w, h);
-            _lastMinute = ct.min;
             return;
         }
         if (_cache == null) {
@@ -553,9 +552,7 @@ class StealthCoreView extends WatchUi.WatchFace {
             drawTzRow(dc, cx, s);
             _cacheDirty = false;
             _cacheMinute = ct.min;
-            _cacheTheme = _theme;
         }
-        _lastMinute = ct.min;
     }
 
     // Sleep-only dot-matrix renderer.  Same glyphs, cell pitch and centring
@@ -563,7 +560,7 @@ class StealthCoreView extends WatchUi.WatchFace {
     // a full solid cell.  All dots share one in-cell offset that cycles
     // through a 3x3 grid every minute, so every lit pixel moves and the
     // always-on lit area stays well inside Garmin's burn-in limit.
-    function drawSleepGlyphs(dc as Dc, xc, cy, str as String,
+    function drawSleepGlyphs(dc as Dc, xc, cy, str as String or Null,
                              cell, min) as Void {
         if (str == null) {
             return;
@@ -656,7 +653,7 @@ class StealthCoreView extends WatchUi.WatchFace {
         drawTimeGlyphs(dc, cx, s * 0.456, txt, cell, 1.0, s, colPrimary());
     }
 
-    function drawTimeGlyphs(dc as Dc, xc, cy, str as String,
+    function drawTimeGlyphs(dc as Dc, xc, cy, str as String or Null,
                             baseCell, maxFrac, s, color) as Void {
         if (str == null) {
             return;
@@ -700,7 +697,7 @@ class StealthCoreView extends WatchUi.WatchFace {
         }
     }
 
-    function makeTimeGlyph(g, cell, color, fx, fy) {
+    function makeTimeGlyph(g as Array<Number>, cell, color, fx, fy) {
         var w = g[0] as Number;
         var bw = Math.ceil(w * cell + fx) + 1;
         var bh = Math.ceil(10 * cell + fy) + 1;
@@ -723,10 +720,7 @@ class StealthCoreView extends WatchUi.WatchFace {
         } catch (ex instanceof Lang.Exception) {
             return null;
         }
-        if (bmp == null) {
-            return null;
-        }
-        var gd = bmp.get() as Graphics.BufferedBitmap;
+        var gd = bmp.get();
         if (gd == null) {
             return null;
         }
@@ -752,7 +746,7 @@ class StealthCoreView extends WatchUi.WatchFace {
     // Pretty-print a complication value: whole numbers for fractional values,
     // HH:MM for sunrise/sunset seconds-since-midnight values, and the "k"
     // abbreviation for every numeric value above 999 (10329 -> "10.3k").
-    function fmtCompVal(id as Number, s as String) as String {
+    function fmtCompVal(id as Number, s as String or Null) as String {
         if (s == null) {
             return "--";
         }
@@ -973,29 +967,18 @@ class StealthCoreView extends WatchUi.WatchFace {
         }
         try {
             var info = ActivityMonitor.getInfo();
-            if (info == null) {
-                return null;
-            }
             if (id == SLOT_STP) {
-                var s = info.steps;
-                if (s != null) {
-                    return s as Number;
-                }
+                return info.steps as Number or Null;
             } else if (id == SLOT_CAL) {
-                var c = info.calories;
-                if (c != null) {
-                    return c as Number;
-                }
+                return info.calories as Number or Null;
             } else if (id == SLOT_FLR) {
-                var f = info.floorsClimbed;
-                if (f != null) {
-                    return f as Number;
-                }
+                return info.floorsClimbed as Number or Null;
             } else if (id == SLOT_INT) {
                 var am = info.activeMinutesWeek;
                 if (am != null) {
-                    return am.total;
+                    return am.total as Number or Null;
                 }
+                return null;
             }
         } catch (ex instanceof Lang.Exception) {
             return null;

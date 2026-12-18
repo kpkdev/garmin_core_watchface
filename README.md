@@ -96,3 +96,8 @@ python tools/render_mockup.py 260 mockups/mockup_solar_260.png normal
 ```
 
 Verification screenshots and notes are in `docs/verification/`.
+
+## Privacy
+
+See [PRIVACY_POLICY.md](PRIVACY_POLICY.md). The short version: no data is
+collected, stored, or transmitted. All sensor data stays on the watch.
