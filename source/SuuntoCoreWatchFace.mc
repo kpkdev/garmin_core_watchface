@@ -126,6 +126,9 @@ class SuuntoCoreView extends WatchUi.WatchFace {
     private var _cacheDirty = true;
     private var _cacheMinute as Number = -1;
     private var _cacheTheme = -1;
+    // Large-time glyph bitmaps, keyed by glyph, cell size, colour and
+    // sub-pixel origin.  Built on first use and reused every minute.
+    private var _timeGlyphs as Dictionary = {};
     // High power mode = screen at full brightness after a gesture / returning
     // to the face. HR is only refreshed while this is true (saves power).
     private var _highPower = true;
@@ -653,14 +656,101 @@ class SuuntoCoreView extends WatchUi.WatchFace {
                            s * 0.0145, 0.84, s, colPrimary());
     }
 
-    // Big dot-matrix HH:MM in the middle band.
+    // Big dot-matrix HH:MM in the middle band.  Each glyph is pre-rendered
+    // once into a small bitmap and then blitted, instead of issuing hundreds
+    // of fillRectangle calls every time the cache is rebuilt.
     function drawTime(dc as Dc, cx, s) as Void {
         var ct = System.getClockTime();
         var txt = pad2(ct.hour) + ":" + pad2(ct.min);
         var cell = s * 0.033;
         var maxc = 0.90 * s / glyphCells(txt);
         if (maxc < cell) { cell = maxc; }
-        drawGlyphsCentered(dc, cx, s * 0.456, txt, cell, 1.0, s, colPrimary());
+        drawTimeGlyphs(dc, cx, s * 0.456, txt, cell, 1.0, s, colPrimary());
+    }
+
+    function drawTimeGlyphs(dc as Dc, xc, cy, str as String,
+                            baseCell, maxFrac, s, color) as Void {
+        if (str == null) {
+            return;
+        }
+        var cell = cellFor(str, baseCell, maxFrac, s);
+        var total = glyphCells(str) * cell;
+        var x = xc - total / 2;
+        var ytop = cy - 4.5 * cell;
+        var cx = x;
+        for (var i = 0; i < str.length(); i++) {
+            var ch = str.substring(i, i + 1);
+            var g = _glyphs.glyph(ch);
+            if (g == null) {
+                cx = cx + 3 * cell;
+                continue;
+            }
+            var w = g[0] as Number;
+            drawTimeGlyph(dc, ch, g, cx, ytop, cell, color);
+            cx = cx + (w + 1) * cell;
+        }
+    }
+
+    // Blit the cached glyph bitmap for one character.  The bitmap is created
+    // the first time this (glyph, cell size, colour, sub-pixel origin) is
+    // needed; the bitmaps are tiny (2-colour palette) so all of them stay
+    // well inside the device budget.
+    function drawTimeGlyph(dc as Dc, ch as String, g, x, ytop, cell, color) as Void {
+        var fx = x - Math.floor(x);
+        var fy = ytop - Math.floor(ytop);
+        var key = ch + ":" + color.toString() + ":" + cell.toString() +
+                  ":" + fx.toString() + ":" + fy.toString();
+        var entry = _timeGlyphs[key];
+        if (entry == null) {
+            entry = makeTimeGlyph(g, cell, color, fx, fy);
+            if (entry != null) {
+                _timeGlyphs[key] = entry;
+            }
+        }
+        if (entry != null) {
+            dc.drawBitmap(Math.floor(x), Math.floor(ytop), entry);
+        }
+    }
+
+    function makeTimeGlyph(g, cell, color, fx, fy) {
+        var w = g[0] as Number;
+        var bw = Math.ceil(w * cell + fx) + 1;
+        var bh = Math.ceil(10 * cell + fy) + 1;
+        if (bw < 1) { bw = 1; }
+        if (bh < 1) { bh = 1; }
+        var bmp = null;
+        try {
+            bmp = Graphics.createBufferedBitmap({
+                :width => bw,
+                :height => bh,
+                :palette => [BG_COLOR, color]
+            });
+        } catch (ex instanceof Lang.Exception) {
+            return null;
+        }
+        if (bmp == null) {
+            return null;
+        }
+        var gd = bmp.get() as Graphics.BufferedBitmap;
+        if (gd == null) {
+            return null;
+        }
+        var d = gd.getDc();
+        d.setColor(BG_COLOR, BG_COLOR);
+        d.clear();
+        d.setColor(color, BG_COLOR);
+        for (var r = 0; r < 10; r++) {
+            var mask = g[1 + r] as Number;
+            if (mask == 0) {
+                continue;
+            }
+            for (var c = 0; c < w; c++) {
+                if ((mask & (1 << c)) != 0) {
+                    d.fillRectangle(fx + c * cell, fy + r * cell, cell, cell);
+                }
+            }
+        }
+        return bmp;
     }
 
     // Four configurable complications: value over label.
