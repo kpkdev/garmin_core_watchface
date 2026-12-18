@@ -22,8 +22,10 @@ the Suunto Core's dot-matrix layout. AMOLED (416/454 px) and Solar MIP
   time row (the whole lower block is shifted down to make room).
 
 On AMOLED always-on, when the device requires burn-in protection and the face
-is asleep, only a dim dot-matrix HH:MM is drawn; it shifts a few pixels on a
-7x7 grid each minute.
+is asleep, only a dim dot-matrix HH:MM is drawn. Each lit matrix cell is a
+small square dot (45% of the cell) whose shared offset cycles through a 3x3
+grid inside the cell every minute, keeping the lit area to about 2% of the
+round display.
 
 Five complications are configured from the phone settings or by tapping the
 face. Stored values 1–19 select a complication kind, 20 is off (the mapping
@@ -62,7 +64,7 @@ pale grey, stealth red and stealth green.
 `build/`, which is not committed. Override the SDK with
 `CONNECTIQ_SDK=/path/to/sdk` and the signing key with
 `CONNECTIQ_DEVELOPER_KEY=/path/to/key.der` (default
-`../garmin-core/developer_key.der`). Run one build in the simulator:
+`../developer_key.der`). Run one build in the simulator:
 
 ```sh
 monkeydo build/dot-matrix-fenix847mm.prg fenix847mm

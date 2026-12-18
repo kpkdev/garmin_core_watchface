@@ -49,8 +49,29 @@ date-to-time gap. `after_perf/` is unchanged (it predates the design work).
 
 When `System.getDeviceSettings().requiresBurnInProtection` is true and the
 face is asleep (`onEnterSleep`), `onUpdate` clears to black and draws only
-the dot-matrix HH:MM in a dim colour (`0x70746B`), nudged on a 7x7 pixel
-grid that changes every minute. No date, labels, markers or second hand.
-`after/aod_d847_0630.png` and `after/aod_d847_0632.png` show the shift.
-On MIP (`requiresBurnInProtection` false) the normal low-power face is
-unchanged.
+the dot-matrix HH:MM: `drawSleepGlyphs()` lays out the same glyphs, cell
+pitch and centring as the normal time, but each lit matrix cell is a small
+square dot of `d = max(2, round(cell * 0.45))` instead of a solid cell.
+The dots are rounded to integer pixel coordinates. Their shared in-cell
+offset cycles through a 3x3 grid each minute:
+`dx = (min % 3) * step`, `dy = (floor(min / 3) % 3) * step`, with
+`room = cell - d` and `step = room / 2`. There is no whole-block nudge, so
+every lit pixel actually moves. No date, labels, markers or second hand.
+
+`after/aod_d847_0808.png` .. `aod_d847_0810.png` (454 px) and
+`after/aod_d843_0808.png` .. `aod_d843_0810.png` (416 px) show the dots at
+08:08, 08:09 and 08:10. On MIP (`requiresBurnInProtection` false) the
+normal low-power face is unchanged.
+
+Lit-pixel measurement on the 08:08 screenshots (pixels inside the round
+display with max channel > 30, i.e. above the background):
+
+| size | lit pixels | % of square | % of round display |
+| --- | ---: | ---: | ---: |
+| 454 px | 3822 | 1.85 % | 2.36 % |
+| 416 px | 2808 | 1.62 % | 2.07 % |
+
+The simulator's File → View Screen Heat Map / Screen Burn-In Simulation
+(fēnix 8 43 mm, Always-On) reported: Power Mode Always-On, Screen
+Protection ON, Burn-in State **NO**, Luminance Usage **4.47 %**
+(`after/burnin_d843_aod.png`).

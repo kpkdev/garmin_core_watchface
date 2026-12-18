@@ -558,21 +558,64 @@ class SuuntoCoreView extends WatchUi.WatchFace {
         _lastMinute = ct.min;
     }
 
+    // Sleep-only dot-matrix renderer.  Same glyphs, cell pitch and centring
+    // as the normal time, but each lit cell is a small square dot instead of
+    // a full solid cell.  All dots share one in-cell offset that cycles
+    // through a 3x3 grid every minute, so every lit pixel moves and the
+    // always-on lit area stays well inside Garmin's burn-in limit.
+    function drawSleepGlyphs(dc as Dc, xc, cy, str as String,
+                             cell, min) as Void {
+        if (str == null) {
+            return;
+        }
+        var total = glyphCells(str) * cell;
+        var x = xc - total / 2;
+        var ytop = cy - 4.5 * cell;
+        var d = Math.round(cell * 0.45);
+        if (d < 2) { d = 2; }
+        var room = cell - d;
+        var step = room / 2;
+        var dx = (min % 3) * step;
+        var dy = (Math.floor(min / 3) % 3) * step;
+        dc.setColor(SLEEP_COLOR, BG_COLOR);
+        var cx = x;
+        for (var i = 0; i < str.length(); i++) {
+            var ch = str.substring(i, i + 1);
+            var g = _glyphs.glyph(ch);
+            if (g == null) {
+                cx = cx + 3 * cell;
+                continue;
+            }
+            var w = g[0] as Number;
+            for (var r = 0; r < 10; r++) {
+                var mask = g[1 + r] as Number;
+                if (mask == 0) {
+                    continue;
+                }
+                for (var c = 0; c < w; c++) {
+                    if ((mask & (1 << c)) != 0) {
+                        dc.fillRectangle(Math.round(cx + c * cell + dx),
+                                         Math.round(ytop + r * cell + dy),
+                                         d, d);
+                    }
+                }
+            }
+            cx = cx + (w + 1) * cell;
+        }
+    }
+
     // AMOLED always-on (burn-in protected) layout: dot-matrix HH:MM only,
-    // in a dim colour.  The whole block is nudged a few pixels on a 7x7 grid
-    // that changes every minute so no pixel stays lit in the same place.
+    // in a dim colour.  Each dot moves inside its cell every minute (3x3
+    // positions).
     function drawSleepFace(dc as Dc, ct, w, h) as Void {
         var s = w;
         dc.setColor(BG_COLOR, BG_COLOR);
         dc.clear();
-        var ox = (ct.min % 7) - 3;
-        var oy = (Math.floor(ct.min / 7) % 7) - 3;
         var txt = pad2(ct.hour) + ":" + pad2(ct.min);
         var cell = s * 0.033;
         var maxc = 0.90 * s / glyphCells(txt);
         if (maxc < cell) { cell = maxc; }
-        drawGlyphsCentered(dc, w / 2 + ox, s * 0.456 + oy, txt,
-                           cell, 1.0, s, SLEEP_COLOR, 0);
+        drawSleepGlyphs(dc, w / 2, s * 0.456, txt, cell, ct.min);
     }
 
     // Light triangle at 12 o'clock + ticks at 3 and 9 o'clock.

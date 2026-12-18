@@ -26,7 +26,7 @@ if [ -z "$SDK_ROOT" ] || [ ! -x "$SDK_ROOT/bin/monkeyc" ]; then
     exit 1
 fi
 
-KEY="${CONNECTIQ_DEVELOPER_KEY:-$ROOT/garmin-core/developer_key.der}"
+KEY="${CONNECTIQ_DEVELOPER_KEY:-$ROOT/developer_key.der}"
 if [ ! -f "$KEY" ]; then
     echo "Developer key not found at $KEY (set CONNECTIQ_DEVELOPER_KEY)" >&2
     exit 1
