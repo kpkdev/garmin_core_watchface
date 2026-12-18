@@ -273,6 +273,8 @@ class SettingsMenu {
         } catch (ex instanceof Lang.Exception) {
             Dbg.set("ERR set " + key + "=" + vs);
         }
+        // Let the face re-read the properties once and mark its cache dirty.
+        getApp().onSettingsChanged();
         WatchUi.switchToView(topMenu(), new SettingsTopDelegate(), WatchUi.SLIDE_RIGHT);
         WatchUi.requestUpdate();
     }

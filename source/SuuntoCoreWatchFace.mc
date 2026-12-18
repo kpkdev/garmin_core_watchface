@@ -27,13 +27,33 @@ const DBG_ON = false;
 
 class SuuntoCoreApp extends Application.AppBase {
 
+    private var _view = null;
+
     function initialize() {
         AppBase.initialize();
+        _view = new SuuntoCoreView();
+    }
+
+    function onStart(state as Dictionary?) as Void {
+        if (_view != null) {
+            _view.onSettingsChanged();
+        }
+    }
+
+    // Phone-side settings changed: forward to the face so it re-reads the
+    // properties once and marks its cache dirty.
+    function onSettingsChanged() as Void {
+        if (_view != null) {
+            _view.onSettingsChanged();
+        }
     }
 
     function getInitialView() as [Views] or [Views, InputDelegates] {
         // Tap on the face opens the on-watch settings menu.
-        return [new SuuntoCoreView(), new FaceTapDelegate()];
+        if (_view == null) {
+            _view = new SuuntoCoreView();
+        }
+        return [_view, new FaceTapDelegate()];
     }
 
     // On-watch settings UI (Menu2-based); also used by the system
@@ -97,6 +117,7 @@ class SuuntoCoreView extends WatchUi.WatchFace {
     private var _slotKey as String = "";
     private var _lastMinute as Number = -1;
     private var _theme = 0;
+    private var _tzOffset as Number = 2;
     private var _dbgDone = false;
     private var _lastCompUpdate as Number = 0;
     // Full-screen cache of the latest minute.  onUpdate() only blits this
@@ -175,20 +196,36 @@ class SuuntoCoreView extends WatchUi.WatchFace {
 
     // ---------------------------------------------------------------- settings
 
-    // Re-read the five slot settings; re-subscribe complications when changed.
-    function syncSlots() as Void {
+    // Settings are read once here (at start, on phone changes and after an
+    // on-watch menu choice) - never from onUpdate.
+    function onSettingsChanged() as Void {
         var a = slotIdFromNum(propNumRange("slot1", 2, 1, 20), "stp");
         var b = slotIdFromNum(propNumRange("slot2", 3, 1, 20), "alt");
         var c = slotIdFromNum(propNumRange("slot3", 10, 1, 20), "sun");
         var d = slotIdFromNum(propNumRange("slot4", 16, 1, 20), "int");
         var e = slotIdFromNum(propNumRange("slot5", 19, 1, 20), "tz");
+        _slotIds = [a, b, c, d, e];
+        _tzOffset = propNumRange("tzOffset", 2, -12, 14);
+        _theme = propNumRange("stealth", 0, 0, 2);
+        _slotKey = "";
+        _cacheDirty = true;
+        syncSlots();
+        WatchUi.requestUpdate();
+    }
+
+    // Re-subscribe complications when the (already cached) slot settings change.
+    function syncSlots() as Void {
+        var a = _slotIds[0];
+        var b = _slotIds[1];
+        var c = _slotIds[2];
+        var d = _slotIds[3];
+        var e = _slotIds[4];
         var key = a + "," + b + "," + c + "," + d + "," + e +
-                  "," + intToStr(propNumRange("tzOffset", 2, -12, 14));
+                  "," + intToStr(_tzOffset);
         if (key == _slotKey) {
             return;
         }
         _slotKey = key;
-        _slotIds = [a, b, c, d, e];
         _cacheDirty = true;
 
         for (var j = 0; j < _subbed.size(); j++) {
@@ -558,12 +595,6 @@ class SuuntoCoreView extends WatchUi.WatchFace {
         var s = w;          // square face: width drives the layout
         var cx = w / 2;
 
-        syncSlots();
-        var theme = propNumRange("stealth", 0, 0, 2);
-        if (theme != _theme) {
-            _theme = theme;
-            _cacheDirty = true;
-        }
         if (_cache == null) {
             buildCache(w, h);
         }
@@ -965,7 +996,7 @@ class SuuntoCoreView extends WatchUi.WatchFace {
             var val = "--";
             var lab = slotLabel(id);
             if (id.equals("tz")) {
-                val = tzTimeString(propNumRange("tzOffset", 2, -12, 14));
+                val = tzTimeString(_tzOffset);
             } else if (id.equals("sun")) {
                 lab = _sunNextLab;
                 val = _sunNextVal;
@@ -992,7 +1023,7 @@ class SuuntoCoreView extends WatchUi.WatchFace {
     // by default, any other complication selectable in settings).
     function drawTzRow(dc as Dc, cx, s) as Void {
         var id = _slotIds[4];
-        var off = propNumRange("tzOffset", 2, -12, 14);
+        var off = _tzOffset;
         var lab = "TZ";
         var val = "--";
         if (id.equals("tz")) {
