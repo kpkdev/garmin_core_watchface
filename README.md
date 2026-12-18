@@ -21,6 +21,10 @@ the Suunto Core's dot-matrix layout. AMOLED (416/454 px) and Solar MIP
 - a blank gap below the time equal to the gap between the date row and the
   time row (the whole lower block is shifted down to make room).
 
+On AMOLED always-on, when the device requires burn-in protection and the face
+is asleep, only a dim dot-matrix HH:MM is drawn; it shifts a few pixels on a
+7x7 grid each minute.
+
 Five complications are configured from the phone settings or by tapping the
 face. Stored values 1–19 select a complication kind, 20 is off (the mapping
 is unchanged from the original face). Three themes are available: normal
