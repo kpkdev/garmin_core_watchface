@@ -44,3 +44,13 @@ Diagnostics: `before/diag_digital_solar47.png` and
 `after/d847_theme0.png` and `after/d47_theme0.png` were refreshed after the
 final layout tweak: the lower block now sits below a blank gap matching the
 date-to-time gap. `after_perf/` is unchanged (it predates the design work).
+
+## AMOLED always-on layout
+
+When `System.getDeviceSettings().requiresBurnInProtection` is true and the
+face is asleep (`onEnterSleep`), `onUpdate` clears to black and draws only
+the dot-matrix HH:MM in a dim colour (`0x70746B`), nudged on a 7x7 pixel
+grid that changes every minute. No date, labels, markers or second hand.
+`after/aod_d847_0630.png` and `after/aod_d847_0632.png` show the shift.
+On MIP (`requiresBurnInProtection` false) the normal low-power face is
+unchanged.

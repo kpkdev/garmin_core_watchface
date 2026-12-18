@@ -131,6 +131,10 @@ class SuuntoCoreView extends WatchUi.WatchFace {
     // High power mode = screen at full brightness after a gesture / returning
     // to the face. HR is only refreshed while this is true (saves power).
     private var _highPower = true;
+    // AMOLED always-on layout is only used when the device needs burn-in
+    // protection and the face is asleep.
+    private var _burnInProtection = false;
+    const SLEEP_COLOR = 0x70746B;   // dim grey-green, secondary to the full face
     private var _hrCache;
     private var _hrId;
     // "Next sun event" slot state: label ("SUN"/"SET") + HH:MM, refreshed on
@@ -147,6 +151,11 @@ class SuuntoCoreView extends WatchUi.WatchFace {
     }
 
     function onLayout(dc as Dc) as Void {
+        try {
+            _burnInProtection = System.getDeviceSettings().requiresBurnInProtection;
+        } catch (ex instanceof Lang.Exception) {
+            _burnInProtection = false;
+        }
         Complications.subscribeToUpdates(_dateId);
         Complications.registerComplicationChangeCallback(method(:onComplicationChange));
         syncSlots();
@@ -515,10 +524,15 @@ class SuuntoCoreView extends WatchUi.WatchFace {
         var s = w;          // square face: width drives the layout
         var cx = w / 2;
 
+        var ct = System.getClockTime();
+        if (!_highPower and _burnInProtection) {
+            drawSleepFace(dc, ct, w, h);
+            _lastMinute = ct.min;
+            return;
+        }
         if (_cache == null) {
             buildCache(w, h);
         }
-        var ct = System.getClockTime();
         if (ct.min != _cacheMinute) {
             _cacheDirty = true;
         }
@@ -542,6 +556,23 @@ class SuuntoCoreView extends WatchUi.WatchFace {
             _cacheTheme = _theme;
         }
         _lastMinute = ct.min;
+    }
+
+    // AMOLED always-on (burn-in protected) layout: dot-matrix HH:MM only,
+    // in a dim colour.  The whole block is nudged a few pixels on a 7x7 grid
+    // that changes every minute so no pixel stays lit in the same place.
+    function drawSleepFace(dc as Dc, ct, w, h) as Void {
+        var s = w;
+        dc.setColor(BG_COLOR, BG_COLOR);
+        dc.clear();
+        var ox = (ct.min % 7) - 3;
+        var oy = (Math.floor(ct.min / 7) % 7) - 3;
+        var txt = pad2(ct.hour) + ":" + pad2(ct.min);
+        var cell = s * 0.033;
+        var maxc = 0.90 * s / glyphCells(txt);
+        if (maxc < cell) { cell = maxc; }
+        drawGlyphsCentered(dc, w / 2 + ox, s * 0.456 + oy, txt,
+                           cell, 1.0, s, SLEEP_COLOR, 0);
     }
 
     // Light triangle at 12 o'clock + ticks at 3 and 9 o'clock.
