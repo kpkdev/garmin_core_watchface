@@ -19,8 +19,7 @@ the Suunto Core's dot-matrix layout. AMOLED (416/454 px) and Solar MIP
 - a bottom row with a second time-zone/UTC offset or a fifth complication;
   the UTC value is drawn at the same text size as its UTC label;
 - a blank gap below the time equal to the gap between the date row and the
-  time row (the whole lower block is shifted down to make room);
-- the Garmin wordmark on the normal theme (hidden on the stealth themes).
+  time row (the whole lower block is shifted down to make room).
 
 Five complications are configured from the phone settings or by tapping the
 face. Stored values 1–19 select a complication kind, 20 is off (the mapping
@@ -51,10 +50,18 @@ pale grey, stealth red and stealth green.
 ## Build and preview
 
 ```sh
-SDK="$HOME/Library/Application Support/Garmin/ConnectIQ/Sdks/connectiq-sdk-mac-9.3.1-2026-12-07-7ab200325"
-"$SDK/bin/monkeyc" -f monkey.jungle -o build/suunto-face-fenix847mm.prg \
-    -y ../developer_key.der -d fenix847mm
-"$SDK/bin/monkeydo" build/suunto-face-fenix847mm.prg fenix847mm
+./build.sh
+```
+
+`build.sh` finds the newest Connect IQ SDK installed by the SDK Manager
+(macOS, Linux or Windows/Git Bash) and builds one `.prg` per device into
+`build/`, which is not committed. Override the SDK with
+`CONNECTIQ_SDK=/path/to/sdk` and the signing key with
+`CONNECTIQ_DEVELOPER_KEY=/path/to/key.der` (default
+`../garmin-core/developer_key.der`). Run one build in the simulator:
+
+```sh
+monkeydo build/dot-matrix-fenix847mm.prg fenix847mm
 ```
 
 Regenerate the offline mockups after editing `tools/render_mockup.py`:
